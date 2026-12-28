@@ -9,7 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=M+PLUS+1p:wght@400;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#3a3767;--dim:#7a77a3;--gold:#c79d52;--pink:#df5a9b;--cyan:#1fa9c6}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+/* スマホ：文字の自動拡大・引っぱり更新・画像の長押しメニューを止める */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none;--vh:1vh}
+@supports (height:1dvh){html{--vh:1dvh}}
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
 canvas{touch-action:none;display:block;position:fixed;inset:0;width:100%;height:100%}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin:0;height:100%;background:#cfd3f3;color:var(--ink);font:16px/1.5 "M PLUS 1p",system-ui,sans-serif;overflow:hidden}
 .hidden{display:none!important}
@@ -66,7 +71,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">Ver. 1.0.1</div>
+ <div class="ver">Ver. 1.0.2</div>
  <div class="topic">
   <button class="ib soon" aria-label="お知らせ"><img src="ui/ic_notice.png" alt=""></button>
   <button class="ib soon" aria-label="メール"><img src="ui/ic_mail.png" alt=""></button>
@@ -171,6 +176,31 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .act{max-width:640px}
  .bnav{display:none}
 }
+/* 背の低い縦画面（スマホでブラウザのバーが出ているとき）：下のナビを隠して、曲リストの場所を確保する */
+@media (orientation:portrait) and (max-height:700px){
+ .bnav{display:none}.sh .hset{display:block}
+ .sel-body{bottom:4px}
+ .detail{--jk:min(33vw,168px,calc(var(--vh)*21))}
+ .score{flex:0 0 42%}
+}
+/* スマホの横向き：見出しとタブを1行にまとめ、右側の情報を画面の高さに合わせて詰める */
+@media (orientation:landscape) and (max-height:520px){
+ .sh{height:46px;padding:4px 10px;gap:8px}.sh .back{width:38px}.sh-t small{display:none}.sh-t b{font-size:17px}.sh .hset{width:36px}
+ .tabs{top:0;left:150px;right:52px;height:46px;padding:0}.tab{max-width:104px;font-size:12px}.tabs .rnd{width:36px}
+ .sel-body{top:48px;bottom:2px}
+ .listwrap{flex:0 0 36%}.card{max-width:290px}.ct b{font-size:14px}
+ .detail{--jk:min(104px,calc(var(--vh)*30));row-gap:4px;column-gap:10px;padding:0 10px 2px 4px}
+ .dinfo{--h2:18px;gap:2px}.dinfo p{font-size:12px;height:17px;line-height:17px}
+ .chip{min-height:28px}.tools button{height:28px;font-size:10.5px;letter-spacing:-.03em}
+ .df img{width:auto;height:calc(var(--vh)*14);max-width:100%;object-fit:contain}
+ .act{gap:10px}.score{flex:none;height:calc(var(--vh)*21);width:auto}.play{flex:none}.pb{flex:none;height:calc(var(--vh)*21);width:auto}
+ .play .ib.ar{width:34px}.fav{width:28px;height:28px;font-size:15px}
+}
+/* スコア枠・PLAYの文字は、枠の大きさに合わせる */
+@supports (container-type:inline-size){
+ .score{container-type:inline-size}.sc-l{font-size:clamp(7px,5.4cqw,12px)}.sc-v{font-size:clamp(12px,11.8cqw,28px)}.sc-b{font-size:clamp(7px,5.2cqw,12px)}.fc{font-size:clamp(6px,4.6cqw,10px)}
+ .pb{container-type:inline-size}.pb b{font-size:clamp(13px,16cqw,34px)}
+}
 </style>
 <section class="scr hidden" id="select">
  <header class="sh">
@@ -214,7 +244,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </section>
 
 <style>
-.rs{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.5vh,22px);padding:20px 16px}
+.rs{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(8px,2.5vh,22px);padding:20px 16px}
 .rs-t{margin:0;font:800 clamp(17px,4.6vw,24px)/1 "M PLUS 1p",sans-serif;color:var(--ink);text-align:center;text-shadow:0 1px 0 #fff;width:min(92vw,820px);height:34px;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rs-div{width:min(86vw,520px);display:block}
 .rs-main{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,20px);width:min(92vw,560px)}
@@ -238,6 +268,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .rs-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .cb{width:min(42vw,230px);aspect-ratio:339/85;border:0;padding:0;background:url(ui/btn.png) center/100% 100% no-repeat;font:800 16px "M PLUS 1p",sans-serif;color:var(--ink);letter-spacing:.08em;cursor:pointer}
 .cb:hover{background-image:url(ui/btn_sel.png)}.cb:active{background-image:url(ui/btn_press.png)}
+@media (max-height:640px){
+ .rs{gap:6px;padding:8px 12px}.rs-main{gap:6px}.rs-rank{width:min(40vw,calc(var(--vh)*23),200px)}
+ .rs-panel{padding:10px 18px}.rs-score b{font-size:clamp(26px,8vw,34px)}.rs-stats div{padding:2px 0;font-size:13px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .rs-div{display:none}.rs{gap:4px;padding:4px 12px}.rs-t{height:28px;line-height:28px;font-size:17px}
+ .cb{width:min(30vw,200px)}
+}
 @media (orientation:landscape){
  .rs-main{flex-direction:row;width:min(92vw,820px);gap:4vw}
  .rs-rank{width:min(30vw,calc(100vh - 210px),260px);flex:none}
@@ -326,6 +364,7 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
 <div class="modal hidden" id="busy" aria-live="polite"><div style="display:grid;place-items:center;gap:10px;color:#fff;font-weight:700;text-shadow:0 1px 6px rgba(40,30,90,.6)"><img class="spin" src="ui/ring.png" alt=""><span id="busyT">準備中…</span></div></div>
 <div id="toast" role="status"></div>
 
+<script src="touch.js"></script>
 <script src="charts/meta.js"></script>
 <script src="sync.js"></script>
 <script src="hit.js"></script>
@@ -435,6 +474,7 @@ cv.addEventListener('pointerdown',e=>{
 });
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>releaseLane('p'+e.pointerId,e.timeStamp));
 cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('touchstart',e=>{if(G&&!G.over)e.preventDefault()},{passive:false});
 $('quitBtn').onclick=()=>{if(G&&!G.over)finish(true)};
 addEventListener('blur',()=>{down.clear();if(G&&!G.over&&!G.auto){const t=now();G.press.fill(0);for(const n of G.holds){n.hold=false;if(t<n.t+n.len-.12){n.tail='M';judge('M')}else{n.tail='P';judge('P')}}G.holds=[]}});
 // 叩く音を、曲のその位置が鳴る瞬間ぴったりに予約して鳴らす（オートプレイ用）
