@@ -35,7 +35,10 @@ main{flex:1;position:relative;display:flex;min-height:0}
 footer .nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}footer .nav input[type=number]{width:58px}
 footer{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-top:2px solid var(--line)}
 #seek{flex:1;accent-color:#df5a9b}
-#time{font:15px Marcellus,serif;min-width:110px;text-align:right}
+/* 文字や数字が変わっても幅が動かないように固定 */
+#time{flex:none;width:140px;text-align:right;white-space:nowrap;font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#playBtn{min-width:90px}#songSel{width:200px}#diffSel{width:104px}#snap{width:78px}#rate{width:76px}
+.stat{display:inline-block;min-width:2.6em;text-align:right}#saved{display:block;min-height:3.2em}
 #toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);z-index:30;padding:9px 16px;border-radius:20px;background:rgba(58,55,103,.94);color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .hidden{display:none!important}
