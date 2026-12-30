@@ -4,7 +4,7 @@ import pickle, json, sys, collections
 import numpy as np
 
 A = '/home/claude/an/'; OUT = '/home/claude/bephoria/charts/'
-SONGS = {'s1': ('Cool tone', 3), 's2': ('As usual', 0), 's3': ('A refreshing landscape', 0),
+SONGS = {'s1': ('Cool tone', 3), 's2': ('As usual', 0), 's3': ('A refreshing landscape', 3),
          's4': ('Beyond the Sky', 0), 's5': ('Continued notes', 0)}
 DN = ['EASY', 'NORMAL', 'HARD', 'EXPERT']
 TARGET = [1.15, 1.9, 4.0, 7.4]          # notes per second (whole song average)

@@ -42,7 +42,7 @@ footer{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:
 #seek{flex:1;accent-color:#df5a9b}
 /* 文字や数字が変わっても幅が動かないように固定 */
 #time{flex:none;width:140px;text-align:right;white-space:nowrap;font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-#playBtn{min-width:90px}#songSel{width:200px}#diffSel{width:104px}#snap{width:78px}#rate{width:76px}
+#bpm{width:92px}#playBtn{min-width:90px}#songSel{width:200px}#diffSel{width:104px}#snap{width:78px}#rate{width:76px}
 .stat{display:inline-block;min-width:2.6em;text-align:right}#saved{display:block;min-height:3.2em}
 #toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);z-index:30;padding:9px 16px;border-radius:20px;background:rgba(58,55,103,.94);color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -61,7 +61,7 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
  <h1>BEPHORIA<small>譜面エディタ</small></h1>
  <div class="grp"><span>曲</span><select id="songSel" aria-label="曲"></select><button id="openFile" title="手元の音声ファイルを開く">ファイル…</button><input type="file" id="fileIn" accept="audio/*" class="hidden"></div>
  <div class="grp"><span>難易度</span><select id="diffSel" aria-label="難易度"><option value="0">EASY</option><option value="1">NORMAL</option><option value="2">HARD</option><option value="3">EXPERT</option></select></div>
- <div class="grp"><span>BPM</span><input type="number" id="bpm" min="40" max="400" step="0.01" value="120" aria-label="BPM"><button id="tapBpm" title="再生中に拍に合わせて何度か押す">タップ</button><span>頭</span><input type="number" id="ofs" step="1" value="0" aria-label="最初の拍の位置（ミリ秒）" title="最初の拍の位置（ミリ秒）"></div>
+ <div class="grp"><span>BPM</span><input type="number" id="bpm" min="40" max="400" step="0.01" value="120" aria-label="BPM"><button id="tapBpm" title="再生中に拍に合わせて何度か押す">タップ</button><button id="autoBpm" title="曲からBPMと最初の拍の位置を自動で測る">自動</button><span>頭</span><input type="number" id="ofs" step="1" value="0" aria-label="最初の拍の位置（ミリ秒）" title="最初の拍の位置（ミリ秒）"></div>
  <div class="grp"><span>スナップ</span><select id="snap" aria-label="スナップ"><option value="1">1/4</option><option value="2">1/8</option><option value="3">1/12</option><option value="4" selected>1/16</option><option value="6">1/24</option><option value="8">1/32</option><option value="0">なし</option></select></div>
  <div class="grp"><button id="playBtn" class="pri">▶ 再生</button><select id="rate" aria-label="再生速度"><option value="1">×1</option><option value="0.75">×0.75</option><option value="0.5">×0.5</option></select><label class="ck"><input type="checkbox" id="metro">メトロノーム</label><label class="ck"><input type="checkbox" id="clk" checked>ノーツ音</label><select id="clkType" aria-label="ノーツ音の種類"></select><label class="ck"><input type="checkbox" id="rec">キーで録音</label></div>
  <div class="grp"><span>拡大</span><input type="range" id="zoom" min="80" max="900" value="260" aria-label="拡大"></div>
@@ -69,7 +69,7 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
  <div class="grp" title="再生中の画面と音のずれを合わせる（この端末の設定。譜面は変わらない）。再生中に [ ] キーでも調整できます"><span>再生位置</span><button id="eoM" aria-label="再生位置を早く">−</button><b id="eoV" style="min-width:52px;text-align:center;font:400 14px Montserrat,sans-serif">0ms</b><button id="eoP" aria-label="再生位置を遅く">＋</button></div>
  <div class="grp" title="譜面全体を前後に動かす（音とずれているとき）"><span>全体をずらす</span><button id="shM" aria-label="全体を早く">−</button><input type="number" id="shAmt" value="10" step="1" min="1" aria-label="ずらす量（ミリ秒）"><span>ms</span><button id="shP" aria-label="全体を遅く">＋</button></div>
  <div class="grp" title="Shift を押しながら上下にドラッグでも範囲を選べます"><span>範囲</span><button id="selA" title="いまの位置を範囲の始まりにする">ここから</button><button id="selB" title="いまの位置を範囲の終わりにする">ここまで</button><button id="selCopy" title="Ctrl+C">コピー</button><button id="selPaste" title="Ctrl+V（いまの位置に貼り付け）">貼り付け</button><button id="selMir" title="左右を入れ替える">左右反転</button><button id="selQ" title="いちばん近い格子の線に合わせる">拍にそろえる</button><button id="selDel" title="Delete">消す</button><button id="selX" title="Esc" aria-label="範囲を解除">解除</button></div>
- <div class="grp"><button id="lintBtn" title="重なりやずれなど、気になるところを探す">譜面チェック</button></div>
+ <div class="grp"><button id="genBtn" title="いまのBPMと頭の位置で、この難易度の譜面を自動で作る（下書き用）">自動で下書き</button><button id="lintBtn" title="重なりやずれなど、気になるところを探す">譜面チェック</button></div>
  <div class="grp"><button id="undoBtn" title="Ctrl+Z">元に戻す</button><button id="redoBtn" title="Ctrl+Y">やり直す</button><button id="clearBtn">全消去</button><button id="revertBtn" title="続きのデータを捨てて、最後に保存した譜面に戻す">保存版に戻す</button></div>
  <div class="grp"><button id="saveBtn" class="pri">保存</button><button id="testBtn">ゲームで試す</button><button id="jsonBtn">JSON</button></div>
 </header>
@@ -85,6 +85,8 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
   <h2>操作</h2>
   <p><kbd>Space</kbd> 再生／停止（今の位置の1秒前から流れます）　<kbd>Home</kbd> 先頭　<kbd>PageUp</kbd>/<kbd>PageDown</kbd> 1小節戻る／進む　<kbd>M</kbd> ここを開始位置に　<kbd>B</kbd> 開始位置へ　ホイールで時間を移動　<kbd>Ctrl</kbd>+ホイールで拡大　<kbd>Ctrl</kbd>+<kbd>Z</kbd> 元に戻す　<kbd>Ctrl</kbd>+<kbd>Y</kbd> やり直す</p>
   <p>「キーで録音」をオンにすると、再生中に <kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> で叩いた位置にノーツが入ります（押し続けると長押し）。遅めの再生速度がおすすめです。</p>
+  <h2>自動で作る</h2>
+  <p><b>自動</b>は、曲からBPMと頭の位置を測ります。<b>自動で下書き</b>は、いまの難易度の譜面を拍に合わせて作ります。そこから直していくと早く作れます。</p>
   <h2>くり返しを写す</h2>
   <p>「ここから」「ここまで」か、<kbd>Shift</kbd>＋上下ドラッグで範囲を選び、<b>コピー</b>（<kbd>Ctrl</kbd>+<kbd>C</kbd>）。貼りたい位置へ動かして<b>貼り付け</b>（<kbd>Ctrl</kbd>+<kbd>V</kbd>）。続けて押すと、すぐ後ろに並びます。<b>左右反転</b>で変化もつけられます。</p>
   <p><b>拍にそろえる</b>は、ノーツをいちばん近い格子の線に合わせます。範囲を選んでいないときは譜面全体が対象です（左右反転も同じ）。</p>
@@ -120,6 +122,7 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
 <script src="charts/meta.js"></script>
 <script src="sync.js"></script>
 <script src="hit.js"></script>
+<script src="auto.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -187,7 +190,9 @@ async function openSong(s){stop();song=s;buf=null;wave=null;curT=0;draw();toast(
  s.shift=META[s.id]&&META[s.id].sync&&window.decodeShift?decodeShift(buf,META[s.id].sync):0;
  const ch=buf.getChannelData(0),step=Math.floor(buf.sampleRate/200);wave=new Float32Array(Math.ceil(ch.length/step));
  for(let i=0;i<wave.length;i++){let m=0;for(let j=i*step,e=Math.min(ch.length,j+step);j<e;j+=4){const v=Math.abs(ch[j]);if(v>m)m=v}wave[i]=m}
- $('seek').max=buf.duration;loadChart();draw();toast(s.title+' を開きました')}
+ // BPMがまだ分からない曲は、自動で測っておく
+ let tp='';if(!s.builtin&&s.ofs==null&&window.BephAuto&&!(LS('bephoria-chartmeta',{})[s.id]||{}).bpm)try{const t=BephAuto.tempo(buf,s.bpm||0);if(t.conf>=1.45){s.bpm=t.bpm;s.ofs=Math.round(t.ofs*1000);tp='（BPM '+t.bpm+' と測りました）'}}catch(e){}
+ $('seek').max=buf.duration;loadChart();draw();toast(s.title+' を開きました'+tp)}
 const dur=()=>buf?buf.duration:60;
 
 // ---- 再生 ----
@@ -381,6 +386,10 @@ function lint(){const ns=sorted(),R=[],b=beat(),o=bar0(),off=t=>Math.min(...[8,6
   if(n.lane>3&&!n.len&&!ns.some(x=>x.lane===9-n.lane&&Math.abs(x.t-n.t)<.004))R.push([n.t,'翼の短いノーツが片側だけ（両端は同時押しか長押しがおすすめ）'])}
  let pt=-1;for(const n of ns){if(n.t-pt<.004)continue;pt=n.t;const k=ns.filter(x=>x.t<=n.t+.004&&(Math.abs(x.t-n.t)<.004||x.t+x.len>n.t+.004)).length;if(k>=5)R.push([n.t,'同時に '+k+' か所を押さえる'])}
  return R.sort((a,b)=>a[0]-b[0])}
+$('autoBpm').onclick=()=>{if(!buf)return;const t=BephAuto.tempo(buf,0);if(t.conf<1.45){toast('テンポをはっきり測れませんでした。「タップ」か数字で入れてください');return}
+ $('bpm').value=t.bpm;$('ofs').value=Math.round(t.ofs*1000);tempoChanged();draw();toast('BPM '+t.bpm+'、頭 '+$('ofs').value+'ms と測りました。メトロノームで確かめてください')};
+let genAt=0;$('genBtn').onclick=()=>{if(!buf)return;if(playing)stop();if(notes.length&&Date.now()-genAt>3000){genAt=Date.now();toast('いまの譜面を置き換えます。もう一度押すと作ります（元に戻すで戻せます）');return}genAt=0;
+ const c=BephAuto.chart(buf,+$('diffSel').value,{bpm:+$('bpm').value,ofs:bar0()});if(!c){toast('この曲では作れませんでした');return}push();notes=c.notes;sel=null;updInfo();draw();toast(notes.length+' ノーツの下書きを作りました。好きなように直してください')};
 $('lintBtn').onclick=()=>{if(playing)stop();if(!notes.length){toast('ノーツがありません');return}const R=lint(),ns=sorted();let pk=0;for(let i=0,j=0;i<ns.length;i++){while(ns[i].t-ns[j].t>=1)j++;pk=Math.max(pk,i-j+1)}
  const span=Math.max(1,ns[ns.length-1].t-ns[0].t);
  $('lintSum').innerHTML=ns.length+' ノーツ（長押し '+ns.filter(n=>n.len>0).length+'、翼 '+ns.filter(n=>n.lane>3).length+'）　平均 1秒に '+(ns.length/span).toFixed(1)+' 個、いちばん多いところで '+pk+' 個<br>'+(R.length?'気になるところが '+R.length+' か所あります。押すとそこへ移動します。':'気になるところはありませんでした。');

@@ -80,7 +80,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">Ver. 1.2.1</div>
+ <div class="ver">Ver. 1.2.2</div>
  <div class="topic">
   <button class="ib" data-open="newsDlg" aria-label="お知らせ"><img src="ui/ic_notice.png" alt=""></button>
   <button class="ib" data-open="shareDlg" aria-label="友だちに教える"><img src="ui/ic_mail.png" alt=""></button>
@@ -390,17 +390,17 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
  <label for="aFile">曲ファイル（mp3 / wav / ogg など）</label><input class="fi" type="file" id="aFile" accept="audio/*">
  <label for="aTitle">曲名</label><input class="fi" id="aTitle" placeholder="ファイル名から自動で入ります">
  <div class="row2"><div><label for="aArtist">アーティスト</label><input class="fi" id="aArtist" placeholder="任意"></div>
-  <div><label for="aBpm">BPM</label><input class="fi" type="number" id="aBpm" min="40" max="300" placeholder="分かれば"></div></div>
+  <div><label for="aBpm">BPM</label><input class="fi" type="number" id="aBpm" min="40" max="300" placeholder="自動"></div></div>
  <label for="aJk">ジャケット画像（任意）</label><input class="fi" type="file" id="aJk" accept="image/*">
  <label for="aChart">譜面JSON（任意。NORMAL の譜面になります）</label><input class="fi" type="file" id="aChart" accept=".json,application/json">
- <p class="note">譜面は曲から自動で4難易度ぶん作ります。BPM を入れるとノーツが拍にそろいます。追加した曲はこのブラウザに保存されます。</p>
+ <p class="note">テンポを自動で測って、拍に合った譜面を4難易度ぶん作ります。BPM は、分かっているときだけ入れてください。追加した曲はこのブラウザに保存されます。</p>
  <p class="amsg" id="aMsg"></p>
  <div class="mbtns"><button class="cb" data-close="addDlg">やめる</button><button class="cb" id="addSave">追加する</button></div>
 </div></div>
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp">
  <h3>お知らせ<small>NEWS</small></h3><img class="dv" src="ui/divider.png" alt="">
- <div class="news"><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>記録・ミッション・着せかえを追加</li><li>文字の書体と、画面の切り替えを統一</li></ul>
+ <div class="news"><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
  <h4>Ver. 1.0<small>2026.12.29</small></h4><ul><li>全曲の譜面を作り直し</li></ul></div>
  <div class="mbtns"><button class="cb" data-close="newsDlg">閉じる</button></div>
@@ -493,6 +493,7 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
 <script src="charts/meta.js"></script>
 <script src="sync.js"></script>
 <script src="hit.js"></script>
+<script src="auto.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -942,6 +943,10 @@ function jk(s){const r=rt(s.id);if(s.jkUrl)return{style:'background-image:url('+
 function level(ch){if(ch.level>0)return ch.level|0;const n=ch.notes;if(!n||n.length<2)return 1;const ts=n.map(x=>+x.t).sort((a,b)=>a-b),span=Math.max(20,ts[ts.length-1]-ts[0]);
  let peak=0,j=0;for(let i=0;i<ts.length;i++){while(ts[i]-ts[j]>=4)j++;peak=Math.max(peak,i-j+1)}
  return Math.max(1,Math.min(15,Math.round(1+.8*ts.length/span+.7*peak/4)))}
+// 追加した曲：テンポと小節の頭を測る（測れない曲＝テンポが揺れる曲などは null）
+function tempoOf(s,buf){const r=rt(s.id);if(r.tp!==undefined)return r.tp;r.tp=null;try{const t=window.BephAuto.tempo(buf,s.bpm||0);if(t.conf>=1.45)r.tp=t}catch(e){}
+ if(r.tp&&(s.bpm!==r.tp.bpm||s.ofs==null)){s.bpm=r.tp.bpm;s.ofs=Math.round(r.tp.ofs*1000);if(canSave&&s.audio)DB.put(s).catch(()=>{})}return r.tp}
+function makeChart(s,buf,d){const t=tempoOf(s,buf);if(t)try{const c=window.BephAuto.chart(buf,d,t);if(c&&c.notes.length>20)return c}catch(e){}return autoChart(buf,d,s.bpm||0)}
 async function prepare(s){const r=rt(s.id);
  if(!r.buf){const ab=s.url?await (await fetch(s.url)).arrayBuffer():await s.audio.arrayBuffer();r.buf=await ac().decodeAudioData(ab)}
  // 内蔵曲：デコードのずれを測って、内蔵譜面に足す
@@ -950,7 +955,7 @@ async function prepare(s){const r=rt(s.id);
  for(let d=0;d<4;d++){
   if(!r.off[d]){let c=null;
    if(BCH[s.id]){try{const j=await (await fetch(BCH[s.id][d])).json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}}
-   r.off[d]=c||(d===1&&hand?hand:autoChart(r.buf,d,s.bpm||0));r.off[d].builtin=!!c}
+   r.off[d]=c||(d===1&&hand?hand:makeChart(s,r.buf,d));r.off[d].builtin=!!c}
   r.cus[d]=cu[d]&&Array.isArray(cu[d].notes)&&cu[d].notes.length?cu[d]:null;
   r.custom[d]=!!(r.cus[d]&&use[s.id+':'+d]==='c');
   r.charts[d]=r.custom[d]?r.cus[d]:r.off[d];r.lv[d]=level(r.charts[d])}
@@ -980,7 +985,7 @@ const fmt=t=>{t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(
 function renderDetail(){const s=song(),r=rt(s.id),j=jk(s);
  $('dJk').setAttribute('style',j.style);$('dJk').innerHTML=j.inner;setBg(j.style);
  $('dTitle').textContent=s.title;$('dArtist').textContent=s.artist||'—';
- const du=r.dur||s.dur;$('dLen').textContent=(du?'⏱ '+fmt(du):'')+(s.bpm?'　BPM '+s.bpm:'');
+ const du=r.dur||s.dur;$('dLen').textContent=(du?'⏱ '+fmt(du):'')+(s.bpm?'　BPM '+Math.round(s.bpm):'');
  const f=FAV.has(s.id);$('favBtn').classList.toggle('on',f);$('favBtn').setAttribute('aria-pressed',f);
  document.querySelectorAll('.df').forEach((b,i)=>{b.classList.toggle('on',i===diff);b.setAttribute('aria-pressed',i===diff);b.querySelector('span').textContent='Lv.'+(r.lv[i]||(META[s.id]&&META[s.id].levels[i])||'–')+(r.custom&&r.custom[i]?' ✎':'')});
  const b=BEST[s.id+':'+diff];
@@ -1106,7 +1111,7 @@ $('addSave').onclick=async()=>{const f=$('aFile').files[0];if(!f){$('aMsg').text
  $('aMsg').textContent='読み込み中…';$('addSave').disabled=true;
  try{const buf=await ac().decodeAudioData(await f.arrayBuffer());
   const s={id:'s'+Date.now().toString(36),title:$('aTitle').value.trim()||f.name.replace(/\.[^.]+$/,''),artist:$('aArtist').value.trim(),bpm:Math.max(0,+$('aBpm').value||0),audio:f,jacket:$('aJk').files[0]||null,chart,added:Date.now()};
-  rt(s.id).buf=buf;
+  rt(s.id).buf=buf;$('aMsg').textContent='テンポを測って譜面を作っています…';await new Promise(r=>setTimeout(r,40));tempoOf(s,buf);
   if(canSave){try{await DB.put(s)}catch(e){canSave=false}}
   songs.push(s);modal('addDlg',false);if(tab==='fav')setTab('all');selectSong(s.id,true);
   toast(canSave?'「'+s.title+'」を追加しました':'「'+s.title+'」を追加しました（この環境では保存できないため、閉じると消えます）')}
