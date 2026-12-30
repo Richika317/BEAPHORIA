@@ -6,22 +6,25 @@
 <title>BEPHORIA 譜面エディタ</title>
 <meta name="claude:search" content="BEPHORIA の譜面エディタ。曲の波形とBPMの格子の上に、6レーンのノーツと長押しをクリックで置き、再生しながらキーで録音もできる。作った譜面はブラウザに保存してゲームで遊べ、JSONでコピーもできる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Montserrat;font-weight:400 500;font-display:swap;src:url(fonts/montserrat-500.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/montserrat-600.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:700 900;font-display:swap;src:url(fonts/montserrat-800.woff2) format("woff2")}
 :root{--ink:#3a3767;--dim:#7a77a3;--gold:#c79d52;--pink:#df5a9b;--cyan:#1fa9c6;--line:#e3d3ad}
 *{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
-html,body{margin:0;height:100%;overflow:hidden;background:#e9e7f7;color:var(--ink);font:14px/1.4 "M PLUS 1p",system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9e7f7;color:var(--ink);font:14px/1.4 Montserrat,"M PLUS 1p",system-ui,sans-serif}
 body{display:flex;flex-direction:column}
 header{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:linear-gradient(180deg,#fff,#f3f1fc);border-bottom:2px solid var(--line);box-shadow:0 2px 10px rgba(70,60,130,.12);z-index:2}
-header h1{margin:0 6px 0 0;font:400 17px Marcellus,serif;letter-spacing:.12em;white-space:nowrap}
-header h1 small{font:700 11px "M PLUS 1p",sans-serif;color:var(--dim);letter-spacing:0;margin-left:6px}
+header h1{margin:0 6px 0 0;font:400 17px Montserrat,sans-serif;letter-spacing:.12em;white-space:nowrap}
+header h1 small{font:700 11px Montserrat,"M PLUS 1p",sans-serif;color:var(--dim);letter-spacing:0;margin-left:6px}
 .grp{display:flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid #e2dcef;border-radius:10px;background:rgba(255,255,255,.7)}
 .grp>span{font-size:11px;color:var(--dim);white-space:nowrap}
-select,input[type=number]{font:14px "M PLUS 1p",sans-serif;color:var(--ink);border:1px solid #d9cfae;border-radius:7px;background:#fff;min-height:32px;padding:0 6px}
+select,input[type=number]{font:14px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);border:1px solid #d9cfae;border-radius:7px;background:#fff;min-height:32px;padding:0 6px}
 input[type=number]{width:72px}
-button{font:700 13px "M PLUS 1p",sans-serif;color:var(--ink);border:1px solid #d9cfae;border-radius:8px;background:#fff;min-height:32px;padding:0 10px;cursor:pointer;white-space:nowrap}
+button{font:700 13px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);border:1px solid #d9cfae;border-radius:8px;background:#fff;min-height:32px;padding:0 10px;cursor:pointer;white-space:nowrap}
 button:hover{background:#fff8e8}
 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 button.pri{background:linear-gradient(90deg,#f08bc0,#c88bf0);border:0;color:#fff}
@@ -30,10 +33,10 @@ label.ck{display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowr
 main{flex:1;position:relative;display:flex;min-height:0}
 #cv{flex:1;display:block;touch-action:none;cursor:crosshair}
 #side{flex:none;width:250px;overflow-y:auto;padding:10px 12px;background:rgba(255,255,255,.75);border-left:2px solid var(--line);font-size:12px;color:var(--dim)}
-#side h2{margin:4px 0 6px;font:800 13px "M PLUS 1p",sans-serif;color:var(--ink)}
+#side h2{margin:4px 0 6px;font:800 13px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink)}
 #side p{margin:0 0 8px;line-height:1.6}
-#side kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid #cfc8e6;border-bottom-width:2px;border-radius:4px;background:#fff;font:700 11px Marcellus,serif;color:var(--ink);text-align:center}
-.stat{font:400 15px Marcellus,serif;color:var(--ink)}
+#side kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid #cfc8e6;border-bottom-width:2px;border-radius:4px;background:#fff;font:700 11px Montserrat,sans-serif;color:var(--ink);text-align:center}
+.stat{font:400 15px Montserrat,sans-serif;color:var(--ink)}
 footer .nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}footer .nav input[type=number]{width:58px}
 footer{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-top:2px solid var(--line)}
 #seek{flex:1;accent-color:#df5a9b}
@@ -62,7 +65,7 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
  <div class="grp"><button id="playBtn" class="pri">▶ 再生</button><select id="rate" aria-label="再生速度"><option value="1">×1</option><option value="0.75">×0.75</option><option value="0.5">×0.5</option></select><label class="ck"><input type="checkbox" id="metro">メトロノーム</label><label class="ck"><input type="checkbox" id="clk" checked>ノーツ音</label><select id="clkType" aria-label="ノーツ音の種類"></select><label class="ck"><input type="checkbox" id="rec">キーで録音</label></div>
  <div class="grp"><span>拡大</span><input type="range" id="zoom" min="80" max="900" value="260" aria-label="拡大"></div>
  <div class="grp"><label class="ck" title="両端レーンの短いノーツを左右同時に置く"><input type="checkbox" id="fxRule" checked>両端は同時押し</label><label class="ck" title="オンのとき、BPMや頭を変えると置いたノーツも拍に合わせて動く"><input type="checkbox" id="follow">BPM・頭の変更にノーツも合わせる</label></div>
- <div class="grp" title="再生中の画面と音のずれを合わせる（この端末の設定。譜面は変わらない）。再生中に [ ] キーでも調整できます"><span>再生位置</span><button id="eoM" aria-label="再生位置を早く">−</button><b id="eoV" style="min-width:52px;text-align:center;font:400 14px Marcellus,serif">0ms</b><button id="eoP" aria-label="再生位置を遅く">＋</button></div>
+ <div class="grp" title="再生中の画面と音のずれを合わせる（この端末の設定。譜面は変わらない）。再生中に [ ] キーでも調整できます"><span>再生位置</span><button id="eoM" aria-label="再生位置を早く">−</button><b id="eoV" style="min-width:52px;text-align:center;font:400 14px Montserrat,sans-serif">0ms</b><button id="eoP" aria-label="再生位置を遅く">＋</button></div>
  <div class="grp" title="譜面全体を前後に動かす（音とずれているとき）"><span>全体をずらす</span><button id="shM" aria-label="全体を早く">−</button><input type="number" id="shAmt" value="10" step="1" min="1" aria-label="ずらす量（ミリ秒）"><span>ms</span><button id="shP" aria-label="全体を遅く">＋</button></div>
  <div class="grp"><button id="undoBtn" title="Ctrl+Z">元に戻す</button><button id="clearBtn">全消去</button><button id="revertBtn" title="続きのデータを捨てて、最後に保存した譜面に戻す">保存版に戻す</button></div>
  <div class="grp"><button id="saveBtn" class="pri">保存</button><button id="testBtn">ゲームで試す</button><button id="jsonBtn">JSON</button></div>
@@ -234,9 +237,9 @@ function draw(){if(!L||!L.w)layout();layout();const{w,h,xs,jy}=L;
  const b=beat(),o=(+$('ofs').value||0)/1000,dv=+$('snap').value||4,gs=b/dv;
  if(gs*zoom>4){let k=Math.ceil((tBot-o)/gs);for(;;k++){const t=o+k*gs;if(t>tTop)break;if(t<0)continue;const y=yOf(t),onB=Math.abs(k%dv)===0,bi=Math.round((t-o)/b),onM=onB&&((bi%4)+4)%4===0;
   g.strokeStyle=onM?'rgba(255,214,140,.7)':onB?'rgba(255,255,255,.35)':'rgba(255,255,255,.1)';g.lineWidth=onM?2:1;g.beginPath();g.moveTo(L.x0-4,y);g.lineTo(L.x1+4,y);g.stroke();
-  if(onM){g.fillStyle='rgba(255,214,140,.9)';g.font='11px Marcellus,serif';g.textAlign='right';g.fillText(String(Math.floor(bi/4)+1),L.x0-10,y+4)}}}
+  if(onM){g.fillStyle='rgba(255,214,140,.9)';g.font='11px Montserrat,sans-serif';g.textAlign='right';g.fillText(String(Math.floor(bi/4)+1),L.x0-10,y+4)}}}
  // 秒数
- g.fillStyle='rgba(255,255,255,.45)';g.font='10px Marcellus,serif';g.textAlign='left';for(let s=Math.max(0,Math.ceil(tBot));s<=tTop;s++){const y=yOf(s);g.fillText(fmt(s,true),L.x1+8,y+3)}
+ g.fillStyle='rgba(255,255,255,.45)';g.font='10px Montserrat,sans-serif';g.textAlign='left';for(let s=Math.max(0,Math.ceil(tBot));s<=tTop;s++){const y=yOf(s);g.fillText(fmt(s,true),L.x1+8,y+3)}
  // ノーツ
  const all=notes.concat(pend?[pend]:[]);
  for(const n of all){const c=colX(n.lane);if(!c)continue;const[cx,cw]=c,y=yOf(n.t),fx=n.lane>=4,ye=yOf(n.t+n.len);if(ye>h+20||y<-20&&ye<-20)continue;
@@ -248,12 +251,12 @@ function draw(){if(!L||!L.w)layout();layout();const{w,h,xs,jy}=L;
  if(hover&&!pend&&hover.l!=null){const c=colX(hover.l),y=yOf(hover.t);if(c){g.strokeStyle='rgba(255,255,255,.6)';g.setLineDash([4,3]);rr(c[0]+3,y-6,c[1]-6,12,4);g.stroke();
    if(hover.l>=4&&$('fxRule').checked){const o2=colX(hover.l===4?5:4);rr(o2[0]+3,y-6,o2[1]-6,12,4);g.stroke()}g.setLineDash([])}}
  // 開始位置の印
- if(mark!=null){const y=yOf(mark);if(y>-10&&y<h){g.strokeStyle='#5fe0a0';g.lineWidth=2;g.setLineDash([8,5]);g.beginPath();g.moveTo(L.x0-30,y);g.lineTo(L.x1+30,y);g.stroke();g.setLineDash([]);g.fillStyle='#5fe0a0';g.font='700 11px "M PLUS 1p",sans-serif';g.textAlign='right';g.fillText('開始',L.x0-12,y-4)}}
+ if(mark!=null){const y=yOf(mark);if(y>-10&&y<h){g.strokeStyle='#5fe0a0';g.lineWidth=2;g.setLineDash([8,5]);g.beginPath();g.moveTo(L.x0-30,y);g.lineTo(L.x1+30,y);g.stroke();g.setLineDash([]);g.fillStyle='#5fe0a0';g.font='700 11px Montserrat,"M PLUS 1p",sans-serif';g.textAlign='right';g.fillText('開始',L.x0-12,y-4)}}
  // 判定ライン
  g.strokeStyle='#ff6fb0';g.lineWidth=3;g.shadowColor='#ff6fb0';g.shadowBlur=10;g.beginPath();g.moveTo(L.x0-8,jy);g.lineTo(L.x1+8,jy);g.stroke();g.shadowBlur=0;
- g.fillStyle='rgba(20,18,40,.85)';g.fillRect(0,jy+4,w,h-jy);g.textAlign='center';g.font='700 12px "M PLUS 1p",sans-serif';
+ g.fillStyle='rgba(20,18,40,.85)';g.fillRect(0,jy+4,w,h-jy);g.textAlign='center';g.font='700 12px Montserrat,"M PLUS 1p",sans-serif';
  const LB={4:'S',0:'D',1:'F',2:'J',3:'K',5:'L'};for(const[cx,cw,l]of xs){g.fillStyle=held.has(l)?'#fff':l>=4?'#ffcf86':'#bfefff';g.fillText(LB[l]+(l>=4?'（翼）':''),cx+cw/2,jy+24)}
- if(!buf){g.fillStyle='#fff';g.font='700 15px "M PLUS 1p",sans-serif';g.fillText('曲を読み込んでいます…',w/2,h/2)}
+ if(!buf){g.fillStyle='#fff';g.font='700 15px Montserrat,"M PLUS 1p",sans-serif';g.fillText('曲を読み込んでいます…',w/2,h/2)}
  $('time').textContent=(curT<0?'-':'')+fmt(Math.abs(curT))+' / '+fmt(dur(),true);if(!seeking)$('seek').value=curT}
 function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
 const fmt=(t,short)=>{const m=Math.floor(t/60),s=t-m*60;return m+':'+(short?String(Math.floor(s)).padStart(2,'0'):s.toFixed(2).padStart(5,'0'))};

@@ -129,9 +129,13 @@ def fx_plan(X, d, budget=0):
     def hold(j, ln):
         nonlocal side
         holds.append((j, ln, side)); side = 9 - side
-    for a, b in WINGS[X['sid']]:
+    for m, (a, b) in enumerate(WINGS[X['sid']]):
+        side = 5 if m % 2 else 4; final = m == len(WINGS[X['sid']]) - 1      # each chorus starts on the other side; the last one gets two-bar holds
         for i in range(b - a):
             j = (a + i) * 16; last = i == b - a - 1
+            if final and d >= 2 and i % 4 in (1, 2):
+                if i % 4 == 1: hold(j, 28)
+                continue
             if d == 0:
                 if i % 2 == 0: hold(j, 12)
             elif d == 1:
