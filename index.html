@@ -32,6 +32,12 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;m
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:10px}
 p,small,.note{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* zoom */
+@media (min-width:2300px) and (min-height:1200px) and (orientation:landscape){#title .logo-wrap{width:min(40vw,860px)}#title .menu{width:min(30vw,660px)}}
+/* 大きな画面では、曲選択・リザルト・ダイアログを画面に合わせて大きくする */
+@media (min-width:1440px) and (min-height:760px){#select,#result,.modal .mp,.topic,.dia,.ver,#quitBtn{zoom:1.18}}
+@media (min-width:1700px) and (min-height:860px){#select,#result,.modal .mp,.topic,.dia,.ver,#quitBtn{zoom:1.4}}
+@media (min-width:2300px) and (min-height:1200px){#select,#result,.modal .mp,.topic,.dia,.ver,#quitBtn{zoom:1.8}}
 </style>
 </head>
 <body>
@@ -80,7 +86,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">Ver. 1.2.2</div>
+ <div class="ver">Ver. 1.2.3</div>
  <div class="topic">
   <button class="ib" data-open="newsDlg" aria-label="お知らせ"><img src="ui/ic_notice.png" alt=""></button>
   <button class="ib" data-open="shareDlg" aria-label="友だちに教える"><img src="ui/ic_mail.png" alt=""></button>
@@ -227,7 +233,7 @@ p,small,.note{text-wrap:pretty}
 }
 /* スコア枠・PLAYの文字は、枠の大きさに合わせる */
 @supports (container-type:inline-size){
- .score{container-type:inline-size}.sc-l{font-size:clamp(7px,5.4cqw,12px)}.sc-v{font-size:clamp(11px,10.4cqw,26px);letter-spacing:0}.sc-b{font-size:clamp(6.5px,4.7cqw,11px);left:8%;right:8%}.fc{font-size:clamp(6px,4.6cqw,10px)}
+ .score{container-type:inline-size}.sc-l{font-size:clamp(7px,5.4cqw,12px)}.sc-v{font-size:clamp(11px,10.4cqw,26px);letter-spacing:0}.score .fc{left:38%!important;top:5.5%!important;bottom:auto!important;right:auto!important;transform:none!important;font-size:clamp(6px,4.2cqw,12px)!important;line-height:1.6!important;letter-spacing:.08em}.sc-b{font-size:clamp(6.5px,4.4cqw,11px);left:10%;right:12%}.fc{font-size:clamp(6px,4.6cqw,10px)}
  .pb{container-type:inline-size}.pb b{font-size:clamp(13px,16cqw,34px)}
 }
 </style>
@@ -400,7 +406,7 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp">
  <h3>お知らせ<small>NEWS</small></h3><img class="dv" src="ui/divider.png" alt="">
- <div class="news"><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>文字の書体と、画面の切り替えを統一</li></ul>
+ <div class="news"><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>大きな画面では、文字やボタンも大きく表示</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
  <h4>Ver. 1.0<small>2026.12.29</small></h4><ul><li>全曲の譜面を作り直し</li></ul></div>
  <div class="mbtns"><button class="cb" data-close="newsDlg">閉じる</button></div>
@@ -489,11 +495,11 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
 <div id="wipe" aria-hidden="true"><i></i><i></i><b></b></div>
 <div id="toast" role="status"></div>
 
-<script src="touch.js"></script>
-<script src="charts/meta.js"></script>
-<script src="sync.js"></script>
-<script src="hit.js"></script>
-<script src="auto.js"></script>
+<script src="touch.js?v=123"></script>
+<script src="charts/meta.js?v=123"></script>
+<script src="sync.js?v=123"></script>
+<script src="hit.js?v=123"></script>
+<script src="auto.js?v=123"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -685,7 +691,7 @@ function draw(t){
  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  g.setTransform(dpr,0,0,dpr,0,0);
  const SK=SKINS[S.skin]||SKINS.white;
- const port=h>w*1.1,hy=port?h*.2:h*.08,jy=port?h*.8:h*.76,cx=w/2,D=.35,zFar=D*9,Uo=Math.min(w*(port?.8:.94),720,(jy-hy)*2.2)/5.6,Uc=Uo*1.25,wo=G.wo,pn=performance.now(),cm=calm();
+ const port=h>w*1.1,hy=port?h*.2:h*.08,jy=port?h*.8:h*.76,cx=w/2,D=.35,zFar=D*9,K=w>=2300&&h>=1200?1.8:w>=1700&&h>=860?1.4:w>=1440&&h>=760?1.18:1,Uo=Math.min(w*(port?.8:.94),720*K,(jy-hy)*2.2)/5.6,Uc=Uo*1.25,wo=G.wo,pn=performance.now(),cm=calm();
  // とじている間は4レーンが広く、ひらくと左右のぶんだけ狭くなる
  let U=Uc+(Uo-Uc)*wo;
  // 拍に合わせて弱まる光（速い曲は2拍に1回）
@@ -797,20 +803,20 @@ function draw(t){
  const zk=Math.max(zB+.02,-D*.18),[,yk]=P(0,zk);
  g.textAlign='center';g.textBaseline='middle';
  for(let l=0;l<6;l++){const fx=l>=4,[a0]=P(LX[l][0],zk),[b0]=P(LX[l][1],zk),on=lit(l);if(fx){if(wo<.05)continue;g.globalAlpha=wo}
-  g.fillStyle=on?'rgb('+(fx?SK.fx:SK.bt)+')':SK.keyOff[fx?1:0];rr(a0+3,yk-4,b0-a0-6,28,6);g.fill();
-  const lb=touchUI?'':LBL[l];g.font='700 '+((b0-a0)<60?11:14)+'px Montserrat,sans-serif';
-  g.fillStyle=on?'#05040c':SK.keyTx[fx?1:0];g.fillText(lb,(a0+b0)/2,yk+10);g.globalAlpha=1}
+  g.fillStyle=on?'rgb('+(fx?SK.fx:SK.bt)+')':SK.keyOff[fx?1:0];rr(a0+3,yk-4,b0-a0-6,28*K,6);g.fill();
+  const lb=touchUI?'':LBL[l];g.font='700 '+Math.round(((b0-a0)<60?11:14)*K)+'px Montserrat,sans-serif';
+  g.fillStyle=on?'#05040c':SK.keyTx[fx?1:0];g.fillText(lb,(a0+b0)/2,yk-4+14*K);g.globalAlpha=1}
  g.restore();g.textAlign='center';g.textBaseline='middle';
  const by=hy+(jy-hy)*.55,jd=jy-(h<420?42:70);
- if(G.j&&pn-G.j.at<500){const p=(pn-G.j.at)/500;g.globalAlpha=1-p*p;const jt=JTXT[G.j.k]+(G.j.pp?'+':'');if(G.j.pp){const jg=g.createLinearGradient(0,jd-16,0,jd+16);jg.addColorStop(0,'#fffbe6');jg.addColorStop(.5,'#ffd86b');jg.addColorStop(1,'#ff9ed0');g.fillStyle=jg}else g.fillStyle=JCOL[G.j.k];g.font='900 '+Math.round(Math.min(34,Uo*.44)*(1+.15*(1-p)))+'px Montserrat,sans-serif';g.lineWidth=5;g.strokeStyle='rgba(10,8,30,.75)';g.strokeText(jt,cx,jd);g.fillText(jt,cx,jd);
+ if(G.j&&pn-G.j.at<500){const p=(pn-G.j.at)/500;g.globalAlpha=1-p*p;const jt=JTXT[G.j.k]+(G.j.pp?'+':'');if(G.j.pp){const jg=g.createLinearGradient(0,jd-16,0,jd+16);jg.addColorStop(0,'#fffbe6');jg.addColorStop(.5,'#ffd86b');jg.addColorStop(1,'#ff9ed0');g.fillStyle=jg}else g.fillStyle=JCOL[G.j.k];g.font='900 '+Math.round(Math.min(34*K,Uo*.44)*(1+.15*(1-p)))+'px Montserrat,sans-serif';g.lineWidth=5;g.strokeStyle='rgba(10,8,30,.75)';g.strokeText(jt,cx,jd);g.fillText(jt,cx,jd);
   if(G.j.d!=null&&G.j.k!=='P'&&G.j.k!=='M'){g.font='700 13px Montserrat,sans-serif';g.fillText(G.j.d<0?'FAST':'SLOW',cx,jd+26)}g.globalAlpha=1}
- if(G.combo>=5&&!(G.resumeAt!=null&&t<G.resumeAt)){const pp=1+.16*Math.max(0,1-(pn-G.pop)/110);g.fillStyle='rgba(255,255,255,.9)';g.font='900 '+Math.round(Math.min(60,Uo*.7)*pp)+'px Montserrat,sans-serif';g.lineWidth=6;g.strokeStyle='rgba(10,8,30,.7)';g.strokeText(G.combo,cx,by-14);g.fillText(G.combo,cx,by-14);g.font='700 12px Montserrat,sans-serif';g.fillStyle='#9c95c7';g.fillText('COMBO',cx,by+18)}
+ if(G.combo>=5&&!(G.resumeAt!=null&&t<G.resumeAt)){const pp=1+.16*Math.max(0,1-(pn-G.pop)/110);g.fillStyle='rgba(255,255,255,.9)';g.font='900 '+Math.round(Math.min(60*K,Uo*.7)*pp)+'px Montserrat,sans-serif';g.lineWidth=6;g.strokeStyle='rgba(10,8,30,.7)';g.strokeText(G.combo,cx,by-14*K);g.fillText(G.combo,cx,by-14*K);g.font='700 '+Math.round(12*K)+'px Montserrat,sans-serif';g.fillStyle='#9c95c7';g.fillText('COMBO',cx,by+18*K)}
  // 翼がひらく合図、コンボの節目
- {const ban=(txt,at,dur,y,size,c1,c2)=>{const p=(pn-at)/dur;if(p<0||p>=1)return;const a=Math.min(1,p*8,(1-p)*4),k=cm?1:1+.25*Math.max(0,1-p*7),bw=Math.min(w*.9,430)*Math.min(1,p*6);g.globalAlpha=a;const lg=g.createLinearGradient(cx-bw/2,0,cx+bw/2,0);lg.addColorStop(0,'rgba(20,10,50,0)');lg.addColorStop(.5,'rgba(20,10,50,.72)');lg.addColorStop(1,'rgba(20,10,50,0)');g.fillStyle=lg;g.fillRect(cx-bw/2,y-size*.95,bw,size*1.9);
-   const tg=g.createLinearGradient(0,y-size/2,0,y+size/2);tg.addColorStop(0,c1);tg.addColorStop(1,c2);g.fillStyle=tg;g.textAlign='center';g.font='900 '+Math.round(size*k)+'px Montserrat,sans-serif';g.fillText(txt,cx,y);g.globalAlpha=1},fs=Math.min(30,w*.066),yb=hy+(jy-hy)*.24;
+ {const ban=(txt,at,dur,y,size,c1,c2)=>{const p=(pn-at)/dur;if(p<0||p>=1)return;const a=Math.min(1,p*8,(1-p)*4),k=cm?1:1+.25*Math.max(0,1-p*7),bw=Math.min(w*.9,430*K)*Math.min(1,p*6);g.globalAlpha=a;const lg=g.createLinearGradient(cx-bw/2,0,cx+bw/2,0);lg.addColorStop(0,'rgba(20,10,50,0)');lg.addColorStop(.5,'rgba(20,10,50,.72)');lg.addColorStop(1,'rgba(20,10,50,0)');g.fillStyle=lg;g.fillRect(cx-bw/2,y-size*.95,bw,size*1.9);
+   const tg=g.createLinearGradient(0,y-size/2,0,y+size/2);tg.addColorStop(0,c1);tg.addColorStop(1,c2);g.fillStyle=tg;g.textAlign='center';g.font='900 '+Math.round(size*k)+'px Montserrat,sans-serif';g.fillText(txt,cx,y);g.globalAlpha=1},fs=Math.min(30*K,w*.066),yb=hy+(jy-hy)*.24;
   if(G.wbar>0)ban('WING OPEN',G.wbar,1300,yb,fs,'#fff7dc','#ffc66b');if(G.mile&&!(G.wbar>0&&pn-G.wbar<1300))ban(G.mile.n+' COMBO!',G.mile.at,1000,yb,fs,'#ffffff','#8fe9ff')}
  // ---- 上部の表示。位置と幅はすべて固定（文字や数字が変わっても動かない）
- {const sc=Math.floor(1e6*G.acc/G.total),small=w<600;
+ g.save();g.scale(K,K);{const w=innerWidth/K,h=innerHeight/K;{const sc=Math.floor(1e6*G.acc/G.total),small=w<600;
   const top=g.createLinearGradient(0,0,0,88);top.addColorStop(0,'rgba(8,6,26,.74)');top.addColorStop(1,'rgba(8,6,26,0)');g.fillStyle=top;g.fillRect(0,0,w,88);
   g.fillStyle='rgba(255,255,255,.14)';g.fillRect(0,0,w,3);const pb=g.createLinearGradient(0,0,w,0);pb.addColorStop(0,'#8fe9ff');pb.addColorStop(1,'#ff6fb0');g.fillStyle=pb;g.fillRect(0,0,w*Math.max(0,Math.min(1,(t-Math.max(0,G.from0))/(G.endT-Math.max(0,G.from0)))),3);
   // スコア：1桁ずつ同じ幅のマスに描く
@@ -828,7 +834,7 @@ function draw(t){
   if(v>0){const gg=g.createLinearGradient(gx,0,gx+gw,0);gg.addColorStop(0,ok?'#ffb86b':'#49c8e8');gg.addColorStop(1,ok?'#ff6fb0':'#8fe9ff');g.fillStyle=gg;rr(gx,gy,Math.max(3,gw*v),gh,3);g.fill()}
   g.fillStyle='rgba(255,255,255,.9)';g.fillRect(gx+gw*.7-1,gy-3,2,gh+6);
   g.font='700 11px Montserrat,sans-serif';g.fillStyle=ok?'#ffd27a':'#bfefff';digits(String(Math.floor(v*100)),gx+gw+30,gy+4.5,8.6);g.textAlign='left';g.fillText('%',gx+gw+32,gy+4.5);
-  if(lw>=gw+110&&h>420){g.textAlign='left';g.fillStyle=ok?'#ffd27a':'rgba(255,255,255,.28)';g.fillText('CLEAR',gx+gw+50,gy+4.5)}}
+  if(lw>=gw+110&&h>420){g.textAlign='left';g.fillStyle=ok?'#ffd27a':'rgba(255,255,255,.28)';g.fillText('CLEAR',gx+gw+50,gy+4.5)}}}g.restore();
  if(G.spdAt&&pn-G.spdAt<1200){g.textAlign='center';g.font='800 18px Montserrat,sans-serif';g.fillStyle='rgba(255,255,255,'+Math.min(1,(1200-(pn-G.spdAt))/300)+')';g.fillText('SPEED × '+S.speed.toFixed(1),cx,h*.62)}
  if(G.auto){g.textAlign='center';g.font='700 13px Montserrat,sans-serif';g.fillStyle='rgba(255,255,255,'+(.55+.3*Math.sin(pn/300))+')';g.fillText('AUTO PLAY',cx,h-10)}
  // 開始前：曲名・難易度のカード
@@ -954,7 +960,7 @@ async function prepare(s){const r=rt(s.id);
  const hand=s.chart&&Array.isArray(s.chart.notes)?s.chart:null,cu=CUSTOM()[s.id]||{},use=USE();r.custom={};r.off=r.off||{};r.cus={};
  for(let d=0;d<4;d++){
   if(!r.off[d]){let c=null;
-   if(BCH[s.id]){try{const j=await (await fetch(BCH[s.id][d])).json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}}
+   if(BCH[s.id]){try{const j=await (await fetch(BCH[s.id][d]+'?v=123')).json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}}
    r.off[d]=c||(d===1&&hand?hand:makeChart(s,r.buf,d));r.off[d].builtin=!!c}
   r.cus[d]=cu[d]&&Array.isArray(cu[d].notes)&&cu[d].notes.length?cu[d]:null;
   r.custom[d]=!!(r.cus[d]&&use[s.id+':'+d]==='c');
