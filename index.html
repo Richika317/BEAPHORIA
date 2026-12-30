@@ -23,6 +23,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:non
 img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 canvas{touch-action:none;display:block;position:fixed;inset:0;width:100%;height:100%}
+p,label,li,small,.news,.note,#toast{line-break:strict;word-break:auto-phrase;text-wrap:pretty}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin:0;height:100%;background:#cfd3f3;color:var(--ink);font:16px/1.5 Montserrat,"M PLUS 1p",system-ui,sans-serif;overflow:hidden}
 .hidden{display:none!important}
 .ib{border:0;background:none;padding:0;cursor:pointer;display:block;transition:transform .12s,filter .12s;-webkit-tap-highlight-color:transparent}
@@ -79,7 +80,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">Ver. 1.2.0</div>
+ <div class="ver">Ver. 1.2.1</div>
  <div class="topic">
   <button class="ib" data-open="newsDlg" aria-label="お知らせ"><img src="ui/ic_notice.png" alt=""></button>
   <button class="ib" data-open="shareDlg" aria-label="友だちに教える"><img src="ui/ic_mail.png" alt=""></button>
@@ -177,6 +178,8 @@ p,small,.note{text-wrap:pretty}
 .rec{border-bottom:1px solid #eadbb8;padding:8px 0}.rec b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rec div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}.rec span{display:block;text-align:center;border-radius:8px;border:1.5px solid var(--c);padding:3px 0;height:44px;font-size:11px;line-height:17px;color:var(--dim)}.rec span i{display:block;font:800 13px/17px Montserrat,sans-serif;color:var(--ink)}.rec span.f{background:#fff5d6}.rec span.n{opacity:.4}
 .mis{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #eadbb8;font-size:14px}.mis u{text-decoration:none;width:24px;height:24px;border-radius:50%;border:2px solid #d5d1ec;display:grid;place-items:center;font-size:13px;color:transparent}.mis.ok u{background:linear-gradient(135deg,#ffd98a,#f3a5cd);border-color:#fff;color:#fff}.mis small{font:600 12px Montserrat,sans-serif;color:var(--dim);white-space:nowrap}.mis .bar{height:4px;border-radius:2px;background:#e8e4f5;margin-top:3px;overflow:hidden}.mis .bar i{display:block;height:100%;background:linear-gradient(90deg,#8fe9ff,#df5a9b)}
 .fxs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}.fxs button{min-height:92px;border:2px solid #e0dcf0;border-radius:12px;background:#241d4a;color:#fff;font:700 13px Montserrat,"M PLUS 1p",sans-serif;cursor:pointer;padding:8px;display:grid;justify-items:center;align-content:center;gap:6px}.fxs button.on{border-color:var(--pink);box-shadow:0 0 0 3px rgba(223,90,155,.25)}.fxs button:disabled{opacity:.55;cursor:default}.fxs i{width:46px;height:20px;border-radius:50%;border:3px solid;box-shadow:0 0 14px currentColor}.fxs small{font-weight:400;font-size:11px;opacity:.85}
+.step{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:14px;color:var(--dim)}.step b{width:3em;text-align:center;font:700 18px Montserrat,sans-serif;color:var(--ink)}.step button{width:44px;height:44px;border:1px solid #e0c891;border-radius:12px;background:#fff;font:700 18px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+.pad{display:grid;place-items:center;width:100%;min-height:120px;margin-top:12px;border:2px solid #e0c891;border-radius:16px;background:linear-gradient(180deg,#fff,#f1ebfb);font:700 16px/1.5 Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);cursor:pointer;touch-action:none;text-align:center}.pad.hit{background:#ffe3f0;border-color:#df5a9b}.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-top:10px}.dots i{height:6px;border-radius:3px;background:#e3dcf2}.dots i.on{background:#df5a9b}.calr{min-height:4.6em;margin:10px 0 0;text-align:center;font-size:14px;line-height:1.6;text-wrap:pretty}.calr b{font:800 24px Montserrat,sans-serif}
 .mlist button.hot{background:linear-gradient(90deg,#f3a5cd,#cda3f2);border-color:#fff;color:#fff;text-shadow:0 1px 4px rgba(120,40,110,.45)}.mlist button.hot small{color:#fff}
 .pz{margin:8px 0 0;text-align:center}.pz b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pz span{font-size:13px;color:var(--dim)}
 .prmap{margin-top:8px}.prmap svg{display:block;width:100%;height:64px;border-radius:8px;background:#f3f0fb}
@@ -299,7 +302,7 @@ p,small,.note{text-wrap:pretty}
 .popin{animation:popin .35s ease-out both}@keyframes popin{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:none;opacity:1}}
 .rs-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .cb{width:min(42vw,230px);aspect-ratio:339/85;border:0;padding:0;background:url(ui/btn.png) center/100% 100% no-repeat;font:800 16px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);letter-spacing:.08em;cursor:pointer}
-.cb:hover{background-image:url(ui/btn_sel.png)}.cb:active{background-image:url(ui/btn_press.png)}
+.cb:disabled{opacity:.42;cursor:default}.cb:hover:not(:disabled){background-image:url(ui/btn_sel.png)}.cb:active{background-image:url(ui/btn_press.png)}
 @media (max-height:720px){
  .rs-g{margin-top:4px}.rs-g svg{height:40px}
  .rs{gap:6px;padding:8px 12px}.rs-main{gap:6px}.rs-rank{width:min(40vw,calc(var(--vh)*23),200px)}
@@ -365,6 +368,7 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
  <h3>オプション<small>OPTION</small></h3><img class="dv" src="ui/divider.png" alt="">
  <label for="skinIn">ノーツ・レーンのスキン</label><select class="fi" id="skinIn"></select>
  <label class="ckl"><input type="checkbox" id="autoIn"> オートプレイ（お手本を見る。叩く音が曲にぴったり重なります。記録は残りません）</label>
+ <label class="ckl"><input type="checkbox" id="mirIn"> ミラー（譜面を左右さかさまにする。記録は残ります）</label>
  <label class="ckl"><input type="checkbox" id="wfxIn"> 翼の長押し中に曲の音を変える（左＝こもった低い音、右＝きらめく響き）</label>
  <label class="ckl"><input type="checkbox" id="calmIn"> 光と揺れの演出をひかえめにする</label>
  <label for="spdIn">ハイスピード：<b id="spdV"></b></label><input type="range" id="spdIn" min="0.5" max="3" step="0.1">
@@ -373,10 +377,11 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
  <label for="hitType">ノーツを叩いた音の種類</label><select class="fi" id="hitType"></select>
  <label for="hitIn">ノーツを叩いた音の大きさ：<b id="hitV"></b></label><input type="range" id="hitIn" min="0" max="1" step="0.05">
  <label for="offIn">判定オフセット：<b id="offV"></b>（FAST が多いなら −、SLOW が多いなら ＋ へ。リザルト画面の「自動で合わせる」で自動調整もできます）</label><input type="range" id="offIn" min="-400" max="400" step="5">
+ <p class="note"><button type="button" class="lk" id="calOpen">音に合わせて叩いて、タイミングを合わせる</button></p>
  <label>操作</label>
  <div class="keys" id="keyCaps"></div>
  <p class="note">キーを変えたいときは、上のマスを押してから、使いたいキーを押してください。<button type="button" class="lk" id="keyReset">最初の設定に戻す</button></p>
- <p class="note">中央4つが通常キーです。サビになると左右に「翼」のレーンがひらき、両端のキーを使います。翼を長押ししている間は、曲の音が変わります。上のゲージが70%以上で曲を終えるとクリアです。スマホは各レーンの下のほうをタップ。プレイ中は Esc か左上のボタンで一時停止。曲選択では ↑↓ で曲、←→ で難易度、Enter でスタート。</p>
+ <p class="note">中央4つが通常キーです。サビになると左右に「翼」のレーンがひらき、両端のキーを使います。翼を長押ししている間は、曲の音が変わります。上のゲージが70%以上で曲を終えるとクリアです。スマホは各レーンの下のほうをタップ。プレイ中は Esc か左上のボタンで一時停止、↑↓ でハイスピードを変更。曲選択では ↑↓ で曲、←→ で難易度、Enter でスタート。</p>
  <div class="mbtns"><button class="cb" id="tutBtn">遊び方を見る</button><button class="cb" data-close="optDlg">閉じる</button></div>
 </div></div>
 
@@ -395,7 +400,7 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp">
  <h3>お知らせ<small>NEWS</small></h3><img class="dv" src="ui/divider.png" alt="">
- <div class="news"><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーを自由に変えられるように</li><li>記録・ミッション・着せかえを追加</li><li>文字の書体と、画面の切り替えを統一</li></ul>
+ <div class="news"><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>記録・ミッション・着せかえを追加</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
  <h4>Ver. 1.0<small>2026.12.29</small></h4><ul><li>全曲の譜面を作り直し</li></ul></div>
  <div class="mbtns"><button class="cb" data-close="newsDlg">閉じる</button></div>
@@ -429,6 +434,15 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
  <h3>一時停止<small>PAUSE</small></h3><img class="dv" src="ui/divider.png" alt="">
  <p class="pz"><b id="pzName"></b><span id="pzInfo"></span></p>
  <div class="mlist"><button id="pzGo" class="hot">つづける<small>少し手前から始まります</small></button><button id="pzRe">はじめから</button><button id="pzQuit">曲選択へ</button></div>
+ <div class="step"><span>ハイスピード</span><button type="button" id="pzDn" aria-label="遅くする">−</button><b id="pzSpd">1.3</b><button type="button" id="pzUp" aria-label="速くする">＋</button></div>
+</div></div>
+
+<div class="modal hidden" id="calDlg" role="dialog" aria-label="タイミング合わせ"><div class="mp" style="max-width:420px">
+ <h3>タイミング合わせ<small>TIMING</small></h3><img class="dv" src="ui/divider.png" alt="">
+ <p class="pz">「カチッ」という音に合わせて、下を16回叩きます。<br>キーボードでも叩けます（どのキーでも可）。</p>
+ <div class="pad" id="calPad" role="button" tabindex="0">ここを叩くと始まります</div>
+ <div class="dots" id="calDots"></div><p class="calr" id="calR"></p>
+ <div class="mbtns"><button class="cb" id="calClose">閉じる</button><button class="cb" id="calUse" disabled>この値にする</button></div>
 </div></div>
 
 <div class="modal hidden" id="pracDlg" role="dialog" aria-label="練習"><div class="mp">
@@ -507,9 +521,10 @@ const has=k=>!!IMG[k];
 let actx=null,G=null,last=null;
 
 // ---------- 設定 ----------
-const S={speed:1.3,offset:0,skin:'white',bgmVol:.7,seVol:.7,hitVol:.8,hitType:'tap',auto:false,wfx:true,calm:false,keys:null,fxc:0};
+const S={speed:1.3,offset:0,skin:'white',bgmVol:.7,seVol:.7,hitVol:.8,hitType:'tap',auto:false,wfx:true,calm:false,keys:null,fxc:0,mirror:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem('beatlanes-settings')||'{}'))}catch(e){}
 setKeys();
+const setSpd=v=>{S.speed=Math.max(.5,Math.min(3,Math.round(v*10)/10));$('spdIn').value=S.speed;$('spdQ').value=S.speed.toFixed(1);$('pzSpd').textContent=S.speed.toFixed(1);showS();saveS()};
 const saveS=()=>{try{localStorage.setItem('beatlanes-settings',JSON.stringify(S))}catch(e){}};
 const showS=()=>{$('spdV').textContent=S.speed.toFixed(1);$('offV').textContent=(S.offset>0?'+':'')+S.offset+'ms'};
 $('spdIn').value=S.speed;$('offIn').value=S.offset;showS();
@@ -518,6 +533,7 @@ $('skinIn').innerHTML=Object.entries(SKINS).map(([k,v])=>'<option value="'+k+'">
 $('skinIn').value=S.skin;$('skinIn').onchange=e=>{S.skin=e.target.value;saveS();loadSkin(S.skin)};
 loadSkin(S.skin);
 $('spdIn').oninput=e=>{S.speed=+e.target.value;showS();saveS()};
+$('mirIn').checked=!!S.mirror;$('mirIn').onchange=e=>{S.mirror=e.target.checked;saveS()};
 $('autoIn').checked=!!S.auto;$('autoIn').onchange=e=>{S.auto=e.target.checked;saveS();if(!$('select').classList.contains('hidden'))renderDetail()};
 for(const[id,k]of[['wfxIn','wfx'],['calmIn','calm']]){$(id).checked=!!S[k];$(id).onchange=e=>{S[k]=e.target.checked;saveS()}}
 const RM=matchMedia('(prefers-reduced-motion:reduce)');const calm=()=>S.calm||RM.matches;
@@ -542,7 +558,8 @@ const GMISS=[2.5,3,3.5,4];
 // opt: rate=速度、from/to=区間（秒）、loop=くり返し、lap=何周目、guide=画面に出す説明
 function start(buf,chart,meta,opt){
  opt=opt||{};const c=ac(),sh=(meta&&meta.shift)||0,rate=opt.rate||1,A=opt.from!=null?opt.from+sh:-9,B=opt.to!=null?opt.to+sh:1e9;
- const notes=chart.notes.map(n=>({t:+n.t+(+chart.offset||0)+sh,lane:n.lane|0,len:+n.len||0,head:null,tail:null,hold:false})).filter(n=>n.lane>=0&&n.lane<=5&&n.t>=A-.01&&n.t<B-.01).sort((a,b)=>a.t-b.t);
+ const mir=!!S.mirror&&!opt.guide;
+ const notes=chart.notes.map(n=>({t:+n.t+(+chart.offset||0)+sh,lane:mir?[3,2,1,0,5,4][n.lane|0]:n.lane|0,len:+n.len||0,head:null,tail:null,hold:false})).filter(n=>n.lane>=0&&n.lane<=5&&n.t>=A-.01&&n.t<B-.01).sort((a,b)=>a.t-b.t);
  if(!notes.length){msg('この区間にはノーツがありません');return}
  for(const n of notes)if(n.len>0&&n.t+n.len>B)n.len=Math.max(.2,B-n.t);
  if(G&&!G.over){G.over=true;try{G.src.stop()}catch(e){}G.wfx.end()}
@@ -552,7 +569,7 @@ function start(buf,chart,meta,opt){
  // 翼（左右レーン）がひらく区間：譜面に書いてあればそれ、なければ左右のノーツのまとまりから決める
  const wings=Array.isArray(chart.wings)&&chart.wings.length?chart.wings.map(([a,b])=>[a+sh,b+sh]):wingsOf(notes);
  {const m=new Map();for(const n of notes)if(n.lane>3&&n.len===0){const k=n.t.toFixed(3),o=m.get(k);if(o&&o.lane!==n.lane){o.pair=n;n.pair=o}else m.set(k,n)}}
- G={wings,wo:0,pp:0,log:[],tn:0,shock:[],mile:null,wbar:-1,opt,rate,buf,beat:+chart.bpm>0?60/chart.bpm:.4,
+ G={mir,wings,wo:0,pp:0,log:[],tn:0,shock:[],mile:null,wbar:-1,opt,rate,buf,beat:+chart.bpm>0?60/chart.bpm:.4,
   notes,lat:latNow(),endT,title:(meta&&meta.title)||chart.title||'',name:(meta&&meta.name)||chart.title||'',diff:meta&&meta.diff!=null?meta.diff:-1,lv:(meta&&meta.lv)||level(chart),scan:0,drawFrom:0,acc:0,total,
   bpm:+chart.bpm>0&&chart.ofs!=null?+chart.bpm:0,ofs:(chart.builtin?+chart.ofs||0:(+chart.ofs||0)/1000)+sh,auto:!!S.auto&&!opt.guide,as:0,gauge:0,gU:2.2/total,gMiss:(GMISS[(meta&&meta.diff)|0]||4)*2.2/total,pop:0,
   cnt:{P:0,G:0,O:0,M:0},fast:0,slow:0,dsum:0,dn:0,combo:0,max:0,press:[0,0,0,0,0,0],flash:[0,0,0,0,0,0],fx:[],j:null,holds:[],over:false};
@@ -569,7 +586,7 @@ function playFrom(p){const c=ac(),src=c.createBufferSource(),mg=c.createGain(),a
 // ---- 一時停止：少し手前から再開するので、流れに乗り直せる
 function pauseGame(){if(!G||G.over||G.paused)return;G.pt=Math.max(now(),G.resumeAt||-9);G.paused=true;try{G.src.stop()}catch(e){}G.wfx.end();if(G.sched){for(const x of G.sched)try{x.stop()}catch(e){}G.sched=[]}
  down.clear();G.press.fill(0);for(const n of G.holds)n.free=true;document.body.style.cursor='';keepAwake(false);
- $('pzName').textContent=G.name||G.title;$('pzInfo').textContent=(DIFFS[G.diff]||'')+'　スコア '+String(Math.floor(1e6*G.acc/G.total)).padStart(7,'0');$('pzQuit').textContent=G.opt.guide?'終わる':'曲選択へ';modal('pauseDlg',true)}
+ $('pzName').textContent=G.name||G.title;$('pzInfo').textContent=(DIFFS[G.diff]||'')+'　スコア '+String(Math.floor(1e6*G.acc/G.total)).padStart(7,'0');$('pzQuit').textContent=G.opt.guide?'終わる':'曲選択へ';$('pzSpd').textContent=S.speed.toFixed(1);modal('pauseDlg',true)}
 function resumeGame(){if(!G||!G.paused)return;modal('pauseDlg',false);G.paused=false;G.resumeAt=G.pt;G.as=G.notes.findIndex(n=>n.t>G.pt);if(G.as<0)G.as=G.notes.length;G.lat=latNow();playFrom(G.pt<=0?Math.min(G.pt,-1):Math.max(-.5,G.pt-2*G.rate));document.body.style.cursor='none';keepAwake(true);cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
 let wlock=null;async function keepAwake(on){try{if(on&&navigator.wakeLock&&!wlock)wlock=await navigator.wakeLock.request('screen');else if(!on&&wlock){const w=wlock;wlock=null;await w.release()}}catch(e){wlock=null}}
@@ -613,7 +630,7 @@ addEventListener('keydown',e=>{
  if(!G||G.over)return;
  if(e.code==='Escape'){e.preventDefault();G.paused?resumeGame():pauseGame();return}
  if(G.paused)return;
- const l=KEYS[e.code];if(l===undefined)return;e.preventDefault();if(e.repeat)return;pressLane(e.code,l,e.timeStamp);
+ const l=KEYS[e.code];if(l===undefined){if(e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();setSpd(S.speed+(e.code==='ArrowUp'?.1:-.1));G.spdAt=performance.now()}return}e.preventDefault();if(e.repeat)return;pressLane(e.code,l,e.timeStamp);
 });
 addEventListener('keyup',e=>{if(G&&!G.over&&KEYS[e.code]!==undefined){e.preventDefault();releaseLane(e.code,e.timeStamp)}});
 let LAY=null;
@@ -630,7 +647,7 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventLi
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('touchstart',e=>{if(G&&!G.over)e.preventDefault()},{passive:false});
 $('quitBtn').onclick=pauseGame;
-$('pzGo').onclick=resumeGame;$('pzRe').onclick=()=>{modal('pauseDlg',false);G.over=true;start(last.buf,last.chart,last.meta,last.opt)};$('pzQuit').onclick=()=>{modal('pauseDlg',false);finish(true)};
+$('pzDn').onclick=()=>setSpd(S.speed-.1);$('pzUp').onclick=()=>setSpd(S.speed+.1);$('pzGo').onclick=resumeGame;$('pzRe').onclick=()=>{modal('pauseDlg',false);G.over=true;start(last.buf,last.chart,last.meta,last.opt)};$('pzQuit').onclick=()=>{modal('pauseDlg',false);finish(true)};
 addEventListener('blur',()=>{if(G&&!G.over&&!G.auto)pauseGame()});
 // 叩く音を、曲のその位置が鳴る瞬間ぴったりに予約して鳴らす（オートプレイ用）
 function hitAt(when,snd='hit'){if(!(S.hitVol>0))return;try{initSnd();const s=actx.createBufferSource(),v=actx.createGain();s.buffer=SND[snd];v.gain.value=S.hitVol;s.connect(v);v.connect(actx.destination);s.start(when);G.sched.push(s);if(G.sched.length>64)G.sched.shift()}catch(e){}}
@@ -663,7 +680,7 @@ function digits(str,xr,y,cw){g.textAlign='center';for(let i=str.length-1,x=xr-cw
 function fitTxt(str,maxW){if(g.measureText(str).width<=maxW)return str;let k=str.length;while(k>1&&g.measureText(str.slice(0,k)+'…').width>maxW)k--;return str.slice(0,k)+'…'}
 function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
 function draw(t){
- const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;
+ const dpr=Math.min(devicePixelRatio||1,Q.v),w=innerWidth,h=innerHeight;
  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  g.setTransform(dpr,0,0,dpr,0,0);
  const SK=SKINS[S.skin]||SKINS.white;
@@ -740,6 +757,9 @@ function draw(t){
  const ns=G.notes;
  while(G.drawFrom<ns.length){const n=ns[G.drawFrom];if(n.head&&(n.len===0||n.tail||n.head==='M')&&n.t+n.len<t-1)G.drawFrom++;else break}
  let end=G.drawFrom;while(end<ns.length&&Z(ns[end].t)<=zFar)end++;
+ // 同時に押すノーツを細い線でつなぐ
+ for(let i=G.drawFrom;i<end;){let j=i,a=9,b=-9,c=0;while(j<end&&ns[j].t-ns[i].t<.004){const n=ns[j++];if(!n.head&&(n.lane<4||wo>.15)){const m=(LX[n.lane][0]+LX[n.lane][1])/2;a=Math.min(a,m);b=Math.max(b,m);c++}}
+  const z=Z(ns[i].t);if(c>1&&z>zB&&z<=zFar){const p=P(a,z),q=P(b,z);g.globalAlpha=.6*Math.min(1,(zFar-z)/.5);g.strokeStyle='#fff3cf';g.lineWidth=Math.max(1,3*F(z));g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();g.globalAlpha=1}i=j}
  for(let i=end-1;i>=G.drawFrom;i--){const n=ns[i];
   if(n.len===0&&n.head)continue;if(n.len>0&&n.tail==='P')continue;
   const fx=n.lane>=4,[xa,xb]=LX[n.lane],zh=Z(n.t),missed=n.head==='M'||n.tail==='M';
@@ -808,6 +828,7 @@ function draw(t){
   g.fillStyle='rgba(255,255,255,.9)';g.fillRect(gx+gw*.7-1,gy-3,2,gh+6);
   g.font='700 11px Montserrat,sans-serif';g.fillStyle=ok?'#ffd27a':'#bfefff';digits(String(Math.floor(v*100)),gx+gw+30,gy+4.5,8.6);g.textAlign='left';g.fillText('%',gx+gw+32,gy+4.5);
   if(lw>=gw+110&&h>420){g.textAlign='left';g.fillStyle=ok?'#ffd27a':'rgba(255,255,255,.28)';g.fillText('CLEAR',gx+gw+50,gy+4.5)}}
+ if(G.spdAt&&pn-G.spdAt<1200){g.textAlign='center';g.font='800 18px Montserrat,sans-serif';g.fillStyle='rgba(255,255,255,'+Math.min(1,(1200-(pn-G.spdAt))/300)+')';g.fillText('SPEED × '+S.speed.toFixed(1),cx,h*.62)}
  if(G.auto){g.textAlign='center';g.font='700 13px Montserrat,sans-serif';g.fillStyle='rgba(255,255,255,'+(.55+.3*Math.sin(pn/300))+')';g.fillText('AUTO PLAY',cx,h-10)}
  // 開始前：曲名・難易度のカード
  if(G.resumeAt!=null&&t<G.resumeAt){const r=(G.resumeAt-t)/G.rate,n=Math.ceil(r/.667),p=(r/.667)%1;g.globalAlpha=.35+.65*p;g.textAlign='center';g.font='900 '+Math.round(Math.min(110,w*.2)*(1+.25*p))+'px Montserrat,sans-serif';g.lineWidth=10;g.strokeStyle='rgba(10,8,30,.7)';g.strokeText(n,cx,by-20);g.fillStyle='#fff';g.fillText(n,cx,by-20);g.globalAlpha=1}
@@ -820,7 +841,12 @@ function draw(t){
 }
 // 動作確認用（開発者ツールから状態を見られるようにする）
 window.__beph={wingFx,auto:(b,d,m)=>autoChart(b,d,m),get G(){return G},now:()=>now(),get RT(){return RT},prepare:id=>prepare(songs.find(x=>x.id===id))};
-function loop(){if(!G||G.over||G.paused)return;const t=now();update(t);if(G.over)return;draw(t);rafId=requestAnimationFrame(loop)}
+// 動きが重い端末では、画面の細かさを自動で下げる。下げても速くならないなら元に戻す
+const Q={v:2,n:0,sum:0,last:0,old:0,done:false};
+function quality(p){const d=p-Q.last;Q.last=p;if(Q.done||!(d>0)||d>200)return;Q.sum+=d;if(++Q.n<100)return;const a=Q.sum/Q.n,top=Math.min(devicePixelRatio||1,2);Q.n=Q.sum=0;
+ if(Q.old&&a>Q.old*.9){Q.v=Math.min(2,Q.prev);Q.done=true;return}
+ if(a>21&&Math.min(top,Q.v)>1.05){Q.old=a;Q.prev=Q.v;Q.v=Math.max(1,Math.min(top,Q.v)*.75)}else if(Q.old)Q.done=true}
+function loop(ts){if(!G||G.over||G.paused)return;quality(ts);const t=now();update(t);if(G.over)return;draw(t);rafId=requestAnimationFrame(loop)}
 
 // ---------- 曲から自動譜面生成（4難易度） ----------
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1086,6 +1112,32 @@ $('addSave').onclick=async()=>{const f=$('aFile').files[0];if(!f){$('aMsg').text
   toast(canSave?'「'+s.title+'」を追加しました':'「'+s.title+'」を追加しました（この環境では保存できないため、閉じると消えます）')}
  catch(e){$('aMsg').textContent='この形式は読み込めませんでした。mp3 か wav で試してください。'}
  $('addSave').disabled=false};
+
+// ---- タイミング合わせ：一定の音に合わせて叩いてもらい、ずれの真ん中の値をオフセットにする
+let CAL=null;const CALB=.6;
+function calReset(){if(CAL){CAL.src.stop();clearInterval(CAL.tm)}CAL=null;$('calPad').textContent='ここを叩くと始まります';$('calDots').innerHTML='<i></i>'.repeat(16);$('calUse').disabled=true;$('calR').innerHTML='いまの判定オフセット：'+(S.offset>0?'+':'')+S.offset+'ms'}
+function calGo(){unlock();const c=ac(),N=26,sr=c.sampleRate,buf=c.createBuffer(1,Math.ceil(sr*CALB*N),sr),d=buf.getChannelData(0);
+ for(let k=0;k<N;k++){const o=Math.round(k*CALB*sr),f=k%4?1500:2200;for(let i=0;i<sr*.05;i++)d[o+i]=Math.sin(2*Math.PI*f*i/sr)*Math.exp(-i/sr*90)*.7}
+ const src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);const at=c.currentTime+.35;src.start(at);CK.o=null;
+ CAL={src,at,d:[],done:false,lat:latNow(),used:new Set()};$('calPad').textContent='音を聞いて…';$('calR').textContent='4回聞いてから、同じ速さで叩きます。';
+ CAL.tm=setInterval(()=>{if(!CAL||CAL.done)return;if($('calDlg').classList.contains('hidden')){calReset();return}
+  const t=audioNow()-CAL.at-latNow();if(t>CALB*3.6&&!CAL.d.length)$('calPad').textContent='音に合わせて叩く';if(t>CALB*(N-1)+.3)calEnd()},60)}
+function calTap(ts){if(!CAL){calGo();return}if(CAL.done){calReset();calGo();return}
+ const t=audioNow()-CAL.at-latNow()-evLag(ts),k=Math.round(t/CALB);if(t<CALB*3.4||CAL.used.has(k))return;CAL.used.add(k);CAL.d.push(t-k*CALB);
+ const p=$('calPad');p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),90);const dt=$('calDots').children[CAL.d.length-1];if(dt)dt.classList.add('on');if(CAL.d.length>=16)calEnd()}
+function calEnd(){const D=CAL.d.slice().sort((a,b)=>a-b);CAL.done=true;clearInterval(CAL.tm);try{CAL.src.stop()}catch(e){}$('calPad').textContent='もう一度はかる';
+ if(D.length<8){$('calR').textContent='叩いた回数が少なくて、はかれませんでした。もう一度お願いします。';return}
+ const med=D[D.length>>1]*1000,q=(D[Math.floor(D.length*.8)]-D[Math.floor(D.length*.2)])*1000;
+ if(q>110){$('calR').textContent='叩くタイミングがばらついて、はかれませんでした。もう一度お願いします。';return}
+ CAL.v=Math.max(-400,Math.min(400,Math.round(med/5)*5));$('calUse').disabled=CAL.v===S.offset;
+ $('calR').innerHTML='<b>'+(CAL.v>0?'+':'')+CAL.v+'ms</b><br>'+(CAL.v===S.offset?'いまの設定でぴったりです。':'いまは '+(S.offset>0?'+':'')+S.offset+'ms です。')}
+$('calOpen').onclick=()=>{modal('optDlg',false);MUS.stop(.2);calReset();modal('calDlg',true);$('calPad').focus({preventScroll:true})};
+const calBye=()=>{calReset();modal('calDlg',false);if(scrNow==='select')selectSong(cur);else if(scrNow==='title')MUS.title()};
+$('calClose').onclick=calBye;$('calPad').addEventListener('pointerdown',e=>{e.preventDefault();calTap(e.timeStamp)});
+$('calUse').onclick=()=>{S.offset=CAL.v;$('offIn').value=S.offset;showS();saveS();calBye();toast('判定オフセットを '+(S.offset>0?'+':'')+S.offset+'ms にしました')};
+addEventListener('keydown',e=>{if($('calDlg').classList.contains('hidden'))return;if(e.key==='Tab'||e.ctrlKey||e.metaKey||e.altKey)return;const b=document.activeElement;
+ if(e.key==='Escape'){e.stopImmediatePropagation();calBye();return}if((e.key==='Enter'||e.key===' ')&&b&&(b.id==='calUse'||b.id==='calClose'))return;
+ e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)calTap(e.timeStamp)},true);
 
 $('retryBtn').onclick=()=>{if(last){unlock();start(last.buf,last.chart,last.meta,last.opt)}};
 $('backBtn').onclick=()=>show('select');
