@@ -74,6 +74,7 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
   <p><span class="stat" id="cnt">0</span> ノーツ　<span id="saved"></span></p>
   <h2>置き方</h2>
   <p>空いたところを<b>クリック</b>でノーツ。<b>上へドラッグ</b>で長押し。ノーツをクリックで消す（右クリックでも消える）。</p>
+  <p>両端は<b>翼のレーン</b>です。ゲームでは、両端のノーツが続いている間だけ左右の道がひらき、長押し中は曲の音が変わります（6秒以上空くととじます）。サビにまとめて置くのがおすすめです。</p>
   <p>両端のレーンは、短いノーツを置くと<b>左右同時</b>に置かれます。長押しは片側だけでも置けます（「両端は同時押し」を外すと自由に置けます）。</p>
   <h2>操作</h2>
   <p><kbd>Space</kbd> 再生／停止（今の位置の1秒前から流れます）　<kbd>Home</kbd> 先頭　<kbd>PageUp</kbd>/<kbd>PageDown</kbd> 1小節戻る／進む　<kbd>M</kbd> ここを開始位置に　<kbd>B</kbd> 開始位置へ　ホイールで時間を移動　<kbd>Ctrl</kbd>+ホイールで拡大　<kbd>Ctrl</kbd>+<kbd>Z</kbd> 元に戻す</p>
@@ -251,7 +252,7 @@ function draw(){if(!L||!L.w)layout();layout();const{w,h,xs,jy}=L;
  // 判定ライン
  g.strokeStyle='#ff6fb0';g.lineWidth=3;g.shadowColor='#ff6fb0';g.shadowBlur=10;g.beginPath();g.moveTo(L.x0-8,jy);g.lineTo(L.x1+8,jy);g.stroke();g.shadowBlur=0;
  g.fillStyle='rgba(20,18,40,.85)';g.fillRect(0,jy+4,w,h-jy);g.textAlign='center';g.font='700 12px "M PLUS 1p",sans-serif';
- const LB={4:'S',0:'D',1:'F',2:'J',3:'K',5:'L'};for(const[cx,cw,l]of xs){g.fillStyle=held.has(l)?'#fff':l>=4?'#ffcf86':'#bfefff';g.fillText(LB[l]+(l>=4?'（特殊）':''),cx+cw/2,jy+24)}
+ const LB={4:'S',0:'D',1:'F',2:'J',3:'K',5:'L'};for(const[cx,cw,l]of xs){g.fillStyle=held.has(l)?'#fff':l>=4?'#ffcf86':'#bfefff';g.fillText(LB[l]+(l>=4?'（翼）':''),cx+cw/2,jy+24)}
  if(!buf){g.fillStyle='#fff';g.font='700 15px "M PLUS 1p",sans-serif';g.fillText('曲を読み込んでいます…',w/2,h/2)}
  $('time').textContent=(curT<0?'-':'')+fmt(Math.abs(curT))+' / '+fmt(dur(),true);if(!seeking)$('seek').value=curT}
 function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}

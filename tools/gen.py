@@ -118,44 +118,39 @@ def select(P, d, q, st, target_n, excl):
     return np.nonzero(sel)[0]
 
 
-def fx_plan(X, d, budget):
-    """FX holds (one side, 3 beats, alternating sides) and FX double taps on accents, within a note budget."""
-    nb, I, k = X['nb'], X['I'], X['k']
-    music = X['Ldb'] > -30
-    quiet = music & (I < .42) & (X['hb'] > .3)
-    loud = I >= .66
-    used = np.zeros(nb, bool); hb = []
-    for b in range(nb):
-        if quiet[b] and b + 1 < nb and music[b + 1] and (d > 0 or (b - k) % 2 == 0): hb.append(b)
-    if len(hb) > budget * .6: hb = [b for b in hb if (b - k) % 2 == 0]
-    if len(hb) > budget * .6: hb = [b for b in hb if (b - k) % 4 == 0]
-    ph = collections.defaultdict(list)
-    for b in range(nb): ph[(b - k) // 4].append(b)
-    if d >= 2:      # loud phrases riding a held bass: FX holds under the BT pattern
-        thr = np.percentile(X['bass'][loud], 65) if loud.sum() > 8 else 9
-        c = [pi for pi in sorted(ph) if len(ph[pi]) == 4 and all(loud[b] for b in ph[pi]) and sum(X['bass'][b] >= thr for b in ph[pi]) >= 3]
-        for pi in c[::2]:
-            if len(hb) + 4 <= budget * .45: hb += ph[pi]
-    hb = sorted(set(hb)); side = 4; holds = []
-    for b in hb: holds.append((b * 16, 12, side)); side = 9 - side; used[b] = True
-    hold_slots = set()
-    for s_, ln, _ in holds: hold_slots.update(range(s_ - 2, s_ + ln + 3))
-    groups = []
-    for b in range(nb):
-        if not music[b] or used[b] or (b - k) % 4: continue
-        jump = b > 0 and I[b] - I[b - 1] >= .12
-        if I[b] >= .5 and X['S'][b * 16] > .3 and (jump or d >= 1): groups.append((3 + jump + I[b], [b * 16]))
-    if d >= 2:
-        for pi in sorted(ph):
-            bs = ph[pi]
-            if len(bs) < 4 or not all(loud[b] and not used[b] for b in bs): continue
-            sl = [b * 16 + s_ for b in bs for s_ in (4, 12) if X['Mn'][b * 16 + s_] >= .5 and X['Hn'][b * 16 + s_] >= .35]
-            if len(sl) >= 6: groups.append((float(np.mean(I[bs])) + (.2 if pi % 2 else 0), sl))
-    taps = []
-    for pr, sl in sorted(groups, key=lambda g: -g[0]):
-        sl = [j for j in sl if j not in hold_slots and X['t'][j] > .3]
-        if len(holds) + 2 * (len(taps) + len(sl)) <= budget: taps += sl
-    return sorted(holds), sorted(set(taps))
+# 翼（左右レーン）がひらく区間＝サビ。小節番号 [開始, 終了)
+WINGS = {'s1': [(33, 49), (53, 69)], 's2': [(8, 16), (24, 32), (40, 48)], 's3': [(8, 16), (24, 28), (40, 48)],
+         's4': [(8, 16), (56, 64), (72, 88)], 's5': [(8, 16), (40, 48), (84, 96)]}
+
+
+def fx_plan(X, d, budget=0):
+    """Wing lanes: only inside the choruses. Holds alternate sides (the free hand plays the BT lanes); double taps mark phrase heads."""
+    holds, taps = [], []; side = 4
+    def hold(j, ln):
+        nonlocal side
+        holds.append((j, ln, side)); side = 9 - side
+    for a, b in WINGS[X['sid']]:
+        for i in range(b - a):
+            j = (a + i) * 16; last = i == b - a - 1
+            if d == 0:
+                if i % 2 == 0: hold(j, 12)
+            elif d == 1:
+                if i % 4 == 0: taps.append(j)
+                elif last: hold(j, 8); taps.append(j + 12)
+                else: hold(j, 12)
+            else:
+                if i % 4 == 0: taps.append(j); hold(j + 4, 8 if d == 2 else 10)
+                elif i % 4 == 3: hold(j, 8); taps.append(j + 12)
+                elif d == 3 and i % 4 == 2: hold(j, 6); hold(j + 8, 6)
+                else: hold(j, 12)
+    return holds, taps
+
+
+def under(fxholds, j, pad=1):
+    """side of the wing hold covering slot j, or None"""
+    for s_, ln, side in fxholds:
+        if s_ - pad <= j <= s_ + ln: return side
+    return None
 
 
 TEMPL = {
@@ -232,7 +227,7 @@ def assign(X, d, slots, holdlen, chord, fxholds, rng):
         for a, b, side in fxh:
             if a - .05 <= tj <= b + .05:
                 if d <= 1: allowed &= ({2, 3} if side == 4 else {0, 1})
-                elif d == 2: allowed &= ({1, 2, 3} if side == 4 else {0, 1, 2})
+                else: allowed &= ({1, 2, 3} if side == 4 else {0, 1, 2})
         got = []
         for wl in want:
             def ok(l): return l in allowed and l not in got and tj >= busy[l] and (tj - last[l] >= mingap - 1e-6 or tj - last[l] > 8)
@@ -253,13 +248,16 @@ def build(X, d, rng):
     t, st, q, n = X['t'], X['st'], X['T'], X['n']
     act = np.nonzero(X['S'] > .2)[0]; span = t[act[-1]] - t[act[0]]
     tgt = min(TARGET[d], [9, 9, .5, .72][d] * 4 / q) * span
-    fxholds, fxtaps = fx_plan(X, d, [.04, .08, .13, .15][d] * tgt)
+    fxholds, fxtaps = fx_plan(X, d)
     bar = np.arange(n) // 16
     S = X['S'] if d < 3 else np.maximum(X['S'], .6 * X['Hn'] * (X['I'][bar] >= .6))
     bonus = np.array([[1.25, 1.15, 1.08, 1, 1][level_of(j % 16)] for j in range(n)])
     P = S * (.55 + .45 * X['I'][bar]) * bonus
     excl = np.zeros(n, bool)
-    if d <= 2: excl[fxtaps] = True
+    excl[fxtaps] = True
+    if d == 3:                                 # one hand is busy with the wing: no 16ths under a wing hold
+        for j in range(n):
+            if level_of(j % 16) == 4 and (under(fxholds, j) or j - 1 in fxtaps or j + 1 in fxtaps): excl[j] = True
     nfx = len(fxholds) + 2 * len(fxtaps)
     want = (tgt - nfx) / (1 + [0, 0, .05, .1][d])
     for _ in range(4):
@@ -275,6 +273,7 @@ def build(X, d, rng):
             if same.mean() < .65 or X['hen'][mid].mean() < .55 * X['hen'][a]: continue
             end = a + 1 + int(np.nonzero(same)[0][-1]) + 1
             ln = min(end - a, gap - restslots, 32)
+            if any(under(fxholds, x) for x in range(a, a + ln + 2)): continue
             if ln >= 4 and ln * st >= .4: holdlen[a] = ln
         chord = set()                              # two-note chords on the big accents
         fxset = set(fxtaps)
@@ -285,7 +284,7 @@ def build(X, d, rng):
                 if X['I'][b] < .62 or perbar[b] >= cap or j in holdlen or lv > (2 if d == 2 else 3): continue
                 if not (X['Mn'][j] > .55 and (X['Kn'][j] > .5 or X['Hn'][j] > .6)) and not (lv == 0 and X['S'][j] > .7): continue
                 if d == 2 and ((j - 1 in sset) or (j + 1 in sset)): continue
-                if j in fxset: continue
+                if j in fxset or under(fxholds, j): continue
                 chord.add(j); perbar[b] += 1
         bt = assign(X, d, slots, holdlen, chord, fxholds, rng)
         total = len(bt) + nfx
@@ -297,6 +296,10 @@ def build(X, d, rng):
     notes = [x for x in notes if x['t'] >= .2]
     notes.sort(key=lambda x: (x['t'], x['lane']))
     return notes
+
+
+def wing_times(X):
+    return [[round(float(X['t'][a * 16]), 4), round(float(X['t'][min(X['n'] - 1, b * 16)]), 4)] for a, b in WINGS[X['sid']]]
 
 
 def stats(notes):
@@ -339,7 +342,7 @@ if __name__ == '__main__':
             rng = np.random.default_rng(abs(hash((sid, d))) % 2**32 if False else int(sid[1]) * 100 + d)
             notes = build(X, d, rng); avg, peak, lv = stats(notes); bad = lint(notes, d, X); lag, contrast = lag_test(notes, X)
             for x in notes: x['t'] = round(x['t'], 4); x['len'] = round(x['len'], 4)
-            json.dump(dict(title=X['title'], difficulty=DN[d], bpm=round(X['bpm'], 3), ofs=round(X['d0'], 4), level=lv, notes=notes),
+            json.dump(dict(title=X['title'], difficulty=DN[d], bpm=round(X['bpm'], 3), ofs=round(X['d0'], 4), level=lv, wings=wing_times(X), notes=notes),
                       open(f'{OUT}{sid}_{d}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
             meta[sid]['levels'].append(lv); meta[sid]['notes'].append(len(notes))
             c = collections.Counter(x['lane'] for x in notes)
