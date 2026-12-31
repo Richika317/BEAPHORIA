@@ -86,7 +86,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">Ver. 1.2.3</div>
+ <div class="ver">Ver. 1.3.0</div>
  <div class="topic">
   <button class="ib" data-open="newsDlg" aria-label="お知らせ"><img src="ui/ic_notice.png" alt=""></button>
   <button class="ib" data-open="shareDlg" aria-label="友だちに教える"><img src="ui/ic_mail.png" alt=""></button>
@@ -113,56 +113,73 @@ p,small,.note{text-wrap:pretty}
 .sbg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(34px) saturate(1.5);opacity:0;transition:opacity .7s}
 .sbg.on{opacity:.8}
 .sveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,246,255,.62),rgba(248,246,255,.5) 45%,rgba(248,246,255,.66))}
-.sh{position:absolute;top:0;left:0;right:0;height:62px;display:flex;align-items:center;gap:10px;padding:8px 12px}
-.sh .back{width:50px;flex:none}
-.sh-t{display:flex;flex-direction:column;line-height:1.1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.sh{position:absolute;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:8px;padding:6px 12px}
+.sh .back{width:48px;flex:none}
+.sh-t{display:flex;flex-direction:column;line-height:1.1;margin-right:auto;white-space:nowrap}
 .sh-t b{font:800 clamp(18px,4.6vw,24px) Montserrat,"M PLUS 1p",sans-serif;letter-spacing:.08em;color:var(--ink);text-shadow:0 1px 0 #fff}
-.sh-t small{font:600 11px Montserrat,sans-serif;letter-spacing:.32em;color:var(--dim)}
-.sh .hset{width:46px;flex:none;display:none;margin-left:auto}
-.tabs{position:absolute;top:62px;left:0;right:0;height:46px;display:flex;align-items:center;gap:4px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+.sh-t small{white-space:nowrap;font:600 11px Montserrat,sans-serif;letter-spacing:.32em;color:var(--dim)}
+.sh .rnd,.sh .hset{width:44px;flex:none}
+.srt{flex:none}.srt select{width:5.2em}
+.tabs{position:absolute;top:60px;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px}
 .tab{flex:1 1 0;max-width:130px;aspect-ratio:374/129;border:0;background:url(ui/tab.png) center/100% 100% no-repeat;font:700 clamp(11px,3.1vw,13px) Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);cursor:pointer;padding:0;white-space:nowrap}
 .tab.on{background-image:url(ui/tab_sel.png);color:#0b7f99}
-.tabs .rnd{width:44px;flex:none}
-.sel-body{position:absolute;top:110px;bottom:72px;left:0;right:0;display:flex;flex-direction:column}
-.listwrap{position:relative;flex:1;margin-top:4px}
-.list{position:absolute;inset:0;overflow-y:auto;padding:4px 14px 30px;scrollbar-width:thin;scrollbar-color:#dcbd7f transparent}
-.list .empty{margin:24px 8px;color:var(--dim);text-align:center}
-.card{display:block;position:relative;width:100%;max-width:460px;margin:-10.5% auto 0;aspect-ratio:391/207;background:url(ui/card.png) center/100% 100% no-repeat;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left;transition:transform .15s}
-.card:first-child{margin-top:-5%}
-.card.on{background-image:url(ui/card_sel.png);transform:scale(1.03);z-index:1}
-.cj{position:absolute;left:8.4%;top:26.5%;width:27.2%;height:50.5%;border-radius:7px;background-size:cover;background-position:center;display:grid;place-items:center;overflow:hidden}
-.cj i,.jkimg i{font-style:normal;font-family:Montserrat,sans-serif;color:rgba(255,255,255,.92);text-shadow:0 2px 8px rgba(60,40,120,.35)}
-.cj i{font-size:clamp(22px,7vw,36px)}
-.ct{position:absolute;left:41%;right:13%;top:28%;bottom:24%;display:flex;flex-direction:column;justify-content:center}
-.ct b,.ct small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ct b{font-size:clamp(14px,4vw,18px);line-height:1.25}
-.ct small{font-size:12px;color:var(--dim)}
-.lamps{display:flex;gap:4px;margin-top:4px;height:8px}
-.lamps i{width:20px;height:8px;border-radius:4px;border:1.5px solid var(--c);opacity:.45}.lamps i.c{background:var(--c);opacity:1}.lamps i.f{background:linear-gradient(90deg,var(--c),#ffe08a 50%,var(--c));opacity:1;box-shadow:0 0 6px #ffcf5e}
-.ct em{font-style:normal;font-size:12px;color:var(--cyan);letter-spacing:1px}.ct em span{color:var(--dim);letter-spacing:0;margin-left:4px}
-.detail{flex:none;display:grid;--jk:min(43vw,210px);grid-template-columns:var(--jk) minmax(0,1fr);grid-template-areas:"jk info" "jk tools" "diffs diffs" "act act";column-gap:12px;row-gap:6px;align-items:center;padding:2px 14px 0;overflow-y:auto;scrollbar-width:thin}
-.jk{filter:drop-shadow(0 8px 18px rgba(50,40,110,.32))}
-.jk{grid-area:jk;position:relative;width:var(--jk);aspect-ratio:260/285;background:url(ui/jacket.png) center/100% 100% no-repeat}
-.jkimg{position:absolute;left:8.5%;top:11.5%;right:8.5%;bottom:11.5%;border-radius:5px;background-size:cover;background-position:center;display:grid;place-items:center;overflow:hidden}
-.jkimg i{font-size:clamp(40px,12vw,72px)}
-.fav{position:absolute;right:4%;top:6%;width:36px;height:36px;border-radius:50%;border:1px solid #e6cf9f;background:rgba(255,255,255,.9);color:#c9c3dd;font-size:19px;line-height:1;cursor:pointer;padding:0}
-.fav.on{color:var(--pink)}
-.dinfo{grid-area:info;display:flex;flex-direction:column;gap:4px;min-height:0}
-/* 曲名は必ず1行。長い曲名は文字を小さくして収める（高さは変わらない） */
-.dinfo{--h2:clamp(18px,5vw,26px)}
-.dinfo h2{margin:0;font:800 var(--h2)/1 Montserrat,"M PLUS 1p",sans-serif;height:calc(var(--h2)*1.3);line-height:calc(var(--h2)*1.3);color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 0 #fff}
-.dinfo p{margin:0;font-size:14px;height:21px;line-height:21px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dmeta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:13px;color:var(--dim)}
-#dLen{white-space:nowrap;height:20px;line-height:20px;width:140px;flex:none;overflow:hidden}
+.sel-body{position:absolute;top:108px;bottom:72px;left:0;right:0;display:flex;flex-direction:column}
+/* 曲のカードを横に並べる。真ん中の1枚が選んでいる曲 */
+.listwrap{position:relative;flex:1;min-height:0;clip-path:inset(-60px 0);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.listwrap.drag{cursor:grabbing}
+/* 後ろに流れる帯。難易度の色になり、曲の拍で光る */
+.belt{position:absolute;left:0;right:0;top:8%;bottom:8%;overflow:hidden;background-color:var(--dc);transition:background-color .3s;border-top:2px solid #fff;border-bottom:2px solid #fff;box-shadow:0 0 0 1.5px #e2c37e,0 6px 26px rgba(60,40,130,.22)}
+.belt i{position:absolute;inset:0}
+.belt .bs{left:-140px;right:-140px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.2) 0 34px,transparent 34px 70px,rgba(255,255,255,.09) 70px 82px,transparent 82px 127px);animation:belt 7s linear infinite}
+@keyframes belt{to{transform:translateX(140.13px)}}
+.belt .bg2{background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.85) 50%,rgba(255,255,255,.1));opacity:.35}
+.bt{position:absolute;left:0;right:0;margin:0;height:20px;line-height:20px;overflow:hidden;background:rgba(38,28,92,.36);color:rgba(255,255,255,.92);font:700 10px/20px Montserrat,"M PLUS 1p",sans-serif;letter-spacing:.22em}.bt.a{top:0}.bt.b{bottom:0}
+.bt span{display:inline-block;white-space:pre;animation:mq 26s linear infinite}.bt.b span{animation-direction:reverse}@keyframes mq{to{transform:translateX(-50%)}}
+.glow{position:absolute;left:50%;top:50%;width:calc(var(--cw)*1.7);height:calc(var(--ch)*1.24);margin:calc(var(--ch)*-.62) 0 0 calc(var(--cw)*-.85);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none;opacity:.5}
+.pos{position:absolute;z-index:2;right:12px;top:calc(8% - 1px);padding:0 12px;height:24px;border-radius:12px;background:rgba(255,255,255,.85);border:1px solid #e0c891;font:800 13px/22px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);white-space:nowrap}.pos small{font-weight:600;font-size:11px;color:var(--dim)}
+.sel-body.none .pos,.sel-body.none .glow{visibility:hidden}
+.list{position:absolute;inset:0;z-index:1}
+.list .empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;padding:14px 20px;background:rgba(255,255,255,.86);color:var(--ink);text-align:center;font-size:15px;line-height:1.7}
+.card{position:absolute;left:50%;top:50%;width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);padding:calc(var(--cw)*.022);border:0;border-radius:calc(var(--cw)*.06);background:linear-gradient(145deg,#fffaf0,#e4c47c 22%,#fff6df 48%,#d9b566 76%,#fff3d6);box-shadow:0 8px 18px rgba(50,40,110,.28);font:inherit;color:var(--ink);text-align:left;cursor:pointer;will-change:transform;backface-visibility:hidden}
+.card.on{box-shadow:0 0 0 calc(var(--cw)*.014) #fff,0 0 calc(var(--cw)*.12) calc(var(--cw)*.02) var(--dc),0 14px 30px rgba(50,40,110,.35)}
+/* 選んでいるカードのジャケットを、ときどき光が横切る */
+.card.on .cj::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);animation:glint 4.2s ease-in-out .5s infinite}
+@keyframes glint{0%{left:-60%}26%,100%{left:130%}}
+/* 画面に入ったとき・難易度を変えたとき・曲を決めたとき */
+.list.ent .card{animation:ent .6s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--dl) + .2s)}@keyframes ent{from{translate:var(--ex) 0;opacity:0}}
+.list.sw .cb0{animation:sw .3s ease-out both;animation-delay:var(--dl)}@keyframes sw{0%{transform:scaleX(.12);filter:brightness(1.7)}60%{transform:scaleX(1.03);filter:brightness(1.12)}100%{transform:none;filter:none}}
+.sel-body.go{pointer-events:none}.sel-body.go .card:not(.on){animation:goS .34s ease-in both}@keyframes goS{to{translate:var(--ex) 0;opacity:0}}
+.sel-body.go .card.on{animation:goC .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes goC{0%{scale:1}22%{scale:.95}100%{scale:1.07}}
+.sel-body.go .card.on::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;animation:goF .5s ease-out both}@keyframes goF{0%{opacity:0}22%{opacity:.9}100%{opacity:0}}
+.sel-body.go .detail{animation:goD .32s ease-in both}@keyframes goD{to{translate:0 60px;opacity:0}}
+.cb0{position:relative;display:grid;grid-template-rows:calc(var(--cw)*.115) auto minmax(0,1fr) calc(var(--cw)*.2);width:100%;height:100%;border-radius:calc(var(--cw)*.042);overflow:hidden;background:#fbfaff}
+.c-d,.c-f{background-color:var(--dc);background-image:linear-gradient(100deg,rgba(255,255,255,.32),transparent 45%,rgba(30,10,70,.16));color:#fff;transition:background-color .25s}
+.c-d{display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--cw)*.05);font:800 calc(var(--cw)*.066)/1 Montserrat,"M PLUS 1p",sans-serif;letter-spacing:.1em;text-shadow:0 1px 3px rgba(40,20,80,.45)}
+.c-d span:last-child{letter-spacing:0}.c-d u{text-decoration:none;font-weight:700;font-size:.82em}
+.cj{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1/.94;background-size:cover!important;background-position:center!important;overflow:hidden}
+.cj.z{background-size:114%!important}
+.cj>i{font-style:normal;font-family:Montserrat,sans-serif;font-size:calc(var(--cw)*.34);color:rgba(255,255,255,.92);text-shadow:0 2px 8px rgba(60,40,120,.35)}
+.c-r{position:absolute;right:3%;bottom:3%;width:36%;height:26%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 4px rgba(40,20,80,.5))}
+.c-l{position:absolute;left:0;bottom:5%;padding:.3em .8em .3em .6em;border-radius:0 2em 2em 0;background:rgba(255,255,255,.94);font:800 calc(var(--cw)*.046)/1 Montserrat,sans-serif;letter-spacing:.05em;color:#0b7f99}.c-l.f{color:#c23b7e;background:linear-gradient(90deg,#fff,#ffeec0)}
+.c-t{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--cw)*.012);padding:0 calc(var(--cw)*.05);min-width:0}
+.c-t b{display:block;font:800 calc(var(--cw)*.082)/1.25 Montserrat,"M PLUS 1p",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-t small{display:flex;justify-content:space-between;gap:.6em;font-size:max(9px,calc(var(--cw)*.05));line-height:1.35;color:var(--dim);white-space:nowrap}.c-t small span:first-child{overflow:hidden;text-overflow:ellipsis}.c-t small span:last-child{flex:none}
+.c-f{display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--cw)*.05)}
+.c-lv{display:flex;align-items:baseline;gap:calc(var(--cw)*.025);font:700 calc(var(--cw)*.052)/1 Montserrat,sans-serif;letter-spacing:.1em;text-shadow:0 2px 5px rgba(40,20,80,.45)}.c-lv b{font:800 calc(var(--cw)*.17)/1 Montserrat,sans-serif;letter-spacing:-.02em}
+.lamps{display:flex;gap:calc(var(--cw)*.018);padding:calc(var(--cw)*.022);border-radius:9em;background:rgba(255,255,255,.92)}
+.lamps i{width:calc(var(--cw)*.062);height:calc(var(--cw)*.062);border-radius:50%;border:max(1px,calc(var(--cw)*.009)) solid var(--c);opacity:.5}.lamps i.c{background:var(--c);opacity:1}.lamps i.f{background:radial-gradient(circle at 35% 30%,#fff6c8,#ffcf5e 55%,var(--c));opacity:1}
+.listwrap .ar{position:absolute;z-index:3;top:50%;width:46px;height:64px;margin-top:-32px;display:grid;place-items:center}.listwrap .ar img{width:44px;filter:drop-shadow(0 2px 6px rgba(50,40,110,.4))}.listwrap .l{left:6px}.listwrap .r{right:6px}
+.sel-body.none .detail,.sel-body.none .ar{visibility:hidden}
+.detail{position:relative;z-index:2;flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"diffs diffs" "tools tools" "score play";gap:6px 8px;align-items:center;padding:6px 14px 4px}
 .chip{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:17px;border:1px solid #e0c891;background:rgba(255,255,255,.75);font:700 13px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);cursor:pointer}
 .chip select{border:0;background:transparent;font:700 14px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);padding:0;cursor:pointer}
-.diffs{grid-area:diffs;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.diffs{grid-area:diffs;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;max-width:560px;margin:0 auto}
 .df{border:0;background:none;padding:0;cursor:pointer;opacity:.5;filter:saturate(.5);transition:transform .15s,opacity .15s}
 .df.on{opacity:1;filter:none;transform:scale(1.07)}
 .df img{display:block;width:100%;max-width:132px;margin:0 auto}
 .df span{display:block;text-align:center;font:600 13px Montserrat,sans-serif;color:var(--ink);margin-top:-2px;height:18px;line-height:18px;white-space:nowrap}
-.act{grid-area:act;display:flex;align-items:center;gap:6px}
-.score{flex:0 0 46%;position:relative;aspect-ratio:418/226;background:url(ui/score_panel.png) center/100% 100% no-repeat}
+.score{grid-area:score;width:100%;max-width:240px;justify-self:end;position:relative;aspect-ratio:418/226;background:url(ui/score_panel.png) center/100% 100% no-repeat}
 .sc-l{position:absolute;left:10%;top:27%;font:600 clamp(9px,2.4vw,12px) Montserrat,sans-serif;letter-spacing:.12em;color:var(--dim)}
 .dg{display:inline-block;width:.68em;text-align:center}
 .sc-v{white-space:nowrap}
@@ -172,13 +189,11 @@ p,small,.note{text-wrap:pretty}
 .sc-b{position:absolute;left:10%;right:10%;top:75%;display:flex;justify-content:space-between;font:600 clamp(9px,2.3vw,12px) Montserrat,sans-serif;color:var(--dim)}
 .sc-b b{color:var(--ink);font-weight:400}
 .fc{position:absolute;left:10%;top:13%;font:700 clamp(8px,2vw,10px) Montserrat,sans-serif;color:var(--pink);letter-spacing:.1em}
-.play{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;min-width:0}
-.play .ib.ar{width:clamp(30px,8vw,46px);flex:none}
-.pb{flex:1;position:relative;aspect-ratio:474/216;border:0;padding:0;cursor:pointer;background:url(ui/play_blank.png) center/100% 100% no-repeat;transition:transform .12s,filter .12s;min-width:0}
+.pb{grid-area:play;width:100%;max-width:270px;position:relative;aspect-ratio:474/216;border:0;padding:0;cursor:pointer;background:url(ui/play_blank.png) center/100% 100% no-repeat;transition:transform .12s,filter .12s;min-width:0}
 .pb:hover{filter:brightness(1.05) drop-shadow(0 0 10px rgba(255,160,210,.8))}.pb:active{transform:scale(.96)}
 .pb b{position:absolute;left:35%;top:50%;transform:translateY(-52%);font:italic 800 clamp(17px,5.4vw,34px) Montserrat,"M PLUS 1p",sans-serif;color:#fff;letter-spacing:.08em;text-shadow:0 2px 8px rgba(205,60,135,.65)}
-.tools{grid-area:tools;align-self:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 40px;gap:5px;max-width:270px}
-.dinfo{align-self:end}
+.tools{grid-area:tools;display:grid;grid-template-columns:minmax(108px,1.35fr) minmax(0,1.2fr) minmax(0,.9fr) minmax(34px,42px) minmax(34px,42px);gap:5px;width:100%;max-width:440px;margin:0 auto}.tools .chip{justify-content:center;padding:0 6px;white-space:nowrap}
+#favBtn{font-size:17px;line-height:1;color:#b9b2d2}#favBtn.on{background:#fff;color:var(--pink);border-color:var(--pink)}
 #moreBtn{font-size:18px;line-height:1}
 .mlist{display:grid;gap:8px;margin-top:12px}.mlist button{min-height:48px;border:1px solid #e0c891;border-radius:12px;background:#fff;font:700 15px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);cursor:pointer;text-align:left;padding:6px 16px}.mlist small{display:block;font-weight:400;font-size:12px;color:var(--dim)}.news h4{margin:14px 0 4px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #eadbb8}.news h4 small{font-size:11px;color:var(--dim)}.news ul{margin:0;padding-left:1.2em;font-size:13px;line-height:1.7}
 .rec{border-bottom:1px solid #eadbb8;padding:8px 0}.rec b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rec div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}.rec span{display:block;text-align:center;border-radius:8px;border:1.5px solid var(--c);padding:3px 0;height:44px;font-size:11px;line-height:17px;color:var(--dim)}.rec span i{display:block;font:800 13px/17px Montserrat,sans-serif;color:var(--ink)}.rec span.f{background:#fff5d6}.rec span.n{opacity:.4}
@@ -192,44 +207,38 @@ p,small,.note{text-wrap:pretty}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 60px;min-height:40px;border:1px solid #dcc591;border-radius:10px;background:#fff;font:700 13px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);cursor:pointer}.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}#prQuick{margin-top:6px}
 .mlist button:disabled{opacity:.45;cursor:default}
 .tools button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tools button{height:32px;padding:0 2px;border-radius:16px;border:1px solid #e0c891;background:rgba(255,255,255,.72);font:700 clamp(10.5px,2.9vw,12px) Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools button{height:34px;padding:0 2px;border-radius:16px;border:1px solid #e0c891;background:rgba(255,255,255,.72);font:700 clamp(10.5px,2.9vw,12px) Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tools button:disabled{opacity:.38;cursor:default}
 .bnav{position:absolute;bottom:0;left:0;right:0;height:70px;display:flex;justify-content:center;align-items:center;gap:4px;padding:6px}
 .nv{height:54px;aspect-ratio:371/129;border:0;padding:0;background:url(ui/nav.png) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:6px;font:700 14px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);cursor:pointer}
 .nv.on{background-image:url(ui/nav_sel.png);color:#0b7f99}
 .nv svg{width:20px;height:20px}
+@media (orientation:portrait) and (min-height:701px){.sh .hset{display:none}}
 @media (orientation:landscape){
- .sh .hset{display:block}
- .sel-body{top:108px;bottom:6px;flex-direction:row}
- .listwrap{flex:0 0 min(42%,500px);margin:0;order:0}
- .card{max-width:420px}
- .detail{flex:1;order:1;align-content:start;--jk:min(25vw,calc((100vh - 120px)*.5),330px);grid-template-areas:"jk info" "jk tools" "jk diffs" "act act";padding-top:2px;padding-bottom:8px;max-height:100%}
- .dinfo{--h2:clamp(16px,2.6vw,28px)}
- .dmeta{flex-direction:row;align-items:center;gap:10px}
- .tools button{font-size:13px;height:36px}
- .act{max-width:640px}
+ .tabs{top:0;left:210px;right:270px;height:60px}
+ .sel-body{top:62px;bottom:4px}
+ .detail{grid-template-columns:minmax(0,1fr) minmax(0,520px) minmax(0,1fr);grid-template-areas:"score diffs play" "score tools play";gap:4px 18px;padding:4px 18px 8px}
+ .score{justify-self:end}.pb{justify-self:start}
+ .tools button{font-size:13px}
  .bnav{display:none}
 }
-/* 背の低い縦画面（スマホでブラウザのバーが出ているとき）：下のナビを隠して、曲リストの場所を確保する */
+/* 背の低い縦画面（スマホでブラウザのバーが出ているとき）：下のナビを隠して、カードの場所を確保する */
 @media (orientation:portrait) and (max-height:700px){
- .bnav{display:none}.sh .hset{display:block}
- .sel-body{bottom:4px}
- .detail{--jk:min(42vw,200px,calc(var(--vh)*27))}
- .dinfo{gap:2px}.dmeta{gap:2px}.chip{min-height:30px}
- .score{flex:0 0 42%}
+ .bnav{display:none}.sh{height:52px}.tabs{top:52px;height:42px}.sel-body{top:96px;bottom:2px}
+ .score{max-width:180px}.pb{max-width:220px}
 }
-/* スマホの横向き：見出しとタブを1行にまとめ、右側の情報を画面の高さに合わせて詰める */
+@media (max-width:440px){.sh{gap:5px;padding:6px 8px}.sh-t small{letter-spacing:.2em;font-size:10px}.srt span{display:none}}
+/* スマホの横向き：見出しとタブを1行にまとめ、下の情報を低くする */
 @media (orientation:landscape) and (max-height:520px){
- .sh{height:46px;padding:4px 10px;gap:8px}.sh .back{width:38px}.sh-t small{display:none}.sh-t b{font-size:17px}.sh .hset{width:36px}
- .tabs{top:0;left:150px;right:52px;height:46px;padding:0}.tab{max-width:104px;font-size:12px}.tabs .rnd{width:36px}
- .sel-body{top:48px;bottom:2px}
- .listwrap{flex:0 0 36%}.card{max-width:290px}.ct b{font-size:14px}
- .detail{--jk:min(17vw,calc(var(--vh)*47));row-gap:4px;column-gap:10px;padding:0 10px 2px 4px}
- .dinfo{--h2:18px;gap:2px}.dinfo p{font-size:12px;height:17px;line-height:17px}
- .chip{min-height:28px}.tools{max-width:220px}.tools button{height:28px;font-size:11.5px}.lamps{margin-top:2px}
- .df img{width:auto;height:calc(var(--vh)*14);max-width:100%;object-fit:contain}
- .act{gap:10px}.score{flex:none;height:calc(var(--vh)*21);width:auto}.play{flex:none}.pb{flex:none;height:calc(var(--vh)*21);width:auto}
- .play .ib.ar{width:34px}.fav{width:28px;height:28px;font-size:15px}
+ .bt{height:14px;line-height:14px;font-size:8px}.pos{top:calc(8% - 2px);height:20px;line-height:18px;font-size:11px}
+ .sh{height:44px;padding:3px 10px;gap:6px}.sh .back{width:36px}.sh-t small{display:none}.sh-t b{font-size:16px}.sh .hset,.sh .rnd{width:34px}.srt span{display:none}.chip{min-height:28px}
+ .tabs{left:140px;right:210px;height:44px;padding:0}.tab{max-width:104px;font-size:clamp(9.5px,1.45vw,12px)}
+ .sel-body{top:45px;bottom:2px}
+ .detail{grid-template-columns:minmax(0,1fr) minmax(0,380px) minmax(0,1fr);gap:1px 12px;padding:2px 10px 2px}
+ .df{display:flex;align-items:center;flex-direction:column}.df img{width:auto;height:calc(var(--vh)*10.5);max-width:100%;object-fit:contain}.df span{font-size:11px;height:14px;line-height:14px}
+ .tools button{height:28px;font-size:11.5px}
+ .score,.pb{width:auto;height:calc(var(--vh)*22);max-width:100%}
+ .listwrap .ar{width:40px}.listwrap .ar img{width:36px}
 }
 /* スコア枠・PLAYの文字は、枠の大きさに合わせる */
 @supports (container-type:inline-size){
@@ -238,40 +247,37 @@ p,small,.note{text-wrap:pretty}
 }
 </style>
 <section class="scr hidden" id="select">
- <div class="sbg" id="sbgA" aria-hidden="true"></div><div class="sbg" id="sbgB" aria-hidden="true"></div><div class="sveil" aria-hidden="true"></div>
- <header class="sh">
-  <button class="ib back" id="selBack" aria-label="タイトルへ戻る"><img src="ui/btn_back.png" alt=""></button>
-  <div class="sh-t"><b>楽曲選択</b><small>SONG SELECT</small></div>
-  <button class="ib hset" data-open="optDlg" aria-label="設定"><img src="ui/ic_setting.png" alt=""></button>
- </header>
- <div class="tabs" role="tablist">
-  <button class="tab on" data-tab="all">すべて</button>
-  <button class="tab" data-tab="fav">お気に入り</button>
-  <button class="tab" data-tab="mine">マイ曲</button>
-  <button class="tab" id="addOpen">＋ 曲を追加</button>
-  <button class="ib rnd" id="rndBtn" aria-label="ランダムに選ぶ"><img src="ui/random.png" alt=""></button>
- </div>
- <div class="sel-body">
-  <div class="detail" id="detail">
-   <div class="jk"><div class="jkimg" id="dJk"></div><button class="fav" id="favBtn" aria-label="お気に入り" aria-pressed="false">♥</button></div>
-   <div class="dinfo">
-    <h2 id="dTitle"></h2><p id="dArtist"></p>
-    <div class="dmeta"><span id="dLen"></span>
-     <label class="chip">速度 ×<select id="spdQ" aria-label="ハイスピード"></select></label></div>
-   </div>
-   <div class="tools"><button id="autoQ" title="お手本を見る（自動で演奏。記録は残りません）">オート OFF</button><button id="pracBtn" title="好きな所だけ、ゆっくり練習する">練習</button><button id="moreBtn" data-open="moreDlg" aria-label="そのほかの操作">…</button></div>
-   <div class="diffs">
-    <button class="df" data-d="0"><img src="ui/diff0.png" alt="EASY"><span></span></button>
-    <button class="df" data-d="1"><img src="ui/diff1.png" alt="NORMAL"><span></span></button>
-    <button class="df" data-d="2"><img src="ui/diff2.png" alt="HARD"><span></span></button>
-    <button class="df" data-d="3"><img src="ui/diff3.png" alt="EXPERT"><span></span></button>
-   </div>
-   <div class="act"><div class="score"><span class="fc hidden" id="bFull">FULL COMBO</span><span class="sc-l">BEST SCORE</span><b class="sc-v" id="bScore"></b><div class="sc-r" id="bRank"></div>
-    <div class="sc-b"><span>MAX COMBO <b id="bCombo"></b></span><span>RATE <b id="bRate"></b></span></div></div>
-   <div class="play"><button class="ib ar" id="prevBtn" aria-label="前の曲"><img src="ui/arrow_l.png" alt=""></button><button class="pb" id="playBtn"><b>PLAY</b></button><button class="ib ar" id="nextBtn" aria-label="次の曲"><img src="ui/arrow_r.png" alt=""></button></div></div>
+  <div class="sbg" id="sbgA" aria-hidden="true"></div><div class="sbg" id="sbgB" aria-hidden="true"></div><div class="sveil" aria-hidden="true"></div>
+  <header class="sh">
+   <button class="ib back" id="selBack" aria-label="タイトルへ戻る"><img src="ui/btn_back.png" alt=""></button>
+   <div class="sh-t"><b>楽曲選択</b><small>SONG SELECT</small></div>
+   <label class="chip srt"><span>並び</span><select id="sortQ" aria-label="曲の並び順"><option value="">追加順</option><option value="title">曲名</option><option value="lv">レベル</option><option value="sc">スコア</option></select></label>
+   <button class="ib rnd" id="rndBtn" aria-label="ランダムに選ぶ"><img src="ui/random.png" alt=""></button>
+   <button class="ib hset" data-open="optDlg" aria-label="設定"><img src="ui/ic_setting.png" alt=""></button>
+  </header>
+  <div class="tabs" role="tablist">
+   <button class="tab on" data-tab="all">すべて</button>
+   <button class="tab" data-tab="fav">お気に入り</button>
+   <button class="tab" data-tab="mine">マイ曲</button>
+   <button class="tab" id="addOpen">＋ 曲を追加</button>
   </div>
-  <div class="listwrap"><div class="list" id="list"></div></div>
- </div>
+  <div class="sel-body" id="selBody">
+   <h2 class="vh" id="dTitle" aria-live="polite"></h2>
+   <div class="listwrap" id="cfl"><div class="belt" aria-hidden="true"><i class="bs"></i><i class="bg2" id="beltG"></i><p class="bt a"><span id="btA"></span></p><p class="bt b"><span id="btB"></span></p></div><div class="glow" id="cfG" aria-hidden="true"></div><div class="list" id="list"></div><span class="pos" id="cfN" aria-hidden="true"></span>
+    <button class="ib ar l" id="prevBtn" aria-label="前の曲"><img src="ui/arrow_l.png" alt=""></button><button class="ib ar r" id="nextBtn" aria-label="次の曲"><img src="ui/arrow_r.png" alt=""></button></div>
+   <div class="detail" id="detail">
+    <div class="score"><span class="fc hidden" id="bFull">FULL COMBO</span><span class="sc-l">BEST SCORE</span><b class="sc-v" id="bScore"></b><div class="sc-r" id="bRank"></div>
+     <div class="sc-b"><span>MAX COMBO <b id="bCombo"></b></span><span>RATE <b id="bRate"></b></span></div></div>
+    <div class="diffs">
+     <button class="df" data-d="0"><img src="ui/diff0.png" alt="EASY"><span></span></button>
+     <button class="df" data-d="1"><img src="ui/diff1.png" alt="NORMAL"><span></span></button>
+     <button class="df" data-d="2"><img src="ui/diff2.png" alt="HARD"><span></span></button>
+     <button class="df" data-d="3"><img src="ui/diff3.png" alt="EXPERT"><span></span></button>
+    </div>
+    <div class="tools"><label class="chip">速度 ×<select id="spdQ" aria-label="ハイスピード"></select></label><button id="autoQ" title="お手本を見る（自動で演奏。記録は残りません）">オート OFF</button><button id="pracBtn" title="好きな所だけ、ゆっくり練習する">練習</button><button id="favBtn" aria-label="お気に入り" aria-pressed="false">♥</button><button id="moreBtn" data-open="moreDlg" aria-label="そのほかの操作">…</button></div>
+    <button class="pb" id="playBtn"><b>PLAY</b></button>
+   </div>
+  </div>
  <nav class="bnav">
   <button class="nv" data-go="title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>ホーム</button>
   <button class="nv on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V8h8V3z"/></svg>楽曲</button>
@@ -387,7 +393,7 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
  <label>操作</label>
  <div class="keys" id="keyCaps"></div>
  <p class="note">キーを変えたいときは、上のマスを押してから、使いたいキーを押してください。<button type="button" class="lk" id="keyReset">最初の設定に戻す</button></p>
- <p class="note">中央4つが通常キーです。サビになると左右に「翼」のレーンがひらき、両端のキーを使います。翼を長押ししている間は、曲の音が変わります。上のゲージが70%以上で曲を終えるとクリアです。スマホは各レーンの下のほうをタップ。プレイ中は Esc か左上のボタンで一時停止、↑↓ でハイスピードを変更。曲選択では ↑↓ で曲、←→ で難易度、Enter でスタート。</p>
+ <p class="note">中央4つが通常キーです。サビになると左右に「翼」のレーンがひらき、両端のキーを使います。翼を長押ししている間は、曲の音が変わります。上のゲージが70%以上で曲を終えるとクリアです。スマホは各レーンの下のほうをタップ。プレイ中は Esc か左上のボタンで一時停止、↑↓ でハイスピードを変更。曲選択では ←→ で曲、↑↓ で難易度、Enter でスタート。</p>
  <div class="mbtns"><button class="cb" id="tutBtn">遊び方を見る</button><button class="cb" data-close="optDlg">閉じる</button></div>
 </div></div>
 
@@ -406,7 +412,7 @@ textarea.fi{height:140px;padding:8px;font:12px/1.4 ui-monospace,monospace}
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp">
  <h3>お知らせ<small>NEWS</small></h3><img class="dv" src="ui/divider.png" alt="">
- <div class="news"><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>大きな画面では、文字やボタンも大きく表示</li><li>文字の書体と、画面の切り替えを統一</li></ul>
+ <div class="news"><h4>Ver. 1.3<small>2026.12.31</small></h4><ul><li>曲選択を、カードが横に並ぶ形に一新</li><li>難易度を変えると、カードの色とレベルも変わる</li><li>試聴している曲の拍に合わせて画面が光る</li><li>曲名・レベル・スコアで並べ替え</li></ul><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>大きな画面では、文字やボタンも大きく表示</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
  <h4>Ver. 1.0<small>2026.12.29</small></h4><ul><li>全曲の譜面を作り直し</li></ul></div>
  <div class="mbtns"><button class="cb" data-close="newsDlg">閉じる</button></div>
@@ -680,7 +686,7 @@ function update(t){
  if(t>G.endT)finish(false);
 }
 
-const DCOL=['#2fb7c9','#4a7fe0','#f09a3e','#e0559b'];
+const DCOL=['#2fb7c9','#4a7fe0','#7d5bd0','#e0559b'];
 // 数字を右端から同じ幅のマスで描く
 function digits(str,xr,y,cw){g.textAlign='center';for(let i=str.length-1,x=xr-cw/2;i>=0;i--,x-=cw)g.fillText(str[i],x,y)}
 // 幅に収まらない文字は…で切る
@@ -902,7 +908,7 @@ function autoChart(buf,diff,bpm){
 const SCR=['title','select','result'];
 let scrNow='title';function wipe(){if(calm())return;const w=$('wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
 function show(id){if(id!=='result'&&revFix)revFix();if(id!==scrNow){scrNow=id;wipe()}for(const k of SCR)$(k).classList.toggle('hidden',k!==id);$('bg').classList.toggle('hidden',!id);
- if(id==='select')selectSong(cur,true);else if(id==='title'){if(MUS.el&&MUS.mode!=='title')MUS.title()}else MUS.stop(id?.6:.15)}
+ if(id==='select'){$('selBody').classList.remove('go');CF.mute=1;selectSong(cur);CF.mute=0;cfAnim('ent',1100);if(!beatR)beatR=requestAnimationFrame(beatTick)}else if(id==='title'){if(MUS.el&&MUS.mode!=='title')MUS.title()}else MUS.stop(id?.6:.15)}
 let toastT=0;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2400)}
 const modal=(id,on)=>$(id).classList.toggle('hidden',!on);
@@ -968,19 +974,59 @@ async function prepare(s){const r=rt(s.id);
  r.dur=r.buf.duration;return r}
 
 // ---------- 曲リスト ----------
-function visible(){return songs.filter(s=>tab==='all'||tab==='fav'&&FAV.has(s.id)||tab==='mine'&&!s.builtin)}
-function stars(s){const lv=rt(s.id).lv[diff]||(META[s.id]&&META[s.id].levels[diff]);const n=lv?Math.min(5,Math.ceil(lv/3)):0;return'◆'.repeat(n)+'◇'.repeat(5-n)}
-function renderList(scroll){const v=visible(),L=$('list');
- if(!v.length){L.innerHTML='<p class="empty">'+(tab==='fav'?'お気に入りはまだありません。ジャケットの ♥ を押すと追加されます。':tab==='mine'?'まだ曲がありません。「＋ 曲を追加」から入れてください。':'曲がありません。')+'</p>';return}
- L.innerHTML=v.map(s=>{const j=jk(s),lv=rt(s.id).lv[diff]||(META[s.id]&&META[s.id].levels[diff]);
-  return'<button class="card'+(s.id===cur?' on':'')+'" data-id="'+esc(s.id)+'"><span class="cj" style="'+j.style+'">'+j.inner+'</span><span class="ct"><b>'+esc(s.title)+'</b><small>'+esc(s.artist||'—')+'</small><em>'+stars(s)+(lv?'<span>Lv.'+lv+'</span>':'')+'</em>'+lamps(s.id)+'</span></button>'}).join('');
- if(scroll){const e=L.querySelector('.card.on');if(e)e.scrollIntoView({block:'nearest'})}}
+let sortK=LS('bephoria-sort','')||'';
+const lvAt=(s,d)=>rt(s.id).lv[d]||(META[s.id]&&META[s.id].levels[d])||0;
+function visible(){const v=songs.filter(s=>tab==='all'||tab==='fav'&&FAV.has(s.id)||tab==='mine'&&!s.builtin),sc=s=>(BEST[s.id+':'+diff]||{score:-1}).score;
+ if(sortK==='title')v.sort((a,b)=>String(a.title).localeCompare(String(b.title),'ja'));else if(sortK==='lv')v.sort((a,b)=>lvAt(a,diff)-lvAt(b,diff));else if(sortK==='sc')v.sort((a,b)=>sc(b)-sc(a));return v}
+// 曲のカード：真ん中が選んでいる曲。4曲以上なら、端までいくと先頭へつながる
+const CF={v:[],p:0,to:0,el:new Map(),raf:0,t:0,cw:200,W:0,drag:null,moved:false};
+const mod=(a,n)=>((a%n)+n)%n,cfLoop=()=>CF.v.length>3;
+function cardHTML(s){const j=jk(s),r=rt(s.id),lv=lvAt(s,diff),b=BEST[s.id+':'+diff],l=lampOf(s.id,diff),du=r.dur||s.dur;
+ return'<span class="cb0"><span class="c-d"><span>'+DIFFS[diff]+'</span><span>'+(r.custom&&r.custom[diff]?'✎ ':'')+(FAV.has(s.id)?'♥ ':'')+(s.bpm?'<u>BPM '+Math.round(s.bpm)+'</u>':'')+'</span></span><span class="cj'+(s.id==='s2'?' z':'')+'" style="'+j.style+'">'+j.inner+(l?'<span class="c-l '+l+'">'+(l==='f'?'FULL COMBO':'CLEAR')+'</span>':'')+(b&&RANKIMG[b.rank]?'<img class="c-r" src="ui/'+RANKIMG[b.rank]+'.png" alt="ランク '+esc(b.rank)+'" draggable="false">':'')+'</span><span class="c-t"><b>'+esc(s.title)+'</b><small><span>'+esc(s.artist||'—')+'</span><span>'+(du?fmt(du):'')+'</span></small></span><span class="c-f"><span class="c-lv">LEVEL <b>'+(lv||'–')+'</b></span>'+lamps(s.id)+'</span></span>'}
+function renderList(){const v=visible(),L=$('list');$('select').style.setProperty('--dc',DCOL[diff]);$('selBody').classList.toggle('none',!v.length);
+ if(!v.length){CF.v=v;CF.el.clear();cancelAnimationFrame(CF.raf);CF.raf=0;L.innerHTML='<p class="empty">'+(tab==='fav'?'お気に入りはまだありません。<br>曲を選んで ♥ を押すと追加されます。':tab==='mine'?'まだ曲がありません。<br>「＋ 曲を追加」から入れてください。':'曲がありません。')+'</p>';return}
+ const i=v.findIndex(s=>s.id===cur);if(i<0){selectSong(v[0].id);return}
+ const same=CF.v.length===v.length&&v.every((s,k)=>s===CF.v[k]);
+ if(!same){L.innerHTML='';CF.el.clear();CF.v=v;CF.p=CF.to=i;CF.c=null}
+ else if(cfLoop()){const n=v.length;let d=mod(i-CF.to,n);if(d>n/2)d-=n;CF.to+=d}else CF.to=i;
+ {const n=String(i+1),q='<small> / '+v.length+' 曲</small>';$('cfN').innerHTML=n+q}
+ const c=v[i],m=('  ✦  '+DIFFS[diff]+'  LEVEL '+(lvAt(c,diff)||'–')+'  ✦  '+c.title+'  ✦  '+(c.artist||'BEPHORIA')).repeat(Math.max(4,Math.ceil(innerWidth/220)));if(m!==CF.mq){CF.mq=m;$('btA').textContent=$('btB').textContent=m+m}
+ cfSize()}
+function cfSize(){const w=$('cfl'),H=w.clientHeight,W=w.clientWidth;if(!H||!W)return;const cw=Math.max(90,Math.min((H-26)/1.5,W*(W<H*1.4?.66:.4)));CF.cw=cw;CF.W=W;
+ $('list').style.setProperty('--cw',cw.toFixed(1)+'px');$('list').style.setProperty('--ch',(cw*1.5).toFixed(1)+'px');$('cfG').style.setProperty('--cw',cw+'px');$('cfG').style.setProperty('--ch',cw*1.5+'px');cfDraw(true);cfRun()}
+function cfDraw(html){const n=CF.v.length;if(!n)return;const cw=CF.cw,sc=.74,g1=.94,g2=.79,R=Math.ceil((CF.W/2/cw-g1)/g2)+1,c=Math.round(CF.p),seen=new Set(),loop=cfLoop();
+ for(let k=c-R;k<=c+R;k++){if(!loop&&(k<0||k>=n))continue;seen.add(k);let e=CF.el.get(k);const s=CF.v[mod(k,n)];
+  if(!e){e=document.createElement('button');e.className='card';e.type='button';e.dataset.k=k;e.dataset.id=s.id;$('list').appendChild(e);CF.el.set(k,e);e._h=''}
+  if(html||!e._h){const h=cardHTML(s);if(h!==e._h){e.innerHTML=h;e._h=h}}
+  const d=k-CF.p,a=Math.abs(d),m=Math.min(1,a),x=Math.sign(d)*(m*g1+Math.max(0,a-1)*g2)*cw,z=1-(1-sc)*m;
+  e.style.transform='translate3d('+x.toFixed(1)+'px,0,0) scale('+z.toFixed(4)+')';e.style.zIndex=String(20-Math.round(a*2));if(html){e.style.setProperty('--ex',(k<CF.to?-1:k>CF.to?1:0)*220+'px');e.style.setProperty('--dl',Math.min(6,Math.abs(k-CF.to))*38+'ms')}e.style.filter=m>.5?'brightness('+(1-.1*m).toFixed(2)+')':'';
+  const on=k===c;if(on&&CF.c!==c){if(CF.c!=null&&!CF.mute)sfx('mv');CF.c=c}if(e.classList.contains('on')!==on){e.classList.toggle('on',on)}e.tabIndex=on?0:-1;e.setAttribute('aria-hidden',on?'false':'true')}
+ for(const[k,e]of CF.el)if(!seen.has(k)){e.remove();CF.el.delete(k)}}
+function cfRun(){if(CF.raf||CF.drag&&CF.drag.on)return;if(Math.abs(CF.to-CF.p)<.0005){CF.p=CF.to;return}CF.t=performance.now();
+ const f=t=>{CF.raf=0;if(CF.drag&&CF.drag.on)return;const dt=Math.min(.05,Math.max(.001,(t-CF.t)/1000));CF.t=t;CF.p+=(CF.to-CF.p)*(1-Math.exp(-dt*13));if(calm()||Math.abs(CF.to-CF.p)<.002)CF.p=CF.to;cfDraw();if(CF.p!==CF.to)CF.raf=requestAnimationFrame(f)};CF.raf=requestAnimationFrame(f)}
+// 短いあいだだけクラスを付けて、カードの動きを出す
+function cfAnim(k,ms){if(calm())return;const L=$('list');L.classList.remove('ent','sw');void L.offsetWidth;L.classList.add(k);clearTimeout(CF.at);CF.at=setTimeout(()=>L.classList.remove(k),ms)}
+function setDiff(d){if(d===diff||d<0||d>3)return;diff=d;LSset('bephoria-sel',{cur,diff});sfx('ui',[.84,1,1.19,1.41][d]);renderDetail();renderList();cfAnim('sw',650)}
+// 試聴している曲の拍に合わせて、帯とカードの後ろとPLAYを光らせる
+let beatR=0;function beatTick(){beatR=0;if(scrNow!=='select'||$('select').classList.contains('hidden'))return;beatR=requestAnimationFrame(beatTick);const s=song(),m=META[s.id],b=m?m.bpm:s.bpm;let v=0;
+ if(b&&MUS.el&&MUS.mode==='pv'&&!MUS.el.paused&&!calm()&&S.bgmVol>0){const x=(MUS.el.currentTime-(m?+m.ofs||0:(s.ofs||0)/1000))*b/60;v=Math.pow(1-(x-Math.floor(x)),2)}
+ if(Math.abs(v-beatTick.v)<.015)return;beatTick.v=v;$('beltG').style.opacity=(.2+.5*v).toFixed(3);$('cfG').style.opacity=(.35+.6*v).toFixed(3);$('cfG').style.scale=(1+.05*v).toFixed(4);$('playBtn').style.scale=(1+.022*v).toFixed(4)}beatTick.v=-1;
+const cfPick=k=>{const n=CF.v.length;if(!n)return;if(!cfLoop())k=Math.max(0,Math.min(n-1,k));CF.to=k;const s=CF.v[mod(k,n)];if(s.id!==cur)selectSong(s.id);else cfRun()};
+{const w=$('cfl');
+ w.addEventListener('pointerdown',e=>{CF.moved=false;if(e.button||e.target.closest('.ar')||!CF.v.length||CF.drag)return;const q=w.getBoundingClientRect().width/(w.clientWidth||1);CF.drag={id:e.pointerId,x:e.clientX,p:CF.p,u:CF.cw*.9*q,on:false,lx:e.clientX,lt:e.timeStamp,v:0}});
+ w.addEventListener('pointermove',e=>{const D=CF.drag;if(!D||D.id!==e.pointerId)return;const dx=e.clientX-D.x;
+  if(!D.on){if(Math.abs(dx)<8)return;D.on=true;D.x=e.clientX;D.p=CF.p;CF.moved=true;w.classList.add('drag');try{w.setPointerCapture(e.pointerId)}catch(x){}cancelAnimationFrame(CF.raf);CF.raf=0;return}
+  const dt=e.timeStamp-D.lt;if(dt>0){D.v=.6*D.v+.4*(e.clientX-D.lx)/dt;D.lx=e.clientX;D.lt=e.timeStamp}
+  let p=D.p-dx/D.u;if(!cfLoop()){const n=CF.v.length-1;if(p<0)p*=.35;else if(p>n)p=n+(p-n)*.35}CF.p=p;cfDraw()});
+ const end=e=>{const D=CF.drag;if(!D||D.id!==e.pointerId)return;CF.drag=null;w.classList.remove('drag');if(!D.on)return;const v=e.timeStamp-D.lt>90?0:D.v;let k=Math.round(CF.p-Math.max(-1.6,Math.min(1.6,v*170/D.u)));const o=Math.round(D.p);if(k===o&&Math.abs(CF.p-D.p)>.22)k=o+Math.sign(CF.p-D.p);cfPick(k);cfRun()};
+ w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
+ let wt=0,wa=0;w.addEventListener('wheel',e=>{e.preventDefault();const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,n=performance.now();if(n-wt>250)wa=0;wa+=e.deltaMode?d*30:d;if(Math.abs(wa)<40||n-wt<110)return;wt=n;step(Math.sign(wa));wa=0},{passive:false})}
 // 数字を同じ幅のマスに入れる（数字が変わっても位置が動かない）
 const dg=v=>String(v).replace(/[0-9\-]/g,c=>'<span class="dg">'+c+'</span>');
 // 1行に収まるまで文字を小さくする（枠の大きさは変えない）
 function fitEl(el,min=.55){el.style.fontSize='';const base=parseFloat(getComputedStyle(el).fontSize);let k=1;while(el.scrollWidth>el.clientWidth+1&&k>min){k-=.05;el.style.fontSize=(base*k).toFixed(1)+'px'}}
-addEventListener('resize',()=>{if(!$('select').classList.contains('hidden'))fitEl($('dTitle'));if(!$('result').classList.contains('hidden'))fitEl($('rTitle'))});
-if(document.fonts){for(const f of ['800 20px Montserrat','600 14px Montserrat','800 20px Montserrat,"M PLUS 1p"','500 14px Montserrat'])document.fonts.load(f).catch(()=>{});document.fonts.ready.then(()=>{TR=null;if(!$('select').classList.contains('hidden'))fitEl($('dTitle'))})}
+addEventListener('resize',()=>{if(!$('select').classList.contains('hidden'))cfSize();if(!$('result').classList.contains('hidden'))fitEl($('rTitle'))});
+if(document.fonts){for(const f of ['800 20px Montserrat','600 14px Montserrat','800 20px Montserrat,"M PLUS 1p"','500 14px Montserrat'])document.fonts.load(f).catch(()=>{});document.fonts.ready.then(()=>{TR=null;if(!$('select').classList.contains('hidden'))cfSize()})}
 // クリアの印：左から EASY・NORMAL・HARD・EXPERT（枠だけ＝未クリア、塗り＝クリア、金の光＝フルコンボ）
 const lampOf=(id,d)=>{const b=BEST[id+':'+d];return b?b.full?'f':b.clear?'c':'':''};
 const LNAME={'':'未クリア',c:'クリア',f:'フルコンボ'};
@@ -989,9 +1035,7 @@ const lamps=id=>'<span class="lamps" role="img" aria-label="'+DIFFS.map((n,d)=>n
 let sbgK='';function setBg(st){if(st===sbgK)return;sbgK=st;const A=$('sbgA'),B=$('sbgB'),n=A.classList.contains('on')?B:A,o=n===A?B:A;n.setAttribute('style',st);n.classList.add('on');o.classList.remove('on')}
 const fmt=t=>{t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 function renderDetail(){const s=song(),r=rt(s.id),j=jk(s);
- $('dJk').setAttribute('style',j.style);$('dJk').innerHTML=j.inner;setBg(j.style);
- $('dTitle').textContent=s.title;$('dArtist').textContent=s.artist||'—';
- const du=r.dur||s.dur;$('dLen').textContent=(du?'⏱ '+fmt(du):'')+(s.bpm?'　BPM '+Math.round(s.bpm):'');
+ setBg(j.style);$('dTitle').textContent=s.title;
  const f=FAV.has(s.id);$('favBtn').classList.toggle('on',f);$('favBtn').setAttribute('aria-pressed',f);
  document.querySelectorAll('.df').forEach((b,i)=>{b.classList.toggle('on',i===diff);b.setAttribute('aria-pressed',i===diff);b.querySelector('span').textContent='Lv.'+(r.lv[i]||(META[s.id]&&META[s.id].levels[i])||'–')+(r.custom&&r.custom[i]?' ✎':'')});
  const b=BEST[s.id+':'+diff];
@@ -1001,24 +1045,24 @@ function renderDetail(){const s=song(),r=rt(s.id),j=jk(s);
  $('bFull').classList.toggle('hidden',!(b&&(b.full||b.clear)));$('bFull').textContent=b&&b.full?'FULL COMBO':'CLEAR';
  $('delBtn').disabled=!!s.builtin;
  const hasC=!!(r.cus&&r.cus[diff]),cu=!!(r.custom&&r.custom[diff]);$('useBtn').disabled=!hasC;$('useBtn').firstElementChild.textContent=cu?'譜面：自作（押すと公式に戻す）':hasC?'譜面：公式（押すと自作にする）':'譜面：公式';
- fitEl($('dTitle'));
  $('autoQ').textContent=S.auto?'オート ON':'オート OFF';$('autoQ').classList.toggle('on',!!S.auto)}
-let prepT=0;
-function selectSong(id,scroll){const ch=id!==cur||MUS.mode!=='pv';cur=id;LSset('bephoria-sel',{cur,diff});renderList(scroll);renderDetail();
+let prepT=0,pvT=0,keyT=0;
+function selectSong(id){const ch=id!==cur||MUS.mode!=='pv',quick=MUS.mode==='pv';cur=id;LSset('bephoria-sel',{cur,diff});renderList();if(cur!==id)return;renderDetail();
  for(const k in RT)if(k!==id&&RT[k].buf&&!(last&&last.buf===RT[k].buf))delete RT[k].buf;
- if(ch&&!$('select').classList.contains('hidden'))MUS.preview(song());
+ clearTimeout(pvT);if(ch){const pv=()=>{if(cur===id&&!$('select').classList.contains('hidden')&&!(G&&!G.over))MUS.preview(song())};if(quick)pvT=setTimeout(pv,220);else pv()}
  clearTimeout(prepT);const s=song();if(rt(s.id).charts[3])return;
  prepT=setTimeout(async()=>{try{await prepare(s);if(cur===s.id)renderDetail();renderList()}catch(e){toast('「'+s.title+'」を読み込めませんでした')}},350)}
 function step(dir){const v=visible();if(!v.length)return;let i=v.findIndex(s=>s.id===cur);i=i<0?0:(i+dir+v.length)%v.length;selectSong(v[i].id,true)}
 let starting=false;
-async function play(){if(starting||busyN||(G&&!G.over))return;starting=true;try{await play1()}finally{starting=false}}
-async function play1(){unlock();const s=song();busy(true,'譜面を準備中…');
- try{const r=await prepare(s);busy(false);start(r.buf,r.charts[diff],{id:s.id,diff,name:s.title,lv:r.lv[diff],title:s.title+'  ['+DIFFS[diff]+']',shift:r.charts[diff].builtin?r.shift:0})}
- catch(e){busy(false);toast('「'+s.title+'」を読み込めませんでした')}}
+async function play(){if(!CF.v.length)return;if(starting||busyN||(G&&!G.over))return;starting=true;try{await play1()}finally{starting=false}}
+async function play1(){unlock();const s=song(),from=scrNow,fx=from==='select'&&!calm();let bz=false;clearTimeout(pvT);
+ if(fx)$('selBody').classList.add('go');const bt=setTimeout(()=>{bz=true;busy(true,'譜面を準備中…')},650),off=()=>{clearTimeout(bt);if(bz){bz=false;busy(false)}};
+ try{const[r]=await Promise.all([prepare(s),new Promise(r=>setTimeout(r,fx?470:0))]);off();if(scrNow!==from){$('selBody').classList.remove('go');return}start(r.buf,r.charts[diff],{id:s.id,diff,name:s.title,lv:r.lv[diff],title:s.title+'  ['+DIFFS[diff]+']',shift:r.charts[diff].builtin?r.shift:0})}
+ catch(e){off();$('selBody').classList.remove('go');toast('「'+s.title+'」を読み込めませんでした')}}
 
 // ---------- 操作の割り当て ----------
 document.addEventListener('click',e=>{
- const btn=e.target.closest('button,.card');if(btn&&btn.id!=='quitBtn'&&!(G&&!G.over&&!G.paused))sfx(btn.matches('.start,#playBtn,#retryBtn')?'ok':'ui');
+ const btn=e.target.closest('button,.card');if(btn&&btn.id!=='quitBtn'&&!(G&&!G.over&&!G.paused)){if(btn.matches('.start,#playBtn,#retryBtn'))sfx('ok');else if(!btn.matches('.df,.card,#prevBtn,#nextBtn,#rndBtn'))sfx('ui')}
  const go=e.target.closest('[data-go]');if(go){if(go.classList.contains('start')&&!LS('bephoria-tut',0)&&!Object.keys(BEST).length){modal('tutDlg',true);return}show(go.dataset.go);return}
  const op=e.target.closest('[data-open]');if(op){renderExtra(op.dataset.open);modal(op.dataset.open,true);return}
  const cl=e.target.closest('[data-close]');if(cl){modal(cl.dataset.close,false);return}
@@ -1027,9 +1071,10 @@ $('toResult').onclick=()=>{if(!$('rScore').textContent){toast('まだプレイ�
 $('selBack').onclick=()=>show('title');
 function setTab(t){tab=t;document.querySelectorAll('.tab[data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===t);b.setAttribute('aria-selected',b.dataset.tab===t)})}
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);renderList(true)});
-$('list').onclick=e=>{const c=e.target.closest('.card');if(c&&c.dataset.id!==cur)selectSong(c.dataset.id)};
-document.querySelectorAll('.df').forEach(b=>b.onclick=()=>{diff=+b.dataset.d;LSset('bephoria-sel',{cur,diff});renderDetail();renderList()});
-$('favBtn').onclick=()=>{const id=cur;FAV.has(id)?FAV.delete(id):FAV.add(id);LSset('bephoria-fav',[...FAV]);renderDetail();if(tab==='fav')renderList()};
+$('list').onclick=e=>{const c=e.target.closest('.card');if(!c||CF.moved)return;const k=+c.dataset.k;if(k===CF.to){sfx('ok');play()}else cfPick(k)};
+$('sortQ').value=sortK;$('sortQ').onchange=e=>{sortK=e.target.value;LSset('bephoria-sort',sortK);renderList();e.target.blur()};
+document.querySelectorAll('.df').forEach(b=>b.onclick=()=>setDiff(+b.dataset.d));
+$('favBtn').onclick=()=>{const id=cur;FAV.has(id)?FAV.delete(id):FAV.add(id);LSset('bephoria-fav',[...FAV]);renderDetail();renderList()};
 $('prevBtn').onclick=()=>step(-1);$('nextBtn').onclick=()=>step(1);
 $('rndBtn').onclick=()=>{const v=visible().filter(s=>s.id!==cur);if(v.length)selectSong(v[Math.floor(Math.random()*v.length)].id,true)};
 $('playBtn').onclick=play;
@@ -1157,9 +1202,9 @@ $('fixBtn').onclick=()=>{S.offset=+$('fixBtn').dataset.v;$('offIn').value=S.offs
 addEventListener('keydown',e=>{
  if(G&&!G.over)return;if(anyModal()){if(e.key==='Escape')document.querySelectorAll('.modal:not(#busy)').forEach(m=>m.classList.add('hidden'));return}
  if($('select').classList.contains('hidden'))return;if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
- if(e.key==='ArrowDown'){e.preventDefault();step(1)}else if(e.key==='ArrowUp'){e.preventDefault();step(-1)}
- else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();diff=Math.max(0,Math.min(3,diff+(e.key==='ArrowRight'?1:-1)));LSset('bephoria-sel',{cur,diff});renderDetail();renderList()}
- else if(e.key==='Enter'&&!/BUTTON/.test(document.activeElement.tagName)){e.preventDefault();play()}
+ if(starting)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.repeat&&performance.now()-keyT<120)return;keyT=performance.now();step(e.key==='ArrowRight'?1:-1)}
+ else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();if(!e.repeat)setDiff(diff+(e.key==='ArrowUp'?1:-1))}
+ else if(e.key==='Enter'&&(!/BUTTON/.test(document.activeElement.tagName)||document.activeElement.matches('.card,#prevBtn,#nextBtn,.df'))){e.preventDefault();if(!e.repeat){sfx('ok');play()}}
  else if(e.key==='Escape')show('title')});
 
 function finish(quit){
@@ -1213,6 +1258,7 @@ function initSnd(){if(SND.hit)return;
  SND.hit=makeHit(ac(),S.hitType);
  // 左右同時押しの衝撃音
  {let ph=0;SND.boom=mkBuf(.5,t=>{ph+=2*Math.PI*(42+95*Math.exp(-t*22))/ac().sampleRate;return(Math.sin(ph)*Math.exp(-t*7.5)*.85+(Math.random()*2-1)*Math.exp(-t*26)*.28)*(t<.002?t/.002:1)*(t>.45?(.5-t)/.05:1)})}
+ SND.mv=mkBuf(.09,t=>(Math.sin(2*Math.PI*(880+900*t*8)*t)*Math.exp(-t*60)*.4+Math.sin(2*Math.PI*2640*t)*Math.exp(-t*95)*.16)*(t<.002?t/.002:1));
  SND.tick=mkBuf(.04,t=>Math.sin(2*Math.PI*1900*t)*Math.exp(-t*120)*.3);
  SND.ui=mkBuf(.25,t=>(Math.sin(2*Math.PI*1318.5*t)*Math.exp(-t*22)*.45+Math.sin(2*Math.PI*1975.5*t)*Math.exp(-t*30)*.25)*(t<.004?t/.004:1));
  SND.ok=mkBuf(.5,t=>{const a=Math.sin(2*Math.PI*1046.5*t)*Math.exp(-t*12),b=t>.08?Math.sin(2*Math.PI*1568*(t-.08))*Math.exp(-(t-.08)*9):0;return(a*.38+b*.42)*(t<.004?t/.004:1)});
@@ -1220,7 +1266,7 @@ function initSnd(){if(SND.hit)return;
 $('hitType').innerHTML=HIT_TYPES.map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('');
 if(!HIT_TYPES.some(x=>x[0]===S.hitType))S.hitType='tap';$('hitType').value=S.hitType;
 $('hitType').onchange=e=>{S.hitType=e.target.value;saveS();if(SND.hit)SND.hit=makeHit(ac(),S.hitType);sfx('hit')};
-function sfx(name){const v=name==='hit'||name==='boom'?S.hitVol:S.seVol;if(!(v>0))return;try{const c=ac();initSnd();const s=c.createBufferSource(),g=c.createGain();s.buffer=SND[name];g.gain.value=v;s.connect(g);g.connect(c.destination);s.start()}catch(e){}}
+function sfx(name,rate){const v=name==='hit'||name==='boom'?S.hitVol:S.seVol;if(!(v>0))return;try{const c=ac();initSnd();const s=c.createBufferSource(),g=c.createGain();s.buffer=SND[name];if(rate)s.playbackRate.value=rate;g.gain.value=v;s.connect(g);g.connect(c.destination);s.start()}catch(e){}}
 const MUS={el:null,g:null,mode:null,loop:null,tok:0,
  init(){if(this.el)return true;try{const c=ac();this.el=new Audio();this.el.preload='auto';this.lv=0;this.el.volume=0;
    try{this.g=c.createGain();this.g.gain.value=0;c.createMediaElementSource(this.el).connect(this.g);this.g.connect(c.destination);this.routed=true;this.el.volume=1}catch(e){this.routed=false}
