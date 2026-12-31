@@ -122,12 +122,12 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="lintClose">閉じる</button></div>
 </div></div>
 <div id="toast" role="status"></div>
-<script src="touch.js?v=220"></script>
-<script src="charts/meta.js?v=220"></script>
-<script src="sync.js?v=220"></script>
-<script src="se.js?v=220"></script>
-<script src="hit.js?v=220"></script>
-<script src="auto.js?v=220"></script>
+<script src="touch.js?v=230"></script>
+<script src="charts/meta.js?v=230"></script>
+<script src="sync.js?v=230"></script>
+<script src="se.js?v=230"></script>
+<script src="hit.js?v=230"></script>
+<script src="auto.js?v=230"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -174,7 +174,7 @@ function loadChart(){const d=+$('diffSel').value,all=LS('bephoria-charts',{}),c=
  prevB=+$('bpm').value;prevO=+$('ofs').value;updInfo();
  $('saved').textContent=dirty?'（前回の続き・未保存）':c&&c.notes&&c.notes.length?'（保存済み）':'（未保存：ゲームでは公式の譜面）';
  if(!dirty&&!(c&&c.notes&&c.notes.length)&&key()&&BCH[key()]&&BCH[key()][d]){const k0=key();
-  fetch(BCH[k0][d]+'?v=220').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
+  fetch(BCH[k0][d]+'?v=230').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
    notes=norm(j.notes.map(n=>({t:Math.max(0,+n.t+sh),lane:n.lane|0,len:+n.len||0})));if(j.bpm){$('bpm').value=j.bpm;prevB=+j.bpm}if(j.ofs!=null){$('ofs').value=Math.round((+j.ofs+sh)*1000);prevO=+$('ofs').value}updInfo();draw();$('saved').textContent='（公式の譜面。直して保存すると自作の譜面になります）'}).catch(()=>{})}}
 // ---- 続きの自動保存（編集するたびにこのブラウザへ） ----
 let draftT=0,prevB=120,prevO=0;

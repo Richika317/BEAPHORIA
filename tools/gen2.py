@@ -47,6 +47,42 @@ def pick(X,P,d,want,excl,goal):
         r=np.clip((g+2)/(c+2),.6,1.6)**.45;f*=np.repeat(r,sec)[:X['nb']];f=np.clip(f,.25,4)
     return list(best[1])
 
+def settle(X,P,d,slots,excl):
+    """リズムをそろえる：前に出たリズムで、その小節の音にもほぼ同じだけ合うものがあれば、それを使う"""
+    nb=X['nb'];Q=P.reshape(nb,16);E=excl.reshape(nb,16);S=np.maximum(X['S'],.6*X['Hn']).reshape(nb,16);cur=[set() for _ in range(nb)]
+    for j in slots:cur[j//16].add(j%16)
+    tol=[.08,.17,.12,.075][d];use=collections.Counter(tuple(sorted(c)) for c in cur if c)
+    for _ in range(2):
+        done=[]
+        for b in range(nb):
+            c=cur[b]
+            if len(c)<2 or(d>=1 and b%8==(X['k']+7)%8):done.append(tuple(sorted(c)));continue      # 8小節の締めは変化を残す
+            own=sum(Q[b][k] for k in c);m=own/len(c);best=None;me=tuple(sorted(c))
+            for v,cnt in use.items():
+                if abs(len(v)-len(c))>max(1,len(c)//6) or any(E[b][k] or S[b][k]<.25 for k in v) or(d>=2 and sum(k%2 for k in v)<sum(k%2 for k in c)):continue
+                near=[g for g in(1,2,3,4,8) if b>=g and done[b-g]==v]
+                got=sum(Q[b][k] for k in v)+m*.8*(len(c)-len(v));loss=1-got/max(own,1e-9);bonus=(.12 if 2 in near or 4 in near else .10 if 1 in near else .08 if near else 0)+.05*np.log2(1+min(cnt,24))/2
+                if v==me:loss-=.03
+                sc=loss-bonus
+                if loss<=tol and (best is None or sc<best[0]):best=(sc,v)
+            v=best[1] if best else me
+            if v!=me:use[me]-=1;use[v]+=1;use+=collections.Counter();cur[b]=set(v)
+            done.append(v)
+    return sorted(b*16+k for b in range(nb) for k in cur[b])
+
+def fill_gaps(X,P,d,slots,excl,fxh,sp):
+    """音が鳴っているのに何も来ない時間を短くする（EASY 6拍、ほかは4拍まで）"""
+    lim=[24,16,12,8][d];have=sorted(set(slots)|set(sp)|{x for s,l,_ in fxh for x in(s,s+l)});add=[]
+    a0=have[0];o=[]
+    for b in have[1:]+[X['n']-1]:
+        a=a0
+        while b-a>lim:
+            c=[j for j in range(a+(8 if d<=1 else 4),min(b-(8 if d<=1 else 4)+1,a+lim+1)) if j%4==0 and not excl[j] and X['S'][j]>.22 and X['Ldb'][j//16]>-26]
+            if not c:break
+            j=max(c,key=lambda j:X['S'][j]*[1.5,1.25,1][level_of(j%16)]);o.append(j);a=j
+        a0=b
+    return sorted(set(slots)|set(o))
+
 def lanes_for(X,d,slots,rng):
     """レーンの割り当て：旋律の高さ→左右、流れは階段・交互押し、同じ音型の小節は同じ形"""
     t,st,q=X['t'],X['st'],X['T'];rel=X['Ln']>=.3;L={}
@@ -189,7 +225,7 @@ def build(X,d,rng):
             if lv[j]==4 or(d==2 and lv[j]==3 and q<.36 and j%4==2 and (j//4)%2):ex[j]=True
     nfx=len(fxh)+len(sp)+len(sh);want=(tgt-nfx)/(1+CH[d])
     for _ in range(5):
-        slots=pick(X,P,d,max(10,want),ex,goal)
+        slots=pick(X,P,d,max(10,want),ex,goal);slots=settle(X,P,d,slots,ex);slots=fill_gaps(X,P,d,slots,ex,fxh,sp)
         # 長押し：伸びている音ほど優先し、割合の目標まで
         C=[];mn=[4,4,3,3][d];rest=[4 if q<.45 else 2,2,2,2][d]
         for i,a in enumerate(slots):
