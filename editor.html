@@ -55,26 +55,37 @@ footer{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:
 #lintSum{margin:6px 0 8px;font-size:12px;line-height:1.7;color:var(--dim)}#lintList{max-height:46vh;overflow-y:auto;display:grid;gap:4px}#lintList button{display:grid;grid-template-columns:5.2em 5em 1fr;gap:6px;width:100%;height:auto;padding:7px 10px;text-align:left;white-space:normal;font-weight:400}#lintList button b{font-variant-numeric:tabular-nums}
 #jsonDlg textarea{width:100%;height:200px;font:12px/1.4 ui-monospace,monospace;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#07080b;color:var(--ink);padding:8px}
 input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(--ac)}
-@media (max-width:820px),(max-height:560px){#side{display:none}header h1 small{display:none}header h1{flex:none}
- header,footer{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}header .grp{order:3}header h1{order:0;font-size:15px}header .grp:has(#playBtn){order:1}header .grp:has(#undoBtn),header .grp:has(#saveBtn){order:2}header .grp,footer .nav,footer button{flex:none}#seek{flex:none;width:180px}#time{flex:none}}
+#mbar,#mtab{display:none}#saveBtn.dirty::after{content:"";display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#ff3d63;vertical-align:1px}
+/* スマホ・小さい画面：よく使うものだけを上に出し、ほかは見出しで切り替える */
+@media (max-width:820px),(max-height:560px){header h1,#side,header .grp{display:none}.tch{display:block!important}header{gap:0;padding:0}
+ #mbar{display:flex;flex:0 0 100%;gap:5px;padding:6px 8px}#mbar button{flex:1 1 0;min-height:42px;padding:0 4px;font-size:13px}#mbar #playBtn{flex:1.5 1 0;min-width:0}#handBtn.on{background:#5fe0a0;color:#07080c}
+ #mtab{display:flex;flex:0 0 100%;gap:1px;padding:0 8px 6px}#mtab button{flex:1 1 0;min-height:36px;padding:0;font-size:12px;box-shadow:inset 0 -2px 0 rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--dim)}#mtab button.on{background:rgba(255,255,255,.14);box-shadow:inset 0 -2px 0 var(--ac);color:#fff}
+ header[data-t="song"] .grp[data-g="song"],header[data-t="play"] .grp[data-g="play"],header[data-t="sel"] .grp[data-g="sel"],header[data-t="tool"] .grp[data-g="tool"]{display:flex;flex-wrap:wrap;flex:0 0 100%;gap:6px;padding:6px 10px;border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+ .grp button,.grp select,.grp input[type=number]{min-height:40px}.grp button{flex:1 1 auto}.grp>span{font-size:12px}.grp #songSel{flex:1 1 150px}.grp label.ck{min-height:40px;padding-right:8px;font-size:13px}.grp input[type=range]{flex:1;height:36px}input[type=checkbox]{width:20px;height:20px}
+ header{max-height:62%;overflow-y:auto}body.help #side{display:block;position:absolute;inset:0;width:auto;z-index:5;font-size:13px;border:0}body.help #cv{visibility:hidden}
+ footer{gap:4px 6px;padding:4px 8px 6px}footer .nav{flex:1 1 60%;flex-wrap:nowrap}footer .nav input[type=number]{width:46px;min-height:40px;text-align:center;padding:0}footer .nav button{flex:1 0 auto;min-height:40px;padding:0 4px;font-size:12.5px}footer #backBtn{min-height:40px;padding:0 8px;font-size:12.5px}#seek{order:-2;flex:1 0 55%;height:30px}#time{order:-1;width:118px;font-size:12px}#seek+#time{margin:0}
+ #toast{bottom:104px}}
+@media (max-height:560px) and (orientation:landscape){#mbar{flex:1 1 52%;padding:4px 3px 4px 8px}#mtab{flex:1 1 40%;padding:4px 8px 4px 3px;align-items:center}#mbar button,#mtab button{min-height:36px}footer{flex-wrap:nowrap}footer .nav{flex:none}footer .nav button{padding:0 9px}#seek{order:0;flex:1 1 60px}header[data-t] .grp[data-g]{flex:1 1 auto;border-top:0;padding:4px 8px}#time{order:0;width:112px}#toast{bottom:58px}}
 </style>
 </head>
 <body>
 <header>
  <h1>BEAPHORIA<small>譜面エディタ</small></h1>
- <div class="grp"><span>曲</span><select id="songSel" aria-label="曲"></select><button id="openFile" title="手元の音声ファイルを開く">ファイル…</button><input type="file" id="fileIn" accept="audio/*" class="hidden"></div>
- <div class="grp"><span>難易度</span><select id="diffSel" aria-label="難易度"><option value="0">EASY</option><option value="1">NORMAL</option><option value="2">HARD</option><option value="3">EXPERT</option></select></div>
- <div class="grp"><span>BPM</span><input type="number" id="bpm" min="40" max="400" step="0.01" value="120" aria-label="BPM"><button id="tapBpm" title="再生中に拍に合わせて何度か押す">タップ</button><button id="autoBpm" title="曲からBPMと最初の拍の位置を自動で測る">自動</button><span>頭</span><input type="number" id="ofs" step="1" value="0" aria-label="最初の拍の位置（ミリ秒）" title="最初の拍の位置（ミリ秒）"></div>
- <div class="grp"><span>スナップ</span><select id="snap" aria-label="スナップ"><option value="1">1/4</option><option value="2">1/8</option><option value="3">1/12</option><option value="4" selected>1/16</option><option value="6">1/24</option><option value="8">1/32</option><option value="0">なし</option></select></div>
- <div class="grp"><button id="playBtn" class="pri">▶ 再生</button><select id="rate" aria-label="再生速度"><option value="1">×1</option><option value="0.75">×0.75</option><option value="0.5">×0.5</option></select><label class="ck"><input type="checkbox" id="metro">メトロノーム</label><label class="ck"><input type="checkbox" id="clk" checked>ノーツ音</label><select id="clkType" aria-label="ノーツ音の種類"></select><label class="ck"><input type="checkbox" id="rec">キーで録音</label></div>
- <div class="grp"><span>拡大</span><input type="range" id="zoom" min="80" max="900" value="260" aria-label="拡大"></div>
- <div class="grp"><label class="ck" title="オンのとき、BPMや頭を変えると置いたノーツも拍に合わせて動く"><input type="checkbox" id="follow">BPM・頭の変更にノーツも合わせる</label></div>
- <div class="grp" title="再生中の画面と音のずれを合わせる（この端末の設定。譜面は変わらない）。再生中に [ ] キーでも調整できます"><span>再生位置</span><button id="eoM" aria-label="再生位置を早く">−</button><b id="eoV" style="min-width:52px;text-align:center;font:600 14px var(--nf)">0ms</b><button id="eoP" aria-label="再生位置を遅く">＋</button></div>
- <div class="grp" title="譜面全体を前後に動かす（音とずれているとき）"><span>全体をずらす</span><button id="shM" aria-label="全体を早く">−</button><input type="number" id="shAmt" value="10" step="1" min="1" aria-label="ずらす量（ミリ秒）"><span>ms</span><button id="shP" aria-label="全体を遅く">＋</button></div>
- <div class="grp" title="Shift を押しながら上下にドラッグでも範囲を選べます"><span>範囲</span><button id="selA" title="いまの位置を範囲の始まりにする">ここから</button><button id="selB" title="いまの位置を範囲の終わりにする">ここまで</button><button id="selCopy" title="Ctrl+C">コピー</button><button id="selPaste" title="Ctrl+V（いまの位置に貼り付け）">貼り付け</button><button id="selMir" title="左右を入れ替える">左右反転</button><button id="selQ" title="いちばん近い格子の線に合わせる">拍にそろえる</button><button id="selDel" title="Delete">消す</button><button id="selX" title="Esc" aria-label="範囲を解除">解除</button></div>
- <div class="grp"><button id="genBtn" title="いまのBPMと頭の位置で、この難易度の譜面を自動で作る（下書き用）">自動で下書き</button><button id="lintBtn" title="重なりやずれなど、気になるところを探す">譜面チェック</button></div>
- <div class="grp"><button id="undoBtn" title="Ctrl+Z">元に戻す</button><button id="redoBtn" title="Ctrl+Y">やり直す</button><button id="clearBtn">全消去</button><button id="revertBtn" title="続きのデータを捨てて、最後に保存した譜面に戻す">保存版に戻す</button></div>
- <div class="grp"><button id="saveBtn" class="pri">保存</button><button id="testBtn">ゲームで試す</button><button id="jsonBtn">JSON</button></div>
+ <div id="mbar"><button id="handBtn" aria-pressed="false">置く</button></div>
+ <div id="mtab" role="tablist"><button data-t="song">曲・BPM</button><button data-t="play">再生</button><button data-t="sel">範囲</button><button data-t="tool">道具</button><button data-t="help">使い方</button></div>
+ <div class="grp" data-g="song"><span>曲</span><select id="songSel" aria-label="曲"></select><button id="openFile" title="手元の音声ファイルを開く">ファイル…</button><input type="file" id="fileIn" accept="audio/*" class="hidden"></div>
+ <div class="grp" data-g="song"><span>難易度</span><select id="diffSel" aria-label="難易度"><option value="0">EASY</option><option value="1">NORMAL</option><option value="2">HARD</option><option value="3">EXPERT</option></select></div>
+ <div class="grp" data-g="song"><span>BPM</span><input type="number" id="bpm" min="40" max="400" step="0.01" value="120" aria-label="BPM"><button id="tapBpm" title="再生中に拍に合わせて何度か押す">タップ</button><button id="autoBpm" title="曲からBPMと最初の拍の位置を自動で測る">自動</button><span>頭</span><input type="number" id="ofs" step="1" value="0" aria-label="最初の拍の位置（ミリ秒）" title="最初の拍の位置（ミリ秒）"></div>
+ <div class="grp" data-g="song"><span>スナップ</span><select id="snap" aria-label="スナップ"><option value="1">1/4</option><option value="2">1/8</option><option value="3">1/12</option><option value="4" selected>1/16</option><option value="6">1/24</option><option value="8">1/32</option><option value="0">なし</option></select></div>
+ <div class="grp" data-g="play"><button id="playBtn" class="pri">▶ 再生</button><select id="rate" aria-label="再生速度"><option value="1">×1</option><option value="0.75">×0.75</option><option value="0.5">×0.5</option></select><label class="ck"><input type="checkbox" id="metro">メトロノーム</label><label class="ck"><input type="checkbox" id="clk" checked>ノーツ音</label><select id="clkType" aria-label="ノーツ音の種類"></select><label class="ck"><input type="checkbox" id="rec">キーで録音</label></div>
+ <div class="grp" data-g="play"><span>拡大</span><input type="range" id="zoom" min="80" max="900" value="260" aria-label="拡大"></div>
+ <div class="grp" data-g="song"><label class="ck" title="オンのとき、BPMや頭を変えると置いたノーツも拍に合わせて動く"><input type="checkbox" id="follow">BPM・頭の変更にノーツも合わせる</label></div>
+ <div class="grp" data-g="play" title="再生中の画面と音のずれを合わせる（この端末の設定。譜面は変わらない）。再生中に [ ] キーでも調整できます"><span>再生位置</span><button id="eoM" aria-label="再生位置を早く">−</button><b id="eoV" style="min-width:52px;text-align:center;font:600 14px var(--nf)">0ms</b><button id="eoP" aria-label="再生位置を遅く">＋</button></div>
+ <div class="grp" data-g="tool" title="譜面全体を前後に動かす（音とずれているとき）"><span>全体をずらす</span><button id="shM" aria-label="全体を早く">−</button><input type="number" id="shAmt" value="10" step="1" min="1" aria-label="ずらす量（ミリ秒）"><span>ms</span><button id="shP" aria-label="全体を遅く">＋</button></div>
+ <div class="grp" data-g="sel" title="Shift を押しながら上下にドラッグでも範囲を選べます"><span>範囲</span><button id="selA" title="いまの位置を範囲の始まりにする">ここから</button><button id="selB" title="いまの位置を範囲の終わりにする">ここまで</button><button id="selCopy" title="Ctrl+C">コピー</button><button id="selPaste" title="Ctrl+V（いまの位置に貼り付け）">貼り付け</button><button id="selMir" title="左右を入れ替える">左右反転</button><button id="selQ" title="いちばん近い格子の線に合わせる">拍にそろえる</button><button id="selDel" title="Delete">消す</button><button id="selX" title="Esc" aria-label="範囲を解除">解除</button></div>
+ <div class="grp" data-g="tool"><button id="genBtn" title="いまのBPMと頭の位置で、この難易度の譜面を自動で作る（下書き用）">自動で下書き</button><button id="lintBtn" title="重なりやずれなど、気になるところを探す">譜面チェック</button></div>
+ <div class="grp" data-g="tool"><button id="undoBtn" title="Ctrl+Z">元に戻す</button><button id="redoBtn" title="Ctrl+Y">やり直す</button><button id="clearBtn">全消去</button><button id="revertBtn" title="続きのデータを捨てて、最後に保存した譜面に戻す">保存版に戻す</button></div>
+ <div class="grp" data-g="tool"><button id="saveBtn" class="pri">保存</button><button id="testBtn">ゲームで試す</button><button id="jsonBtn">JSON</button></div>
 </header>
 <main>
  <canvas id="cv" aria-label="譜面"></canvas>
@@ -86,6 +97,7 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(
   <p>左はしの赤い列は<b>スペース</b>です。ゲームではレーン全体をつらぬく赤い線になります。強い拍や、曲の節目に置くと効きます。</p>
   <p>鍵盤の両端は<b>翼のレーン</b>です。ゲームでは、両端のノーツが続いている間だけ左右の道がひらき、長押し中は曲の音が変わります（6秒以上空くととじます）。サビにまとめて置くのがおすすめです。</p>
   <p>翼には、長押しを置くのがおすすめです。</p>
+  <div class="tch" style="display:none"><h2>指での操作</h2><p><b>たたく</b>とノーツ、<b>上へなぞる</b>と長押し。置いたノーツを<b>たたく</b>と消えます。</p><p><b>2本の指</b>で上下に動かすと位置が変わり、広げたり縮めたりすると拡大・縮小します。「置く」を押して<b>「動かす」</b>にすると、1本の指でも動かせます。</p><p>「保存」の赤い点は、まだ保存していない印です。</p></div>
   <h2>操作</h2>
   <p><kbd>Space</kbd> か <kbd>Enter</kbd> で再生／停止（今の位置の1秒前から流れます）　<kbd>Home</kbd> 先頭　<kbd>PageUp</kbd>/<kbd>PageDown</kbd> 1小節戻る／進む　<kbd>M</kbd> ここを開始位置に　<kbd>B</kbd> 開始位置へ　ホイールで時間を移動　<kbd>Ctrl</kbd>+ホイールで拡大　<kbd>Ctrl</kbd>+<kbd>Z</kbd> 元に戻す　<kbd>Ctrl</kbd>+<kbd>Y</kbd> やり直す</p>
   <p>「キーで録音」をオンにすると、再生中に <kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> と <kbd>Space</kbd> で叩いた位置にノーツが入ります（押し続けると長押し）。録音中に止めるときは <kbd>Enter</kbd>。遅めの再生速度がおすすめです。</p>
@@ -122,12 +134,12 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="lintClose">閉じる</button></div>
 </div></div>
 <div id="toast" role="status"></div>
-<script src="touch.js?v=271"></script>
-<script src="charts/meta.js?v=271"></script>
-<script src="sync.js?v=271"></script>
-<script src="se.js?v=271"></script>
-<script src="hit.js?v=271"></script>
-<script src="auto.js?v=271"></script>
+<script src="touch.js?v=280"></script>
+<script src="charts/meta.js?v=280"></script>
+<script src="sync.js?v=280"></script>
+<script src="se.js?v=280"></script>
+<script src="hit.js?v=280"></script>
+<script src="auto.js?v=280"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -174,7 +186,7 @@ function loadChart(){flushDraft();const d=+$('diffSel').value,all=LS('bephoria-c
  prevB=+$('bpm').value;prevO=+$('ofs').value;updInfo();
  $('saved').textContent=dirty?'（前回の続き・未保存）':c&&c.notes&&c.notes.length?'（保存済み）':'（未保存：ゲームでは公式の譜面）';
  if(!dirty&&!(c&&c.notes&&c.notes.length)&&key()&&BCH[key()]&&BCH[key()][d]){const k0=key();
-  fetch(BCH[k0][d]+'?v=271').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
+  fetch(BCH[k0][d]+'?v=280').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
    notes=norm(j.notes.map(n=>({t:Math.max(0,+n.t+sh),lane:n.lane|0,len:+n.len||0})));if(j.bpm){$('bpm').value=j.bpm;prevB=+j.bpm}if(j.ofs!=null){$('ofs').value=Math.round((+j.ofs+sh)*1000);prevO=+$('ofs').value}updInfo();draw();$('saved').textContent='（公式の譜面。直して保存すると自作の譜面になります）'}).catch(()=>{})}}
 // ---- 続きの自動保存（編集するたびにこのブラウザへ） ----
 let draftT=0,prevB=120,prevO=0;
@@ -191,7 +203,7 @@ function save(){if(!key()){toast('ファイルから開いた曲はブラウザ�
  const meta=LS('bephoria-chartmeta',{});meta[key()]={bpm:+$('bpm').value,ofs:+$('ofs').value};LSset('bephoria-chartmeta',meta);
  if(!LSset('bephoria-charts',all)){toast('保存できませんでした（この環境ではブラウザ保存が使えません）。「JSON」でコピーしてください');return false}
  {const u=LS('bephoria-use',{});if(notes.length)u[key()+':'+d]='c';else delete u[key()+':'+d];LSset('bephoria-use',u)}
- dirty=false;dropDraft();$('saved').textContent=notes.length?'（保存済み・ゲームではこの譜面）':'（空なので公式の譜面）';toast(notes.length?song.title+' ['+DIFFS[d]+'] を保存しました。ゲームではこの譜面になります':'空の譜面なので、ゲームでは公式の譜面になります');return true}
+ dirty=false;$('saveBtn').classList.remove('dirty');dropDraft();$('saved').textContent=notes.length?'（保存済み・ゲームではこの譜面）':'（空なので公式の譜面）';toast(notes.length?song.title+' ['+DIFFS[d]+'] を保存しました。ゲームではこの譜面になります':'空の譜面なので、ゲームでは公式の譜面になります');return true}
 const sorted=()=>notes.slice().sort((a,b)=>a.t-b.t||a.lane-b.lane).map(n=>({t:+n.t.toFixed(4),lane:n.lane,len:+n.len.toFixed(4)}));
 
 // ---- 音声の読み込みと波形 ----
@@ -250,7 +262,7 @@ function layout(){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRat
  L={w,h,xs,jy:h-70,x0,x1:x};return L}
 const yOf=t=>L.jy-(t-curT)*zoom;
 const tOf=y=>curT+(L.jy-y)/zoom;
-const colAt=x=>{for(const[cx,cw,l]of L.xs)if(x>=cx&&x<cx+cw)return l;return null};
+const colAt=x=>{for(const[cx,cw,l]of L.xs)if(x>=cx-3.5&&x<cx+cw+3.5)return l;if(x>=L.x0&&x<=L.x1)return L.xs.reduce((a,c)=>Math.abs(x-c[0]-c[1]/2)<Math.abs(x-a[0]-a[1]/2)?c:a)[2];return null};
 const colX=l=>L.xs.find(c=>c[2]===l);
 
 function draw(){if(!L||!L.w)layout();layout();const{w,h,xs,jy}=L;
@@ -288,30 +300,39 @@ function draw(){if(!L||!L.w)layout();layout();const{w,h,xs,jy}=L;
  $('time').textContent=(curT<0?'-':'')+fmt(Math.abs(curT))+' / '+fmt(dur(),true);if(!seeking)$('seek').value=curT}
 function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
 const fmt=(t,short)=>{const m=Math.floor(t/60),s=t-m*60;return m+':'+(short?String(Math.floor(s)).padStart(2,'0'):s.toFixed(2).padStart(5,'0'))};
-const updInfo=()=>{$('cnt').textContent=notes.length;if(dirty)writeDraft()};
+const updInfo=()=>{$('cnt').textContent=notes.length;$('saveBtn').classList.toggle('dirty',dirty);if(dirty)writeDraft()};
 
 // ---- 編集 ----
 let redo=[],sel=null;
 const snap0=()=>JSON.stringify({n:notes,b:prevB,o:prevO}),back0=s=>{const v=JSON.parse(s);notes=v.n;$('bpm').value=prevB=v.b;$('ofs').value=prevO=v.o;metroK=null;dirty=true;updInfo();draw()};
 function push(){redo=[];undo.push(snap0());if(undo.length>200)undo.shift();dirty=true}
-function hitNote(x,y){const l=colAt(x);if(l==null)return null;let best=null;for(const n of notes){if(n.lane!==l)continue;const y0=yOf(n.t),y1=yOf(n.t+n.len);if(y<=y0+8&&y>=y1-8){best=n}}return best}
+function hitNote(x,y,m=8){const l=colAt(x);if(l==null)return null;let best=null;for(const n of notes){if(n.lane!==l)continue;const y0=yOf(n.t),y1=yOf(n.t+n.len);if(y<=y0+m&&y>=y1-m&&(!best||Math.abs(y-y0)<Math.abs(y-yOf(best.t))))best=n}
+ // 置こうとした場所（格子にそろえた位置）に、もうノーツがあるなら、それを指したことにする
+ if(!best){const s=snapT(tOf(y));best=notes.find(n=>n.lane===l&&Math.abs(n.t-s)<.004)||null}return best}
 function removeNote(n){push();notes=notes.filter(x=>x!==n);
  updInfo();draw()}
 function addNote(t,l,len){push();const add=[{t,lane:l,len}];
  for(const a of add){notes=notes.filter(x=>!(x.lane===a.lane&&Math.abs(x.t-a.t)<.002));notes.push(a)}updInfo();draw()}
 let pend=null,hover=null,drag=null;
+const PT=new Map();let G2=null;
+const g2=()=>{const[a,b]=[...PT.values()];return{y:(a.y+b.y)/2,d:Math.max(30,Math.hypot(a.x-b.x,a.y-b.y))}};
 cv.addEventListener('pointerdown',e=>{if(!buf)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(e.pointerType==='touch'){PT.set(e.pointerId,{x,y});try{cv.setPointerCapture(e.pointerId)}catch(err){}if(PT.size===2){pend=null;drag=null;const q=g2();G2={y:q.y,d:q.d,z:zoom,t:tOf(q.y)};draw();return}if(PT.size>2)return}
+ if(hand&&e.button===0){drag={scroll:true,y,t0:curT};try{cv.setPointerCapture(e.pointerId)}catch(err){}return}
  if(e.shiftKey&&e.button===0){const t=snapT(tOf(y));drag={sel:t};sel={a:t,b:t};try{cv.setPointerCapture(e.pointerId)}catch(err){}draw();return}
- const n=hitNote(x,y);if(e.button===2||n){if(n)removeNote(n);e.preventDefault();return}
+ const n=hitNote(x,y,e.pointerType==='touch'?13:8);if(e.button===2||n){e.preventDefault();if(n&&e.pointerType==='touch'){drag={del:n,y};return}if(n)removeNote(n);return}
  const l=colAt(x);if(l==null){drag={scroll:true,y,t0:curT};try{cv.setPointerCapture(e.pointerId)}catch(err){}return}
  const t=snapT(tOf(y));pend={t,lane:l,len:0};drag={y};try{cv.setPointerCapture(e.pointerId)}catch(err){}draw()});
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(PT.has(e.pointerId))PT.set(e.pointerId,{x,y});if(G2){if(PT.size===2){const q=g2();zoom=Math.max(80,Math.min(900,G2.z*q.d/G2.d));$('zoom').value=zoom;if(!playing)curT=Math.max(0,Math.min(dur(),G2.t-(L.jy-q.y)/zoom));draw()}return}
+ if(drag&&drag.del){if(Math.abs(y-drag.y)>14)drag={scroll:true,y,t0:curT};return}
  if(drag&&drag.scroll){if(!playing){curT=Math.max(0,Math.min(dur(),drag.t0+(y-drag.y)/zoom));draw()}return}
  if(drag&&drag.sel!=null){const t=snapT(tOf(y));sel={a:Math.min(t,drag.sel),b:Math.max(t,drag.sel)};draw();return}
  if(pend){const te=snapT(tOf(y));pend.len=Math.max(0,te-pend.t);if(pend.len*zoom<10)pend.len=0;draw();return}
  const l=colAt(x);hover=l==null?null:{l,t:snapT(tOf(y))};if(!playing)draw()});
-const endDrag=()=>{if(pend){const p=pend;pend=null;addNote(p.t,p.lane,p.len)}if(drag&&drag.sel!=null){if(sel&&sel.b-sel.a<.001){sel=null;draw()}else if(sel)selMsg()}drag=null};
-cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',()=>{pend=null;drag=null;draw()});
+const ptUp=e=>{PT.delete(e.pointerId);if(G2){if(!PT.size)G2=null;return true}return false};
+const endDrag=()=>{if(drag&&drag.del){const n=drag.del;drag=null;if(notes.includes(n))removeNote(n);return}if(pend){const p=pend;pend=null;addNote(p.t,p.lane,p.len)}if(drag&&drag.sel!=null){if(sel&&sel.b-sel.a<.001){sel=null;draw()}else if(sel)selMsg()}drag=null};
+cv.addEventListener('pointerup',e=>{if(!ptUp(e))endDrag()});cv.addEventListener('pointercancel',e=>{ptUp(e);pend=null;drag=null;draw()});
 cv.addEventListener('pointerleave',()=>{hover=null;if(!playing)draw()});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey){zoom=Math.max(80,Math.min(900,zoom*(e.deltaY<0?1.12:1/1.12)));$('zoom').value=zoom}
@@ -430,6 +451,16 @@ $('jLoad').onclick=()=>{try{const o=JSON.parse($('jsonTx').value);if(!o||!Array.
 // 確認ダイアログの代わり：2回押しで進む
 let leaveAt=0;function confirmLeave(){const t=Date.now();if(t-leaveAt<3000)return true;leaveAt=t;toast(key()?'まだ保存していません（ゲームには反映されません）。もう一度押すと、このまま進みます。続きはエディタに残ります':'保存していない変更があります。もう一度押すと、捨てて進みます');return false}
 addEventListener('resize',draw);
+// ---- スマホの並べ方：再生・戻す・やり直す・保存を、いつも見える所へ移す ----
+const MQ=matchMedia('(max-width:820px),(max-height:560px)'),HOME={};let hand=false;
+for(const id of ['playBtn','undoBtn','redoBtn','saveBtn']){const e=$(id),m=document.createComment(id);e.before(m);HOME[id]=m}
+const markNav=$('markSet').parentElement,markHome=document.createComment('mark');markNav.before(markHome);const playGrp=$('rate').parentElement;
+function mob(){const on=MQ.matches,B=$('mbar');for(const id in HOME)on?B.append($(id)):HOME[id].after($(id));if(on){B.prepend($('playBtn'));playGrp.append(markNav)}else{markHome.after(markNav);setTab('');setHand(false)}draw()}
+function setTab(k){const h=document.querySelector('header');h.dataset.t=k;document.body.classList.toggle('help',k==='help');for(const b of $('mtab').children){const o=b.dataset.t===k;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)}draw()}
+function setHand(v){hand=v;$('handBtn').classList.toggle('on',v);$('handBtn').setAttribute('aria-pressed',v);$('handBtn').textContent=v?'動かす':'置く';cv.style.cursor=v?'grab':''}
+$('mtab').onclick=e=>{const b=e.target.closest('button');if(b)setTab(document.querySelector('header').dataset.t===b.dataset.t?'':b.dataset.t)};
+$('handBtn').onclick=()=>{setHand(!hand);toast(hand?'動かす：指で上下になぞると、譜面が動きます':'置く：たたくとノーツ、上へなぞると長押し。2本の指なら、いつでも動かせます')};
+MQ.addEventListener('change',mob);mob();
 
 // ---- 起動 ----
 (async()=>{const extra=(await loadDBSongs()).sort((a,b)=>a.added-b.added);songs=[...BUILTIN,...extra];

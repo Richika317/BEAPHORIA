@@ -104,7 +104,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">VER 2.7.1</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
+ <div class="ver">VER 2.8.0</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
  <div class="topic"><button class="ib" data-open="newsDlg" aria-label="お知らせ"><svg class="ic"><use href="#i-news"/></svg></button></div>
  <div class="tl-main">
   <div class="logo-wrap"><img class="logo" src="ui/logo_d.webp" alt="BEAPHORIA ビーフォリア"></div>
@@ -361,7 +361,7 @@ p,small,.note{text-wrap:pretty}
 .ckl input{-webkit-appearance:none;appearance:none;order:2;flex:none;position:relative;width:50px;height:24px;margin:0;background:#07080b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);cursor:pointer;transition:background .15s}.ckl input::after{content:"";position:absolute;top:4px;left:4px;width:18px;height:16px;background:#7b8190;transition:transform .15s,background .15s}.ckl input:checked{background:color-mix(in srgb,var(--ac) 34%,#07080b);box-shadow:inset 0 0 0 1px var(--ac)}.ckl input:checked::after{transform:translateX(24px);background:var(--ac)}
 .otab{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.otab button{height:42px;border:0;background:rgba(255,255,255,.05);box-shadow:inset 0 -2px 0 rgba(255,255,255,.12);font:700 14px var(--jf);color:var(--dim);cursor:pointer}.otab button.on{background:rgba(255,255,255,.12);box-shadow:inset 0 -2px 0 var(--ac);color:#fff}
 .opn{min-height:min(330px,52vh)}
-.how{margin:14px 0 0;padding-left:1.2em;font-size:13px;line-height:1.8;color:#cfd3dd}
+.tc,.tui .kb{display:none!important}.tui .tc{display:block!important}.tui .opn[data-p="3"]{display:flex;flex-direction:column}.tui .opn[data-p="3"].hidden{display:none}.tui .opn[data-p="3"]>.how{order:-3;margin:14px 0}.tui .opn[data-p="3"]>#tutBtn,.tui .opn[data-p="3"]>.mbtns{order:-2}.how{margin:14px 0 0;padding-left:1.2em;font-size:13px;line-height:1.8;color:#cfd3dd}
 .fi{width:100%;min-height:44px;font:16px var(--jf);border:0;background:#07080b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);color:var(--ink);padding:0 12px}.fi:focus{box-shadow:inset 0 0 0 1px var(--ac);outline:0}.fi option{background:#14161c}
 input[type=file].fi{padding:8px;font-size:14px}input[type=file]::file-selector-button{margin-right:10px;height:28px;border:0;background:#2b2f39;color:#fff;font:700 12px var(--jf)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:none;cursor:pointer}
@@ -422,7 +422,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
   <label for="offIn">判定オフセット<b id="offV"></b></label><input type="range" id="offIn" min="-400" max="400" step="5">
   <p class="note">FAST が多いなら −、SLOW が多いなら ＋ へ。<button type="button" class="lk" id="calOpen">音に合わせて叩いて測る</button></p>
   <label for="covIn">レーンカバー<b id="covV"></b></label><input type="range" id="covIn" min="0" max="0.7" step="0.02">
-  <p class="note">レーンの奥をかくして、ノーツを読みやすくします。プレイ中は ←→ で動かせます。</p>
+  <p class="note">レーンの奥をかくして、ノーツを読みやすくします。<span class="kb">プレイ中は ←→ で動かせます。</span></p>
   <label>ゲージ</label><div class="seg" id="gtSeg"><button type="button" data-v="e">やさしい</button><button type="button" data-v="n">ふつう</button><button type="button" data-v="h">きびしい</button></div>
   <p class="note" id="gtNote"></p>
   <label>譜面の並び</label><div class="seg" id="arSeg"><button type="button" data-v="0">そのまま</button><button type="button" data-v="1">ミラー</button><button type="button" data-v="2">ランダム</button></div>
@@ -447,7 +447,8 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
  <div class="opn hidden" data-p="3">
   <div class="keys" id="keyCaps"></div>
   <p class="note">変えたいマスを押してから、使いたいキーを押します。<button type="button" class="lk" id="keyReset">最初の設定に戻す</button></p>
-  <ul class="how"><li>赤い横線のノーツは、スペースキー。スマホは画面のどこを叩いてもOK</li><li>サビで左右の「翼」がひらく。長押しで曲の音が変わる</li><li>ゲージ70%以上で曲が終わるとクリア</li><li>プレイ中：Esc で一時停止、↑↓ でハイスピード</li><li>曲選択：←→ で曲、↑↓ で難易度、Enter でスタート</li></ul>
+  <ul class="how kb"><li>赤い横線のノーツは、スペースキー</li><li>サビで左右の「翼」がひらく。長押しで曲の音が変わる</li><li>ゲージ70%以上で曲が終わるとクリア</li><li>プレイ中：Esc で一時停止、↑↓ でハイスピード、←→ でレーンカバー</li><li>曲選択：←→ で曲、↑↓ で難易度、Enter でスタート</li></ul>
+  <ul class="how tc"><li>ノーツが光る線に重なったら、そのレーンをたたく</li><li>赤い横線のノーツは、レーンのどこをたたいてもOK</li><li>サビで左右の「翼」がひらく。画面の端を押しつづけると、曲の音が変わる</li><li>ゲージ70%以上で曲が終わるとクリア</li><li>一時停止は、左上のボタン</li></ul>
   <div class="mbtns in"><button class="cb cut" id="tutBtn">遊び方を見る</button></div>
  </div>
  <div class="mbtns"><button class="cb cut hot" data-close="optDlg">閉じる</button></div>
@@ -468,7 +469,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp cut">
  <h3>お知らせ<small>NEWS</small></h3>
- <div class="news"><h4>Ver. 2.7<small>2027.1.1</small></h4><ul><li>着せかえ「ブラックゴールド」「クローム」「ネオンシティ」「8BIT」のノーツを見やすく</li><li>自分で作った譜面の記録が、公式の譜面の自己ベストやレーティングに混ざる不具合を修正</li><li>譜面エディタ：難易度を切り替えたとき、別の難易度に保存されることがある不具合を修正。BPMの変更も「元に戻す」で戻る</li><li>「WING OPEN」などの文字が、奥から来るノーツを隠さないように</li><li>ほかのアプリに移っている間は、メニューの曲を止める</li><li>窓の中を、キーボードだけで操作できるように</li></ul><h4>Ver. 2.6<small>2027.1.1</small></h4><ul><li>「友だちランキング」を追加。自分の記録をリンクで送ると、開いた友だちのランキングに載る。登録はいらない</li><li>URLを、ゲーム名と同じつづりに変更</li></ul><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>ゲーム名の表記を、ロゴと同じ「BEAPHORIA」にそろえた</li><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
+ <div class="news"><h4>Ver. 2.8<small>2027.1.1</small></h4><ul><li>スマホでも譜面を作れるように、譜面エディタを作り直し。たたくとノーツ、上へなぞると長押し、2本の指で移動と拡大</li><li>スマホの設定に、指での操作の説明を表示</li></ul><h4>Ver. 2.7<small>2027.1.1</small></h4><ul><li>着せかえ「ブラックゴールド」「クローム」「ネオンシティ」「8BIT」のノーツを見やすく</li><li>自分で作った譜面の記録が、公式の譜面の自己ベストやレーティングに混ざる不具合を修正</li><li>譜面エディタ：難易度を切り替えたとき、別の難易度に保存されることがある不具合を修正。BPMの変更も「元に戻す」で戻る</li><li>「WING OPEN」などの文字が、奥から来るノーツを隠さないように</li><li>ほかのアプリに移っている間は、メニューの曲を止める</li><li>窓の中を、キーボードだけで操作できるように</li></ul><h4>Ver. 2.6<small>2027.1.1</small></h4><ul><li>「友だちランキング」を追加。自分の記録をリンクで送ると、開いた友だちのランキングに載る。登録はいらない</li><li>URLを、ゲーム名と同じつづりに変更</li></ul><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>ゲーム名の表記を、ロゴと同じ「BEAPHORIA」にそろえた</li><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
  <h4>Ver. 2.0<small>2026.12.31</small></h4><ul><li>見た目を全部作り直し。背景と叩いた光が立体的に</li><li>着せかえを21種に。背景・ノーツ・鍵盤・光がまとめて変わる</li><li>スペースキーで叩く、赤い横線のノーツを追加</li><li>効果音を全部作り直し</li><li>結果画面に、前のベストとの差を表示</li></ul>
  <h4>Ver. 1.3<small>2026.12.31</small></h4><ul><li>曲選択を、カードが横に並ぶ形に一新</li><li>難易度を変えると、カードの色とレベルも変わる</li><li>試聴している曲の拍に合わせて画面が光る</li><li>曲名・レベル・スコアで並べ替え</li></ul><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>大きな画面では、文字やボタンも大きく表示</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
@@ -529,7 +530,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 
 <div class="modal hidden" id="calDlg" role="dialog" aria-label="タイミング合わせ"><div class="mp cut" style="max-width:420px">
  <h3>タイミング合わせ<small>TIMING</small></h3>
- <p class="pz">「カチッ」という音に合わせて、下を16回叩きます。<br>キーボードでも叩けます（どのキーでも可）。</p>
+ <p class="pz">「カチッ」という音に合わせて、下を16回叩きます。<span class="kb"><br>キーボードでも叩けます（どのキーでも可）。</span></p>
  <div class="pad" id="calPad" role="button" tabindex="0">ここを叩くと始まります</div>
  <div class="dots" id="calDots"></div><p class="calr" id="calR"></p>
  <div class="mbtns"><button class="cb cut" id="calClose">閉じる</button><button class="cb cut" id="calUse" disabled>この値にする</button></div>
@@ -579,15 +580,15 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 <div id="wipe" aria-hidden="true"><i></i><i></i><b></b></div>
 <div id="toast" role="status"></div>
 
-<script src="touch.js?v=271"></script>
-<script src="rank.js?v=271"></script>
-<script src="charts/meta.js?v=271"></script>
-<script src="sync.js?v=271"></script>
-<script src="se.js?v=271"></script>
-<script src="hit.js?v=271"></script>
-<script src="auto.js?v=271"></script>
-<script src="themes.js?v=271"></script>
-<script src="stage-gl.js?v=271"></script>
+<script src="touch.js?v=280"></script>
+<script src="rank.js?v=280"></script>
+<script src="charts/meta.js?v=280"></script>
+<script src="sync.js?v=280"></script>
+<script src="se.js?v=280"></script>
+<script src="hit.js?v=280"></script>
+<script src="auto.js?v=280"></script>
+<script src="themes.js?v=280"></script>
+<script src="stage-gl.js?v=280"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -598,7 +599,7 @@ const keyName=c=>({ShiftLeft:'⇧',ShiftRight:'⇧',ControlLeft:'Ctrl',ControlRi
 function setKeys(){if(Array.isArray(S.keys)&&S.keys.length===6)S.keys=S.keys.some(a=>a.includes('Space'))?null:[...S.keys,['Space']];const K=Array.isArray(S.keys)&&S.keys.length===7?S.keys:KEYDEF;KEYS={};K.forEach((a,l)=>a.forEach(c=>KEYS[c]=l));LBL=K.map(a=>a.map(keyName).join('/'))}
 const down=new Map();
 const laneHeld=l=>[...down.values()].some(v=>v===l);
-const touchUI=matchMedia('(pointer:coarse)').matches;
+const touchUI=matchMedia('(pointer:coarse)').matches;document.documentElement.classList.toggle('tui',touchUI);
 const WIN={P:0.045,G:0.09,O:0.135};
 const WEIGHT={P:1,G:0.7,O:0.4,M:0};
 const PPW=.022; // これ以内なら PERFECT+
@@ -1191,7 +1192,7 @@ async function prepare(s){const r=rt(s.id);
  const hand=s.chart&&Array.isArray(s.chart.notes)?s.chart:null,cu=CUSTOM()[s.id]||{},use=USE();r.custom={};r.off=r.off||{};r.cus={};
  for(let d=0;d<4;d++){
   if(!r.off[d]){let c=null;
-   if(BCH[s.id]){for(let k=0;k<3&&!c;k++)try{if(k)await new Promise(r=>setTimeout(r,400*k));const q=await fetch(BCH[s.id][d]+'?v=271');if(!q.ok)throw 0;const j=await q.json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}if(!c)throw Error('chart')}
+   if(BCH[s.id]){for(let k=0;k<3&&!c;k++)try{if(k)await new Promise(r=>setTimeout(r,400*k));const q=await fetch(BCH[s.id][d]+'?v=280');if(!q.ok)throw 0;const j=await q.json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}if(!c)throw Error('chart')}
    r.off[d]=c||(d===1&&hand?hand:makeChart(s,r.buf,d));r.off[d].builtin=!!c}
   r.cus[d]=cu[d]&&Array.isArray(cu[d].notes)&&cu[d].notes.length?cu[d]:null;
   r.custom[d]=!!(r.cus[d]&&use[s.id+':'+d]==='c');
