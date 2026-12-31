@@ -2,8 +2,8 @@
 
 ブラウザで遊べる落ち物リズムゲーム。`index.html` がゲーム、`editor.html` が譜面エディタ。
 
-- プレイ: https://richika317.github.io/BEPHORIA/
-- 譜面エディタ: https://richika317.github.io/BEPHORIA/editor.html
+- プレイ: https://richika317.github.io/BEAPHORIA/
+- 譜面エディタ: https://richika317.github.io/BEAPHORIA/editor.html
 
 ## 遊び方
 - 中央4レーンは D F J K。サビになると左右に「翼」のレーンがひらき、S / 左Shift（左）と L / 右Shift（右）を使う。スマホはレーン下部をタップ。
