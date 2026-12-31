@@ -29,6 +29,7 @@
 ## 中身
 - `songs/` 曲、`jk/` ジャケット、`ui/` 画面の画像、`img/bg/` 着せかえの背景（AI画像生成で作成）、`img/skin/` 着せかえの見本、`img/white/` ホワイトゴールドのノーツ
 - `charts/曲ID_難易度.json` 公式の譜面（0=EASY 〜 3=EXPERT）。すべて曲の拍（16分のグリッド）に乗っている
+- `sw.js` いつも最新の画面を開き、読んだ曲や画像を手元に置く（電波がなくても遊べる）
 - `charts/meta.js` 曲ごとの BPM・最初の小節の位置・レベル・同期用データ
 - `sync.js` ブラウザごとの MP3 デコード位置のずれを測って補正する
 - `se/` 打鍵音と効果音、`se.js` その読み込み、`hit.js` 打鍵音の一覧（「前の音」はその場で合成）。作り方は `tools/make_se.py`。素材は CC0 の録音（[SFX Kit](https://github.com/wyzowl/sfx-kit)、[Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds)、[Kringel Samples](https://github.com/Gradigang-Solutions/kringel-samples)）

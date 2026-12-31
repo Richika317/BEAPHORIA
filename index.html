@@ -103,7 +103,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">VER 2.4.0</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
+ <div class="ver">VER 2.5.0</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
  <div class="topic"><button class="ib" data-open="newsDlg" aria-label="お知らせ"><svg class="ic"><use href="#i-news"/></svg></button></div>
  <div class="tl-main">
   <div class="logo-wrap"><img class="logo" src="ui/logo_d.webp" alt="BEAPHORIA ビーフォリア"></div>
@@ -230,7 +230,7 @@ p,small,.note{text-wrap:pretty}
 @media (orientation:portrait) and (max-height:700px){
  .bnav{display:none}.sh{height:52px}.tabs{top:52px;height:40px}.sel-body{top:94px;bottom:2px}.df{height:50px}.score,.pb{height:74px}
 }
-@media (max-width:380px){#selRt span{display:none}.sh-t b{font-size:16px!important}}
+@media (max-width:380px){#selRt span{display:none}.sh-t b{font-size:14.5px!important;letter-spacing:.03em}}
 @media (max-width:440px){.sh{gap:2px;padding:6px}.srt span{display:none}.srt select{width:4.7em}.sh .hsk{display:none}.sc-v{font-size:24px}.sc-r{font-size:29px}.sc-b{font-size:10px;gap:7px}.fc{left:88px;font-size:8.5px}.sc-l{font-size:9.5px;letter-spacing:.06em}}
 /* スマホの横向き：見出しとタブを1行にまとめ、下の情報を低くする */
 @media (orientation:landscape) and (max-height:520px){
@@ -387,6 +387,8 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 .fxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:7px;margin-top:9px}.fxs button{height:66px;border:0;background:#0b0c11;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff;font:700 12.5px var(--jf);cursor:pointer;padding:6px;display:grid;justify-items:center;align-content:center;gap:4px}.fxs button.on{box-shadow:inset 0 0 0 2px var(--ac)}.fxs button:disabled{opacity:.45;cursor:default}.fxs i{display:block;width:70%;height:5px;box-shadow:0 0 10px currentColor}.fxs small{font-weight:400;font-size:10.5px;color:var(--dim)}
 .step{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:14px;color:var(--dim)}.step b{width:3em;text-align:center;font:800 22px var(--nf);color:var(--ink)}.step button{width:46px;height:44px;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font:700 18px var(--nf);color:var(--ink);cursor:pointer}
 .pad{display:grid;place-items:center;width:100%;min-height:128px;margin-top:12px;background:linear-gradient(180deg,#262a34,#101217);box-shadow:inset 0 3px 0 var(--ac),inset 0 0 0 1px rgba(255,255,255,.18);font:700 16px/1.5 var(--jf);cursor:pointer;touch-action:none;text-align:center}.pad.hit{background:var(--ac);color:#07080c}.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-top:10px}.dots i{height:5px;background:rgba(255,255,255,.14)}.dots i.on{background:var(--ac)}.calr{min-height:4.6em;margin:10px 0 0;text-align:center;font-size:14px;line-height:1.6}.calr b{font:800 28px var(--nf)}
+@media (orientation:landscape) and (max-height:520px){.modal{padding:6px 14px}.mp{width:min(680px,100%);padding:0 18px 10px}.mp h3{margin:0 -18px 8px;padding:9px 20px 7px 22px;font-size:16px}.mbtns{margin:10px -18px -10px;padding:8px 18px 9px;bottom:-10px}textarea.fi{height:100px}
+ #pauseDlg .mp{max-width:560px!important}#pauseDlg .mlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pauseDlg .mlist .hot{grid-column:1/-1}#pauseDlg .step{margin-top:12px}.pz{margin-top:0!important}}
 .pz{margin:8px 0 0;text-align:center;font-size:14px;line-height:1.7}.pz b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pz span{font-size:13px;color:var(--dim)}
 .prmap{margin-top:10px}.prmap svg{display:block;width:100%;height:70px;background:#07080b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .seg{display:flex;gap:5px;flex-wrap:wrap}.seg button{flex:1 1 60px;min-height:42px;border:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:700 13.5px var(--jf);color:var(--ink);cursor:pointer}.seg button.on{background:var(--ac);color:#07080c}#prQuick{margin-top:6px}
@@ -421,6 +423,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
   <label for="bgpIn">背景の派手さ<b id="bgpV"></b></label><input type="range" id="bgpIn" min="0" max="1" step="0.05">
   <label class="ckl"><input type="checkbox" id="ncIn"><span>ノーツを色分けする<small>外側と内側の鍵盤で色を変える</small></span></label>
   <label class="ckl"><input type="checkbox" id="calmIn"><span>演出をひかえめにする<small>光と揺れを弱くする</small></span></label>
+  <label class="ckl hidden" id="fsRow"><input type="checkbox" id="fsIn"><span>全画面で遊ぶ<small>アドレスバーなどを隠す</small></span></label>
  </div>
  <div class="opn hidden" data-p="2">
   <label for="bgmIn">音楽の音量<b id="bgmV"></b></label><input type="range" id="bgmIn" min="0" max="1" step="0.05">
@@ -453,7 +456,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp cut">
  <h3>お知らせ<small>NEWS</small></h3>
- <div class="news"><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
+ <div class="news"><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
  <h4>Ver. 2.0<small>2026.12.31</small></h4><ul><li>見た目を全部作り直し。背景と叩いた光が立体的に</li><li>着せかえを21種に。背景・ノーツ・鍵盤・光がまとめて変わる</li><li>スペースキーで叩く、赤い横線のノーツを追加</li><li>効果音を全部作り直し</li><li>結果画面に、前のベストとの差を表示</li></ul>
  <h4>Ver. 1.3<small>2026.12.31</small></h4><ul><li>曲選択を、カードが横に並ぶ形に一新</li><li>難易度を変えると、カードの色とレベルも変わる</li><li>試聴している曲の拍に合わせて画面が光る</li><li>曲名・レベル・スコアで並べ替え</li></ul><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>大きな画面では、文字やボタンも大きく表示</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
@@ -488,8 +491,8 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 
 <div class="modal hidden" id="shareDlg" role="dialog" aria-label="友だちに教える"><div class="mp cut">
  <h3>友だちに教える<small>SHARE</small></h3>
- <p class="note" style="text-align:center">この文をコピーして送れます。</p><textarea class="fi" id="shTx" readonly aria-label="送る文"></textarea><div class="mbtns" style="margin-top:8px"><button class="cb cut" id="shCopy">コピー</button></div>
- <div class="mbtns"><button class="cb cut" data-close="shareDlg">閉じる</button></div>
+ <p class="note" style="text-align:center">この文をコピーして送れます。</p><textarea class="fi" id="shTx" readonly aria-label="送る文"></textarea>
+ <div class="mbtns"><button class="cb cut" id="shCopy">コピー</button><button class="cb cut" data-close="shareDlg">閉じる</button></div>
 </div></div>
 
 <div class="modal hidden" id="pauseDlg" role="dialog" aria-label="一時停止"><div class="mp cut" style="max-width:380px">
@@ -551,14 +554,14 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 <div id="wipe" aria-hidden="true"><i></i><i></i><b></b></div>
 <div id="toast" role="status"></div>
 
-<script src="touch.js?v=240"></script>
-<script src="charts/meta.js?v=240"></script>
-<script src="sync.js?v=240"></script>
-<script src="se.js?v=240"></script>
-<script src="hit.js?v=240"></script>
-<script src="auto.js?v=240"></script>
-<script src="themes.js?v=240"></script>
-<script src="stage-gl.js?v=240"></script>
+<script src="touch.js?v=250"></script>
+<script src="charts/meta.js?v=250"></script>
+<script src="sync.js?v=250"></script>
+<script src="se.js?v=250"></script>
+<script src="hit.js?v=250"></script>
+<script src="auto.js?v=250"></script>
+<script src="themes.js?v=250"></script>
+<script src="stage-gl.js?v=250"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -962,7 +965,7 @@ function drawHud(t,w,h,pn,beatP){const small=w<600,low=h<430,wide=w>=1000&&h>=56
   const y2=y0+J-(small?6:7);text((jd?100*G.acc/jd:100).toFixed(2)+'%',sx,y2,small?11.5:13,{al:'right',c:'rgba(255,255,255,.82)'});if(!low&&!small)text('MAX '+G.max,sx-sw+3,y2,12,{c:'rgba(255,255,255,.55)'})}
  // ゲージ：70%から先はクリアの色。広い画面では右端に縦、せまい画面では上に横
  {const v=G.gauge,hd=gHard(),ok=!hd&&v>=.7,N=wide?50:small?40:50,on=v>0?Math.max(1,Math.round(v*N)):0,cl=hd?999:Math.round(.7*N),A='rgb('+(ok?'255,206,96':'92,190,255')+')',seg=wide?(()=>{const gh=Math.min(330,h*.46),gw=13,gx=w-24-gw,gy=bot+40,s=gh/N;glassBox(gx-7,gy-9,gw+14,gh+18,6,rail,.8);const f=(i,c)=>{g.fillStyle=c;g.fillRect(gx,gy+gh-s*(i+1)+1,gw,s-1.8)};f.end=()=>{if(hd){text(G.gt==='d'?'段位':'HARD',gx-13,gy+4,10.5,{al:'right',ls:.1,c:'#ff7d5c'});text(Math.ceil(v*100)+'%',gx+gw+7,gy+gh+24,17,{al:'right',c:v<.3?'#ff5a5a':'#fff'});return}const y=gy+gh-s*cl;g.fillStyle='#fff';g.fillRect(gx-7,y-.5,gw+14,1.4);text('CLEAR',gx-13,y,10,{al:'right',ls:.16,c:ok?'#ffce60':'rgba(255,255,255,.6)'});text(Math.floor(v*100)+'%',gx+gw+7,gy+gh+24,17,{al:'right',c:ok?'#ffce60':'#fff'})};return f})()
-   :(()=>{const gx=small?12:x0,gy=bot+(small?8:7),gw=small?w-24-44:Math.min(300,w*.4),gh=6,s=gw/N;g.fillStyle='rgba(4,5,8,.7)';g.fillRect(gx-3,gy-3,gw+6,gh+6);const f=(i,c)=>{g.fillStyle=c;g.fillRect(gx+s*i,gy,s-1.4,gh)};f.end=()=>{if(hd){text(Math.ceil(v*100)+'%',gx+gw+44,gy+gh/2+.5,13,{al:'right',c:v<.3?'#ff5a5a':'#ff9d7a'});return}g.fillStyle='#fff';g.fillRect(gx+s*cl-1,gy-4,1.4,gh+8);text(Math.floor(v*100)+'%',gx+gw+44,gy+gh/2+.5,13,{al:'right',c:ok?'#ffce60':'#fff'})};return f})();
+   :(()=>{const gx=small?12:x0,gy=bot+(small?8:7),gw=small?w-24-44:Math.min(300,w*.4,low?w*.435-gx-48:999),gh=6,s=gw/N;g.fillStyle='rgba(4,5,8,.7)';g.fillRect(gx-3,gy-3,gw+6,gh+6);const f=(i,c)=>{g.fillStyle=c;g.fillRect(gx+s*i,gy,s-1.4,gh)};f.end=()=>{if(hd){text(Math.ceil(v*100)+'%',gx+gw+44,gy+gh/2+.5,13,{al:'right',c:v<.3?'#ff5a5a':'#ff9d7a'});return}g.fillStyle='#fff';g.fillRect(gx+s*cl-1,gy-4,1.4,gh+8);text(Math.floor(v*100)+'%',gx+gw+44,gy+gh/2+.5,13,{al:'right',c:ok?'#ffce60':'#fff'})};return f})();
   for(let i=0;i<N;i++){const hot=i<on,q=i>=cl;seg(i,hot?(i===on-1?'#fff':hd?(v<.3?'#ff4040':'rgb(255,'+(90+90*i/N|0)+','+(60+30*i/N|0)+')'):ok?(q?'#fff0c4':'#ffc64e'):q?'#ffce60':'rgb('+[70+22*i/N|0,150+50*i/N|0,255].join(',')+')'):q?'rgba(255,206,96,.2)':'rgba(255,255,255,.1)')}seg.end()}
  // 自己ベストとの差：ここまでの分をベストと同じ割合で比べる
  if(S.pace&&G.best>0&&!G.auto&&jd>0){const df=sc-Math.floor(G.best*jd/G.total),tx2='BEST '+(df<0?'−':'+')+Math.abs(df).toLocaleString();if(wide)text(tx2,sx,bot+17,14,{al:'right',c:df<0?'#ff8a7a':'#7fd4ff'});else text(tx2,sx,bot+(small?29:low?13:27),small?12:12.5,{al:'right',c:df<0?'#ff8a7a':'#7fd4ff'})}
@@ -1148,7 +1151,7 @@ async function prepare(s){const r=rt(s.id);
  const hand=s.chart&&Array.isArray(s.chart.notes)?s.chart:null,cu=CUSTOM()[s.id]||{},use=USE();r.custom={};r.off=r.off||{};r.cus={};
  for(let d=0;d<4;d++){
   if(!r.off[d]){let c=null;
-   if(BCH[s.id]){try{const j=await (await fetch(BCH[s.id][d]+'?v=240')).json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}}
+   if(BCH[s.id]){for(let k=0;k<3&&!c;k++)try{if(k)await new Promise(r=>setTimeout(r,400*k));const q=await fetch(BCH[s.id][d]+'?v=250');if(!q.ok)throw 0;const j=await q.json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}if(!c)throw Error('chart')}
    r.off[d]=c||(d===1&&hand?hand:makeChart(s,r.buf,d));r.off[d].builtin=!!c}
   r.cus[d]=cu[d]&&Array.isArray(cu[d].notes)&&cu[d].notes.length?cu[d]:null;
   r.custom[d]=!!(r.cus[d]&&use[s.id+':'+d]==='c');
@@ -1371,7 +1374,7 @@ $('addSave').onclick=async()=>{const f=$('aFile').files[0];if(!f){$('aMsg').text
  try{const buf=await ac().decodeAudioData(await f.arrayBuffer());
   const s={id:'s'+Date.now().toString(36),title:$('aTitle').value.trim()||f.name.replace(/\.[^.]+$/,''),artist:$('aArtist').value.trim(),bpm:Math.max(0,+$('aBpm').value||0),audio:f,jacket:$('aJk').files[0]||null,chart,added:Date.now()};
   rt(s.id).buf=buf;$('aMsg').textContent='テンポを測って譜面を作っています…';await new Promise(r=>setTimeout(r,40));tempoOf(s,buf);
-  if(canSave){try{await DB.put(s)}catch(e){canSave=false}}
+  if(canSave){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});await DB.put(s)}catch(e){canSave=false}}
   songs.push(s);modal('addDlg',false);if(tab==='fav')setTab('all');selectSong(s.id,true);
   toast(canSave?'「'+s.title+'」を追加しました':'「'+s.title+'」を追加しました（この環境では保存できないため、閉じると消えます）')}
  catch(e){$('aMsg').textContent='この形式は読み込めませんでした。mp3 か wav で試してください。'}
@@ -1508,6 +1511,10 @@ for(const[k,id]of[['bgmVol','bgm'],['seVol','se'],['hitVol','hit']]){const inp=$
  inp.oninput=()=>{S[k]=+inp.value;lab.textContent=Math.round(S[k]*100)+'%';saveS();if(k==='bgmVol'&&MUS.el&&MUS.mode)MUS.fadeTo(S.bgmVol*MUS.k,.1)};
  if(k!=='bgmVol')inp.onchange=()=>sfx(k==='hitVol'?'hit':'ui')}
 // エディタから「この譜面で遊ぶ」で戻ったとき
+// 全画面。使えるブラウザだけに出す
+{const D=document,E=D.documentElement;if(D.fullscreenEnabled&&E.requestFullscreen&&!matchMedia('(display-mode:fullscreen)').matches){$('fsRow').classList.remove('hidden');$('fsIn').onchange=async e=>{try{e.target.checked?await E.requestFullscreen({navigationUI:'hide'}):await D.exitFullscreen()}catch(x){}$('fsIn').checked=!!D.fullscreenElement};D.addEventListener('fullscreenchange',()=>$('fsIn').checked=!!D.fullscreenElement)}}
+// いつも最新の画面を開き、読んだものを手元に置く（sw.js）
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}),1500));
 {const q=new URLSearchParams(location.search);if(q.get('song')&&songs.some(x=>x.id===q.get('song'))){cur=q.get('song');diff=Math.max(0,Math.min(3,+q.get('d')||0));show('select')}else show('title')}
 }
 </script>
