@@ -13,25 +13,23 @@ import bisect
 holds,taps=gen.fx_plan(X,3); st=X['st']; slot=lambda t:(t-X['d0'])/st; tapset=set(taps)
 BT=[dict(x) for x in notes if x['lane']<4]; at=collections.defaultdict(list)
 for x in BT: at[round(slot(x['t'])*2)].append(x)
-conv=0
+conv=0; user_sp=[]
+taps=gen.fx_plan(X,3)[1]                                    # サビの外は、作者が置いた両端の同時押しをそのままスペースにする
 for t in sorted({x['t'] for x in notes if x['lane']>3 and x['len']==0}):
-    k=round(slot(t)*2)
-    if at.get(k): continue
-    near={x['lane'] for x in BT if 0<abs(x['t']-t)<.12}; free=[l for l in (0,3,1,2) if l not in near][:2]
-    for l in free: x=dict(t=t,lane=l,len=0.0); BT.append(x); at[k].append(x)
-    conv+=1
+    if min([abs(slot(t)-q) for q in taps]+[99])<1.1: continue
+    user_sp.append(t); conv+=1
 out=[]; prev=None; cut=0
 for k in sorted(at):
     j=k/2; g_=at[k]; side=gen.under(holds,j)
-    if any(abs(j-q)<1.1 for q in tapset): cut+=len(g_); continue
     if side is None: out+=g_; prev=g_[-1]['lane']; continue
     if k%4: cut+=len(g_); continue                        # 翼の長押し中は8分まで・単発だけ
     ok=[1,2,3] if side==4 else [0,1,2]; l=g_[0]['lane']
     if l not in ok or l==prev: l=min([c for c in ok if c!=prev],key=lambda c:(abs(c-l),abs(c-1.5)))
     out.append(dict(t=g_[0]['t'],lane=l,len=0.0)); prev=l; cut+=len(g_)-1
 for j,ln,side in holds: out.append(dict(t=round(float(X['t'][j]),4),lane=side,len=round(float(ln*st),4)))
-for j in taps: out+=[dict(t=round(float(X['t'][j]),4),lane=l,len=0.0) for l in (4,5)]
-notes=sorted(out,key=lambda x:(x['t'],x['lane'])); print(' fx pairs moved to centre',conv,'bt removed under wings',cut)
+for j in taps: out.append(dict(t=round(float(X['t'][j]),4),lane=6,len=0.0))
+out+=[dict(t=t,lane=6,len=0.0) for t in user_sp]
+notes=sorted(out,key=lambda x:(x['t'],x['lane'])); print(' side pairs -> space',conv,'bt removed under wings',cut)
 avg,peak,lv=gen.stats(notes); lv=min(15,round(1+.8*avg+.7*peak)); print(' user chart n %d nps %.2f peak %.1f lv %d lint:'%(len(notes),avg,peak,lv),gen.lint(notes,3,X)[:5],'lag',gen.lag_test(notes,X))
 json.dump(dict(title='Cool tone',difficulty='EXPERT',bpm=meta['s1']['bpm'],ofs=meta['s1']['ofs'],level=lv,author='Richika317',wings=gen.wing_times(X),notes=notes),open(OUT+'s1_3.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 meta['s1']['levels'][3]=lv; meta['s1']['notes'][3]=len(notes)

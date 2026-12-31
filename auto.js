@@ -70,14 +70,16 @@ function chart(buf,d,tp){
   for(let i=0;i<b-a;i++){const j=(a+i)*16,last=i===b-a-1;
    if(d===0){if(i%2===0)hold(j,12)}else if(d===1){if(i%4===0)ft.push(j);else if(last){hold(j,8);ft.push(j+12)}else hold(j,12)}
    else if(i%4===0){ft.push(j);hold(j+4,8)}else if(i%4===3){hold(j,8);ft.push(j+12)}else if(d===3&&i%4===2){hold(j,6);hold(j+8,6)}else hold(j,12)}});
+ // サビの外にも、区切りと強い小節の頭にスペースの一打を置く
+ for(let b=0;b<nb;b++){if(I[b]<.2||ld[b]<lm-30||W.some(([a,e])=>a<=b&&b<e))continue;const q=b%8,hot=I[b]>=.55;if(d===0?q===0:d===1?q%4===0:d===2?q%4===0||hot&&q%2===0:q%2===0||hot&&q===7)ft.push(b*16);if(d>=2&&hot&&q===7)ft.push(b*16+8);if(d===3&&hot&&(q===3||q===7))ft.push(b*16+12)}
  const under=(j,p=1)=>{for(const[s,l,k]of fh)if(s-p<=j&&j<=s+l)return k;return 0},fts=new Set(ft);
  // どの16分を使うか：強い音を、難易度ごとの細かさと連打の上限の中で選ぶ
  const full=[.5,.27,.16,0][d],half=[.26,.15,.08,0][d],w=[4*T,2*T,T,T/2,T/4].map(v=>v>=full?1:v>=half?.45:0);if(d===3&&T<.36)w[4]=.8;
- const P=S.map((v,j)=>fts.has(j)||(d===3&&lvOf(j%16)===4&&(under(j)||fts.has(j-1)||fts.has(j+1)))?0:v*(.55+.45*I[j>>4])*[1.25,1.15,1.08,1,1][lvOf(j%16)]*w[lvOf(j%16)]);
+ const P=S.map((v,j)=>(d<=1&&fts.has(j))||(d===3&&lvOf(j%16)===4&&under(j))?0:v*(.55+.45*I[j>>4])*[1.25,1.15,1.08,1,1][lvOf(j%16)]*w[lvOf(j%16)]);
  let gf=1;for(let l=0;l<5;l++)if(w[l]>0)gf=GAP[l];
  const constrain=s0=>{const s=s0.slice();if(d<=1)for(let j=0;j<n;j++)if(s[j]&&w[lvOf(j%16)]<1){const g=GAP[lvOf(j%16)];if(!s[j-g]&&!s[j+g])s[j]=false}
   for(const g of [gf,2*gf,4*gf]){const lim=runLim(d,g*st);if(lim>=99)continue;for(let o=0;o<g;o++)for(let j=o,c=[];j<n+g;j+=g){if(j<n&&s[j]){c.push(j);if(c.length>lim){let x=c.length-1;for(let i=1;i<c.length;i++){const p=c[i],q=c[x];if(lvOf(p%16)>lvOf(q%16)||lvOf(p%16)===lvOf(q%16)&&P[p]<P[q])x=i}s[c[x]]=false;c=c.slice(x+1)}}else c=[]}}return s};
- let a0=-1,a1=0;for(let j=0;j<n;j++)if(S[j]>.2){if(a0<0)a0=j;a1=j}const nfx=fh.length+2*ft.length,want=Math.max(10,(Math.min(RATE[d],[9,9,2,2.88][d]/T)*(a1-a0)*st-nfx)/[1,1,1.05,1.1][d]);
+ let a0=-1,a1=0;for(let j=0;j<n;j++)if(S[j]>.2){if(a0<0)a0=j;a1=j}const nfx=fh.length+fts.size,want=Math.max(10,(Math.min(RATE[d],[9,9,2,2.88][d]/T)*(a1-a0)*st-nfx)/[1,1,1.05,1.1][d]);
  let lo=0,hi=Math.max(...P)+1e-6;for(let i=0;i<24;i++){const m=(lo+hi)/2;let c=0;for(const v of constrain(P.map(p=>p>=m)))if(v)c++;if(c>want)lo=m;else hi=m}
  let sel=constrain(P.map(p=>p>=hi&&p>.12));sel=constrain(sel);const slots=[];sel.forEach((v,j)=>{if(v)slots.push(j)});if(slots.length<8)return null;
  const r=rand(n*31+d*7919+Math.round(tp.bpm*100)),LN={},hl={},chord=new Set();
@@ -94,7 +96,7 @@ function chart(buf,d,tp){
  for(const j of slots){const tj=t(j),wt=[LN[j]];if(chord.has(j))wt.push(3-LN[j]);let al=[0,1,2,3];for(const[s,l,k]of fh)if(t(s)-.05<=tj&&tj<=t(s+l)+.05)al=al.filter(x=>d<=1?(k===4?x>1:x<2):(k===4?x>0:x<3));
   const got=[];wt.forEach((q,x)=>{const ok=(l,m)=>al.includes(l)&&!got.includes(l)&&tj>=busy[l]&&tj-last[l]>=m-1e-6;let l=q;if(!ok(l,mg)){let c=[0,1,2,3].filter(y=>ok(y,mg));if(!c.length)c=[0,1,2,3].filter(y=>ok(y,st*1.5));if(!c.length)return;l=c.sort((a,b)=>Math.abs(a-q)-Math.abs(b-q)||((a<2)===(pl<2))-((b<2)===(pl<2)))[0]}
    got.push(l);const ln=x===0?(hl[j]||0)*st:0;out.push({t:tj,lane:l,len:ln});last[l]=tj+ln;busy[l]=tj+ln+(ln?.12:0)});if(got.length)pl=got[0]}
- for(const[s,l,k]of fh)out.push({t:t(s),lane:k,len:l*st});for(const s of ft)out.push({t:t(s),lane:4,len:0},{t:t(s),lane:5,len:0});
+ for(const[s,l,k]of fh)out.push({t:t(s),lane:k,len:l*st});for(const s of fts)out.push({t:t(s),lane:6,len:0});
  const N=out.filter(x=>x.t>=.2&&x.t+x.len<E.dur-.05).map(x=>({t:+x.t.toFixed(4),lane:x.lane,len:+x.len.toFixed(4)})).sort((a,b)=>a.t-b.t||a.lane-b.lane);
  return{bpm:tp.bpm,ofs:Math.round(d0*1000),wings:W.map(([a,b])=>[+t(a*16).toFixed(4),+t(Math.min(n-1,b*16)).toFixed(4)]),notes:N}}
 window.BephAuto={tempo,chart};

@@ -150,6 +150,22 @@ def fx_plan(X, d, budget=0):
     return holds, taps
 
 
+def space_plan(X, d, taps):
+    """Space bar hits outside the choruses: phrase heads and the strong bar heads, like a scratch between key patterns."""
+    out = list(taps); nb = X['n'] // 16; first = next((b for b in range(nb) if X['I'][b] > .2), 0)
+    for b in range(nb):
+        if any(a - (0 if d else 1) <= b < e for a, e in WINGS[X['sid']]) or b < first or X['I'][b] < .2: continue
+        r = b % 8; hot = X['I'][b] >= .55
+        if d == 0: ok = r == 0
+        elif d == 1: ok = r in (0, 4)
+        elif d == 2: ok = r in (0, 4) or (hot and r in (2, 6))
+        else: ok = r % 2 == 0 or (hot and r == 7)
+        if ok: out.append(b * 16)
+        if d >= 2 and hot and r == 7: out.append(b * 16 + 8)
+        if d == 3 and hot and r in (3, 7): out.append(b * 16 + 12)
+    return sorted(set(j for j in out if 0 <= j < X['n']))
+
+
 def under(fxholds, j, pad=1):
     """side of the wing hold covering slot j, or None"""
     for s_, ln, side in fxholds:
@@ -253,16 +269,17 @@ def build(X, d, rng):
     act = np.nonzero(X['S'] > .2)[0]; span = t[act[-1]] - t[act[0]]
     tgt = min(TARGET[d], [9, 9, .5, .72][d] * 4 / q) * span
     fxholds, fxtaps = fx_plan(X, d)
+    fxtaps = space_plan(X, d, fxtaps)
     bar = np.arange(n) // 16
     S = X['S'] if d < 3 else np.maximum(X['S'], .6 * X['Hn'] * (X['I'][bar] >= .6))
     bonus = np.array([[1.25, 1.15, 1.08, 1, 1][level_of(j % 16)] for j in range(n)])
     P = S * (.55 + .45 * X['I'][bar]) * bonus
     excl = np.zeros(n, bool)
-    excl[fxtaps] = True
+    if d <= 1: excl[fxtaps] = True                # beginners never press space together with a key
     if d == 3:                                 # one hand is busy with the wing: no 16ths under a wing hold
         for j in range(n):
-            if level_of(j % 16) == 4 and (under(fxholds, j) or j - 1 in fxtaps or j + 1 in fxtaps): excl[j] = True
-    nfx = len(fxholds) + 2 * len(fxtaps)
+            if level_of(j % 16) == 4 and under(fxholds, j): excl[j] = True
+    nfx = len(fxholds) + len(fxtaps)
     want = (tgt - nfx) / (1 + [0, 0, .05, .1][d])
     for _ in range(4):
         slots = list(select(P, d, q, st, max(10, want), excl))
@@ -296,7 +313,7 @@ def build(X, d, rng):
         want *= (tgt - nfx) / max(1, total - nfx)
     notes = [dict(t=float(t[j]), lane=int(l), len=float(ln * st)) for j, l, ln in bt]
     for s_, ln, lane in fxholds: notes.append(dict(t=float(t[s_]), lane=lane, len=float(ln * st)))
-    for j in fxtaps: notes += [dict(t=float(t[j]), lane=4, len=0.), dict(t=float(t[j]), lane=5, len=0.)]
+    for j in fxtaps: notes.append(dict(t=float(t[j]), lane=6, len=0.))
     notes = [x for x in notes if x['t'] >= .2]
     notes.sort(key=lambda x: (x['t'], x['lane']))
     return notes
@@ -320,8 +337,7 @@ def lint(notes, d, X):
         for a, b in zip(v, v[1:]):
             if b['t'] < a['t'] + a['len'] + (.1 if a['len'] else 0) - 1e-6: bad.append(f'overlap lane{l} @{b["t"]:.2f}')
             if l < 4 and b['t'] - a['t'] - a['len'] < [0, .3, .24, .15][d] - 1e-6 and b['t'] - a['t'] < 8: bad.append(f'jack lane{l} @{b["t"]:.2f}')
-    taps = collections.Counter(round(x['t'], 4) for x in notes if x['lane'] >= 4 and x['len'] == 0)
-    if any(v != 2 for v in taps.values()): bad.append('single fx tap')
+    if any(x['lane'] in (4, 5) and x['len'] == 0 for x in notes): bad.append('short wing note')
     sim = collections.Counter(round(x['t'], 4) for x in notes if x['lane'] < 4)
     if max(sim.values()) > 2: bad.append('3+ chord')
     g = (np.array([x['t'] for x in notes]) - X['d0']) / (X['st'] / 2)
@@ -351,5 +367,5 @@ if __name__ == '__main__':
             meta[sid]['levels'].append(lv); meta[sid]['notes'].append(len(notes))
             c = collections.Counter(x['lane'] for x in notes)
             print(f"{sid} {DN[d]:6s} n={len(notes):4d} nps={avg:.2f} peak={peak:.1f} Lv{lv:2d} holds={sum(1 for x in notes if x['len']>0):3d} "
-                  f"fx={c[4]+c[5]:3d} lanes={[c[i] for i in range(4)]} lag={lag:+d}ms contrast={contrast:.2f} {'OK' if not bad else bad[:4]}")
+                  f"wing={c[4]+c[5]:3d} space={c[6]:3d} lanes={[c[i] for i in range(4)]} lag={lag:+d}ms contrast={contrast:.2f} {'OK' if not bad else bad[:4]}")
     json.dump(meta, open(A + 'meta.json', 'w'), ensure_ascii=False)

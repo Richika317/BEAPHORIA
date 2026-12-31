@@ -4,56 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BEPHORIA 譜面エディタ</title>
-<meta name="claude:search" content="BEPHORIA の譜面エディタ。曲の波形とBPMの格子の上に、6レーンのノーツと長押しをクリックで置き、再生しながらキーで録音もできる。作った譜面はブラウザに保存してゲームで遊べ、JSONでコピーもできる。">
+<meta name="claude:search" content="BEPHORIA の譜面エディタ。曲の波形とBPMの格子の上に、4つの鍵盤・左右の翼・スペースのノーツと長押しをクリックで置き、再生しながらキーで録音もできる。作った譜面はブラウザに保存してゲームで遊べ、JSONでコピーもできる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:Montserrat;font-weight:400 500;font-display:swap;src:url(fonts/montserrat-500.woff2) format("woff2")}
 @font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/montserrat-600.woff2) format("woff2")}
 @font-face{font-family:Montserrat;font-weight:700 900;font-display:swap;src:url(fonts/montserrat-800.woff2) format("woff2")}
-:root{--ink:#3a3767;--dim:#7a77a3;--gold:#c79d52;--pink:#df5a9b;--cyan:#1fa9c6;--line:#e3d3ad}
+@font-face{font-family:Saira;font-weight:400 600;font-display:swap;src:url(fonts/saira-600-normal.woff2) format("woff2")}
+@font-face{font-family:Saira;font-weight:700 900;font-style:italic;font-display:swap;src:url(fonts/saira-800-italic.woff2) format("woff2")}
+:root{color-scheme:dark;--ink:#f4f5f8;--dim:#9ba1af;--ac:#ffe6b0;--line:rgba(255,255,255,.16);--nf:Saira,Montserrat,"M PLUS 1p",sans-serif}
 *{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
-html,body{margin:0;height:100%;overflow:hidden;background:#e9e7f7;color:var(--ink);font:14px/1.4 Montserrat,"M PLUS 1p",system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#06070a;color:var(--ink);font:14px/1.4 Montserrat,"M PLUS 1p",system-ui,sans-serif}
 body{display:flex;flex-direction:column}
-header{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:linear-gradient(180deg,#fff,#f3f1fc);border-bottom:2px solid var(--line);box-shadow:0 2px 10px rgba(70,60,130,.12);z-index:2}
-header h1{margin:0 6px 0 0;font:400 17px Montserrat,sans-serif;letter-spacing:.12em;white-space:nowrap}
-header h1 small{font:700 11px Montserrat,"M PLUS 1p",sans-serif;color:var(--dim);letter-spacing:0;margin-left:6px}
-.grp{display:flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid #e2dcef;border-radius:10px;background:rgba(255,255,255,.7)}
+header{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;padding:8px 10px;background:linear-gradient(180deg,#1a1d25,#0d0f14);border-bottom:1px solid var(--line);z-index:2}
+header h1{margin:0 8px 0 0;font:italic 800 19px var(--nf);letter-spacing:.06em;white-space:nowrap}
+header h1 small{font:700 12px Montserrat,"M PLUS 1p",sans-serif;color:var(--dim);letter-spacing:0;margin-left:8px}
+.grp{display:flex;align-items:center;gap:4px;padding:2px 6px;border-left:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.045)}
 .grp>span{font-size:11px;color:var(--dim);white-space:nowrap}
-select,input[type=number]{font:14px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);border:1px solid #d9cfae;border-radius:7px;background:#fff;min-height:32px;padding:0 6px}
+select,input[type=number]{font:14px var(--nf);color:var(--ink);border:0;box-shadow:inset 0 0 0 1px var(--line);background:#07080b;min-height:32px;padding:0 6px}
 input[type=number]{width:72px}
-button{font:700 13px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);border:1px solid #d9cfae;border-radius:8px;background:#fff;min-height:32px;padding:0 10px;cursor:pointer;white-space:nowrap}
-button:hover{background:#fff8e8}
-button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-button.pri{background:linear-gradient(90deg,#f08bc0,#c88bf0);border:0;color:#fff}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+button{font:700 13px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink);border:0;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(180deg,#2a2e38,#15171d);min-height:32px;padding:0 10px;cursor:pointer;white-space:nowrap}
+button:hover{box-shadow:inset 0 0 0 1px var(--ac);color:var(--ac)}
+button.on{background:var(--ac);color:#07080c}
+button.pri{background:linear-gradient(100deg,#fff 0 20%,var(--ac) 90%);color:#07080c}button.pri:hover{color:#07080c;filter:brightness(1.08)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 label.ck{display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;cursor:pointer}
+input[type=range]{accent-color:var(--ac)}
 main{flex:1;position:relative;display:flex;min-height:0}
 #cv{flex:1;display:block;touch-action:none;cursor:crosshair}
-#side{flex:none;width:250px;overflow-y:auto;padding:10px 12px;background:rgba(255,255,255,.75);border-left:2px solid var(--line);font-size:12px;color:var(--dim)}
-#side h2{margin:4px 0 6px;font:800 13px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink)}
-#side p,label,#lintSum,#toast{line-break:strict;word-break:auto-phrase}#side p{margin:0 0 8px;line-height:1.6}
-#side kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid #cfc8e6;border-bottom-width:2px;border-radius:4px;background:#fff;font:700 11px Montserrat,sans-serif;color:var(--ink);text-align:center}
-.stat{font:400 15px Montserrat,sans-serif;color:var(--ink)}
+#side{flex:none;width:260px;overflow-y:auto;padding:10px 14px;background:#0c0e13;border-left:1px solid var(--line);font-size:12px;color:var(--dim);scrollbar-width:thin;scrollbar-color:#454a57 transparent}
+#side h2{margin:14px 0 5px;font:800 13.5px Montserrat,"M PLUS 1p",sans-serif;color:var(--ink)}#side h2:first-child{margin-top:2px}#side b{color:#dfe2ea}
+#side p,label,#lintSum,#toast{line-break:strict;word-break:auto-phrase}#side p{margin:0 0 8px;line-height:1.65}
+#side kbd{display:inline-block;min-width:20px;padding:0 4px;box-shadow:inset 0 0 0 1px var(--line);background:#1b1e26;font:600 11px var(--nf);color:var(--ink);text-align:center}
+.stat{font:600 17px var(--nf);color:var(--ink)}
 footer .nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}footer .nav input[type=number]{width:58px}
-footer{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-top:2px solid var(--line)}
-#seek{flex:1;accent-color:#df5a9b}
+footer{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#0d0f14;border-top:1px solid var(--line)}
+#seek{flex:1}
 /* 文字や数字が変わっても幅が動かないように固定 */
 #time{flex:none;width:140px;text-align:right;white-space:nowrap;font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 #bpm{width:92px}#playBtn{min-width:90px}#songSel{width:200px}#diffSel{width:104px}#snap{width:78px}#rate{width:76px}
 .stat{display:inline-block;min-width:2.6em;text-align:right}#saved{display:block;min-height:3.2em}
-#toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);z-index:30;padding:9px 16px;border-radius:20px;background:rgba(58,55,103,.94);color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,16px);z-index:30;padding:10px 18px;background:rgba(9,10,14,.96);box-shadow:inset 3px 0 0 var(--ac),0 0 0 1px var(--line);color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .hidden{display:none!important}
-#jsonDlg,.dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(50,44,96,.35);padding:14px}
-#jsonDlg>div,.dlg>div{width:min(560px,100%);background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px}
+#jsonDlg,.dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(3,4,6,.72);padding:14px}
+#jsonDlg>div,.dlg>div{width:min(560px,100%);background:linear-gradient(180deg,#191c24,#0a0b0f);box-shadow:inset 0 0 0 1px var(--line);border-top:2px solid var(--ac);padding:16px}
 #lintSum{margin:6px 0 8px;font-size:12px;line-height:1.7;color:var(--dim)}#lintList{max-height:46vh;overflow-y:auto;display:grid;gap:4px}#lintList button{display:grid;grid-template-columns:5.2em 5em 1fr;gap:6px;width:100%;height:auto;padding:7px 10px;text-align:left;white-space:normal;font-weight:400}#lintList button b{font-variant-numeric:tabular-nums}
-#jsonDlg textarea{width:100%;height:200px;font:12px/1.4 ui-monospace,monospace;border:1px solid #d9cfae;border-radius:8px;padding:8px}
-input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
+#jsonDlg textarea{width:100%;height:200px;font:12px/1.4 ui-monospace,monospace;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#07080b;color:var(--ink);padding:8px}
+input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(--ac)}
 @media (max-width:820px),(max-height:560px){#side{display:none}header h1 small{display:none}header h1{flex:none}
- header,footer{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}header .grp{order:3}header h1{order:0;font-size:14px}header .grp:has(#playBtn){order:1}header .grp:has(#undoBtn),header .grp:has(#saveBtn){order:2}header .grp,footer .nav,footer button{flex:none}#seek{flex:none;width:180px}#time{flex:none}}
+ header,footer{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}header .grp{order:3}header h1{order:0;font-size:15px}header .grp:has(#playBtn){order:1}header .grp:has(#undoBtn),header .grp:has(#saveBtn){order:2}header .grp,footer .nav,footer button{flex:none}#seek{flex:none;width:180px}#time{flex:none}}
 </style>
 </head>
 <body>
@@ -65,8 +68,8 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
  <div class="grp"><span>スナップ</span><select id="snap" aria-label="スナップ"><option value="1">1/4</option><option value="2">1/8</option><option value="3">1/12</option><option value="4" selected>1/16</option><option value="6">1/24</option><option value="8">1/32</option><option value="0">なし</option></select></div>
  <div class="grp"><button id="playBtn" class="pri">▶ 再生</button><select id="rate" aria-label="再生速度"><option value="1">×1</option><option value="0.75">×0.75</option><option value="0.5">×0.5</option></select><label class="ck"><input type="checkbox" id="metro">メトロノーム</label><label class="ck"><input type="checkbox" id="clk" checked>ノーツ音</label><select id="clkType" aria-label="ノーツ音の種類"></select><label class="ck"><input type="checkbox" id="rec">キーで録音</label></div>
  <div class="grp"><span>拡大</span><input type="range" id="zoom" min="80" max="900" value="260" aria-label="拡大"></div>
- <div class="grp"><label class="ck" title="両端レーンの短いノーツを左右同時に置く"><input type="checkbox" id="fxRule" checked>両端は同時押し</label><label class="ck" title="オンのとき、BPMや頭を変えると置いたノーツも拍に合わせて動く"><input type="checkbox" id="follow">BPM・頭の変更にノーツも合わせる</label></div>
- <div class="grp" title="再生中の画面と音のずれを合わせる（この端末の設定。譜面は変わらない）。再生中に [ ] キーでも調整できます"><span>再生位置</span><button id="eoM" aria-label="再生位置を早く">−</button><b id="eoV" style="min-width:52px;text-align:center;font:400 14px Montserrat,sans-serif">0ms</b><button id="eoP" aria-label="再生位置を遅く">＋</button></div>
+ <div class="grp"><label class="ck" title="オンのとき、BPMや頭を変えると置いたノーツも拍に合わせて動く"><input type="checkbox" id="follow">BPM・頭の変更にノーツも合わせる</label></div>
+ <div class="grp" title="再生中の画面と音のずれを合わせる（この端末の設定。譜面は変わらない）。再生中に [ ] キーでも調整できます"><span>再生位置</span><button id="eoM" aria-label="再生位置を早く">−</button><b id="eoV" style="min-width:52px;text-align:center;font:600 14px var(--nf)">0ms</b><button id="eoP" aria-label="再生位置を遅く">＋</button></div>
  <div class="grp" title="譜面全体を前後に動かす（音とずれているとき）"><span>全体をずらす</span><button id="shM" aria-label="全体を早く">−</button><input type="number" id="shAmt" value="10" step="1" min="1" aria-label="ずらす量（ミリ秒）"><span>ms</span><button id="shP" aria-label="全体を遅く">＋</button></div>
  <div class="grp" title="Shift を押しながら上下にドラッグでも範囲を選べます"><span>範囲</span><button id="selA" title="いまの位置を範囲の始まりにする">ここから</button><button id="selB" title="いまの位置を範囲の終わりにする">ここまで</button><button id="selCopy" title="Ctrl+C">コピー</button><button id="selPaste" title="Ctrl+V（いまの位置に貼り付け）">貼り付け</button><button id="selMir" title="左右を入れ替える">左右反転</button><button id="selQ" title="いちばん近い格子の線に合わせる">拍にそろえる</button><button id="selDel" title="Delete">消す</button><button id="selX" title="Esc" aria-label="範囲を解除">解除</button></div>
  <div class="grp"><button id="genBtn" title="いまのBPMと頭の位置で、この難易度の譜面を自動で作る（下書き用）">自動で下書き</button><button id="lintBtn" title="重なりやずれなど、気になるところを探す">譜面チェック</button></div>
@@ -80,11 +83,12 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
   <p><span class="stat" id="cnt">0</span> ノーツ　<span id="saved"></span></p>
   <h2>置き方</h2>
   <p>空いたところを<b>クリック</b>でノーツ。<b>上へドラッグ</b>で長押し。ノーツをクリックで消す（右クリックでも消える）。</p>
-  <p>両端は<b>翼のレーン</b>です。ゲームでは、両端のノーツが続いている間だけ左右の道がひらき、長押し中は曲の音が変わります（6秒以上空くととじます）。サビにまとめて置くのがおすすめです。</p>
-  <p>両端のレーンは、短いノーツを置くと<b>左右同時</b>に置かれます。長押しは片側だけでも置けます（「両端は同時押し」を外すと自由に置けます）。</p>
+  <p>左はしの赤い列は<b>スペース</b>です。ゲームではレーン全体をつらぬく赤い線になります。強い拍や、曲の節目に置くと効きます。</p>
+  <p>鍵盤の両端は<b>翼のレーン</b>です。ゲームでは、両端のノーツが続いている間だけ左右の道がひらき、長押し中は曲の音が変わります（6秒以上空くととじます）。サビにまとめて置くのがおすすめです。</p>
+  <p>翼には、長押しを置くのがおすすめです。</p>
   <h2>操作</h2>
-  <p><kbd>Space</kbd> 再生／停止（今の位置の1秒前から流れます）　<kbd>Home</kbd> 先頭　<kbd>PageUp</kbd>/<kbd>PageDown</kbd> 1小節戻る／進む　<kbd>M</kbd> ここを開始位置に　<kbd>B</kbd> 開始位置へ　ホイールで時間を移動　<kbd>Ctrl</kbd>+ホイールで拡大　<kbd>Ctrl</kbd>+<kbd>Z</kbd> 元に戻す　<kbd>Ctrl</kbd>+<kbd>Y</kbd> やり直す</p>
-  <p>「キーで録音」をオンにすると、再生中に <kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> で叩いた位置にノーツが入ります（押し続けると長押し）。遅めの再生速度がおすすめです。</p>
+  <p><kbd>Space</kbd> か <kbd>Enter</kbd> で再生／停止（今の位置の1秒前から流れます）　<kbd>Home</kbd> 先頭　<kbd>PageUp</kbd>/<kbd>PageDown</kbd> 1小節戻る／進む　<kbd>M</kbd> ここを開始位置に　<kbd>B</kbd> 開始位置へ　ホイールで時間を移動　<kbd>Ctrl</kbd>+ホイールで拡大　<kbd>Ctrl</kbd>+<kbd>Z</kbd> 元に戻す　<kbd>Ctrl</kbd>+<kbd>Y</kbd> やり直す</p>
+  <p>「キーで録音」をオンにすると、再生中に <kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> と <kbd>Space</kbd> で叩いた位置にノーツが入ります（押し続けると長押し）。録音中に止めるときは <kbd>Enter</kbd>。遅めの再生速度がおすすめです。</p>
   <h2>自動で作る</h2>
   <p><b>自動</b>は、曲からBPMと頭の位置を測ります。<b>自動で下書き</b>は、いまの難易度の譜面を拍に合わせて作ります。そこから直していくと早く作れます。</p>
   <h2>くり返しを写す</h2>
@@ -118,11 +122,11 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="lintClose">閉じる</button></div>
 </div></div>
 <div id="toast" role="status"></div>
-<script src="touch.js?v=123"></script>
-<script src="charts/meta.js?v=123"></script>
-<script src="sync.js?v=123"></script>
-<script src="hit.js?v=123"></script>
-<script src="auto.js?v=123"></script>
+<script src="touch.js?v=200"></script>
+<script src="charts/meta.js?v=200"></script>
+<script src="sync.js?v=200"></script>
+<script src="hit.js?v=200"></script>
+<script src="auto.js?v=200"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -136,8 +140,10 @@ const DIFFS=['EASY','NORMAL','HARD','EXPERT'];
 // ゲームに最初から入っている譜面（保存した譜面も続きもないときは、これを開いて編集できる）
 const BCH={};for(const id in META)BCH[id]={0:'charts/'+id+'_0.json',1:'charts/'+id+'_1.json',2:'charts/'+id+'_2.json',3:'charts/'+id+'_3.json'};
 // 表示の並び：左の特殊｜D F J K｜右の特殊（中の値はゲームのレーン番号）
-const COLS=[4,0,1,2,3,5];
-const KEYS={KeyS:4,ShiftLeft:4,KeyD:0,KeyF:1,KeyJ:2,KeyK:3,KeyL:5,ShiftRight:5};
+const COLS=[6,4,0,1,2,3,5];
+// 前の形式の「両端の同時押し」は、スペースの一打に読みかえる（ゲームと同じ）
+const norm=ns=>{const a=ns.slice().sort((x,y)=>x.t-y.t),O=[];for(const n of a){if((n.lane===4||n.lane===5)&&!(n.len>0)){const p=O.find(x=>x.lane===9-n.lane&&!(x.len>0)&&Math.abs(x.t-n.t)<.004);if(p){p.lane=6;continue}}O.push(n)}return O};
+const KEYS={KeyS:4,ShiftLeft:4,KeyD:0,KeyF:1,KeyJ:2,KeyK:3,KeyL:5,ShiftRight:5,Space:6};
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -154,7 +160,7 @@ function loadDBSongs(){return new Promise(res=>{try{const r=indexedDB.open('beph
 // ---- 譜面の保存先 ----
 const key=()=>song&&!song.file?song.id:null;
 function loadChart(){const d=+$('diffSel').value,all=LS('bephoria-charts',{}),c=key()&&all[key()]&&all[key()][d];
- notes=c&&Array.isArray(c.notes)?c.notes.map(n=>({t:+n.t,lane:n.lane|0,len:+n.len||0})):[];
+ notes=c&&Array.isArray(c.notes)?norm(c.notes.map(n=>({t:+n.t,lane:n.lane|0,len:+n.len||0}))):[];
  // 前の初期値（BPM 120・頭 0）のまま保存されていたら、曲の推定値を使う
  let meta=LS('bephoria-chartmeta',{})[key()||'_']||{};if(meta.bpm==120&&!meta.ofs&&song.bpm)meta={};
  {const od=OLDDEF[key()];if(od&&!c&&Math.abs(meta.bpm-od[0])<.011&&Math.abs((meta.ofs||0)-od[1])<1.5)meta={}}
@@ -163,12 +169,12 @@ function loadChart(){const d=+$('diffSel').value,all=LS('bephoria-charts',{}),c=
  undo=[];redo=[];sel=null;dirty=false;
  // 保存していない続きがあれば、そちらを開く
  const dr=key()&&(LS('bephoria-draft',{})[key()]||{})[d];
- if(dr&&Array.isArray(dr.notes)){notes=dr.notes.map(n=>({t:+n.t,lane:n.lane|0,len:+n.len||0}));if(dr.bpm)$('bpm').value=dr.bpm;if(dr.ofs!=null)$('ofs').value=dr.ofs;dirty=true;toast('前回の続きを開きました（まだ保存していない状態です）')}
+ if(dr&&Array.isArray(dr.notes)){notes=norm(dr.notes.map(n=>({t:+n.t,lane:n.lane|0,len:+n.len||0})));if(dr.bpm)$('bpm').value=dr.bpm;if(dr.ofs!=null)$('ofs').value=dr.ofs;dirty=true;toast('前回の続きを開きました（まだ保存していない状態です）')}
  prevB=+$('bpm').value;prevO=+$('ofs').value;updInfo();
  $('saved').textContent=dirty?'（前回の続き・未保存）':c&&c.notes&&c.notes.length?'（保存済み）':'（未保存：ゲームでは公式の譜面）';
  if(!dirty&&!(c&&c.notes&&c.notes.length)&&key()&&BCH[key()]&&BCH[key()][d]){const k0=key();
-  fetch(BCH[k0][d]+'?v=123').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
-   notes=j.notes.map(n=>({t:Math.max(0,+n.t+sh),lane:n.lane|0,len:+n.len||0}));if(j.bpm){$('bpm').value=j.bpm;prevB=+j.bpm}if(j.ofs!=null){$('ofs').value=Math.round((+j.ofs+sh)*1000);prevO=+$('ofs').value}updInfo();draw();$('saved').textContent='（公式の譜面。直して保存すると自作の譜面になります）'}).catch(()=>{})}}
+  fetch(BCH[k0][d]+'?v=200').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
+   notes=norm(j.notes.map(n=>({t:Math.max(0,+n.t+sh),lane:n.lane|0,len:+n.len||0})));if(j.bpm){$('bpm').value=j.bpm;prevB=+j.bpm}if(j.ofs!=null){$('ofs').value=Math.round((+j.ofs+sh)*1000);prevO=+$('ofs').value}updInfo();draw();$('saved').textContent='（公式の譜面。直して保存すると自作の譜面になります）'}).catch(()=>{})}}
 // ---- 続きの自動保存（編集するたびにこのブラウザへ） ----
 let draftT=0,prevB=120,prevO=0;
 function writeDraft(){clearTimeout(draftT);draftT=setTimeout(()=>{if(!key()||!dirty)return;const all=LS('bephoria-draft',{}),d=+$('diffSel').value;all[key()]=all[key()]||{};
@@ -235,8 +241,8 @@ const beat=()=>60/Math.max(1,+$('bpm').value||120);
 const snapT=t=>{const dv=+$('snap').value;if(!dv)return Math.max(0,+t.toFixed(3));const gs=beat()/dv,o=(+$('ofs').value||0)/1000;return Math.max(0,o+Math.round((t-o)/gs)*gs)};
 let L=null;
 function layout(){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
- g.setTransform(dpr,0,0,dpr,0,0);const w=r.width,h=r.height,lw=Math.min(78,(w-90)/6.6),fw=lw*.8,tot=fw*2+lw*4+12,x0=Math.max(70,(w-tot)/2);
- const xs=[];let x=x0;COLS.forEach((l,i)=>{const cw=l>=4?fw:lw;xs.push([x,cw,l]);x+=cw+(i===0||i===4?6:0)});
+ g.setTransform(dpr,0,0,dpr,0,0);const w=r.width,h=r.height,lw=Math.min(78,(w-90)/7.6),fw=lw*.8,tot=fw*3+lw*4+24,x0=Math.max(70,(w-tot)/2);
+ const xs=[];let x=x0;COLS.forEach((l,i)=>{const cw=l>=4?fw:lw;xs.push([x,cw,l]);x+=cw+(i===0?12:i===1||i===5?6:0)});
  L={w,h,xs,jy:h-70,x0,x1:x};return L}
 const yOf=t=>L.jy-(t-curT)*zoom;
 const tOf=y=>curT+(L.jy-y)/zoom;
@@ -244,8 +250,8 @@ const colAt=x=>{for(const[cx,cw,l]of L.xs)if(x>=cx&&x<cx+cw)return l;return null
 const colX=l=>L.xs.find(c=>c[2]===l);
 
 function draw(){if(!L||!L.w)layout();layout();const{w,h,xs,jy}=L;
- g.clearRect(0,0,w,h);const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#2b2746');bg.addColorStop(1,'#141228');g.fillStyle=bg;g.fillRect(0,0,w,h);
- for(const[cx,cw,l]of xs){g.fillStyle=l>=4?'rgba(255,200,110,.10)':'rgba(255,255,255,.06)';g.fillRect(cx,0,cw,h);g.strokeStyle='rgba(255,255,255,.12)';g.strokeRect(cx+.5,-1,cw-1,h+2)}
+ g.clearRect(0,0,w,h);const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0f1117');bg.addColorStop(1,'#07080b');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ for(const[cx,cw,l]of xs){g.fillStyle=l===6?'rgba(255,61,99,.10)':l>=4?'rgba(255,182,61,.09)':l===1||l===2?'rgba(74,168,255,.08)':'rgba(255,255,255,.05)';g.fillRect(cx,0,cw,h);g.strokeStyle='rgba(255,255,255,.12)';g.strokeRect(cx+.5,-1,cw-1,h+2)}
  const tTop=tOf(0),tBot=tOf(h);
  // 波形
  if(wave){const mid=(L.x0+L.x1)/2,span=(L.x1-L.x0)/2;g.fillStyle='rgba(150,190,255,.16)';for(let y=0;y<h;y+=2){const t=tOf(y);if(t<0||t>dur())continue;const v=wave[Math.floor(t*200)]||0;g.fillRect(mid-v*span,y,v*span*2,2)}}
@@ -259,21 +265,21 @@ function draw(){if(!L||!L.w)layout();layout();const{w,h,xs,jy}=L;
  // ノーツ
  const all=notes.concat(pend?[pend]:[]);
  for(const n of all){const c=colX(n.lane);if(!c)continue;const[cx,cw]=c,y=yOf(n.t),fx=n.lane>=4,ye=yOf(n.t+n.len);if(ye>h+20||y<-20&&ye<-20)continue;
-  const col=fx?'255,190,90':'120,225,255';
+  const col=n.lane===6?'255,61,99':fx?'255,182,61':n.lane===1||n.lane===2?'74,168,255':'226,232,246';if(n.lane===6){g.fillStyle='rgba(255,61,99,.34)';g.fillRect(cx+cw,y-1,L.x1-cx-cw,2)}
   if(n.len>0){g.fillStyle='rgba('+col+',.45)';g.fillRect(cx+cw*.22,ye,cw*.56,y-ye);g.fillStyle='rgba('+col+',.95)';g.fillRect(cx+4,ye-3,cw-8,6)}
-  g.fillStyle=n===pend?'rgba(255,255,255,.7)':'rgb('+col+')';g.shadowColor='rgb('+col+')';g.shadowBlur=8;rr(cx+3,y-6,cw-6,12,4);g.fill();g.shadowBlur=0;
+  g.fillStyle=n===pend?'rgba(255,255,255,.7)':'rgb('+col+')';g.shadowColor='rgb('+col+')';g.shadowBlur=8;rr(cx+3,y-5,cw-6,10,1);g.fill();g.shadowBlur=0;
   g.fillStyle='rgba(255,255,255,.8)';g.fillRect(cx+7,y-4,cw-14,2)}
  // カーソル位置のゴースト
- if(hover&&!pend&&hover.l!=null){const c=colX(hover.l),y=yOf(hover.t);if(c){g.strokeStyle='rgba(255,255,255,.6)';g.setLineDash([4,3]);rr(c[0]+3,y-6,c[1]-6,12,4);g.stroke();
-   if(hover.l>=4&&$('fxRule').checked){const o2=colX(hover.l===4?5:4);rr(o2[0]+3,y-6,o2[1]-6,12,4);g.stroke()}g.setLineDash([])}}
+ if(hover&&!pend&&hover.l!=null){const c=colX(hover.l),y=yOf(hover.t);if(c){g.strokeStyle='rgba(255,255,255,.6)';g.setLineDash([4,3]);rr(c[0]+3,y-5,c[1]-6,10,1);g.stroke();
+   g.setLineDash([])}}
  // 選んでいる範囲
  if(sel){const ya=yOf(sel.a),yb=yOf(sel.b);g.fillStyle='rgba(255,130,200,.13)';g.fillRect(L.x0-6,yb,L.x1-L.x0+12,ya-yb);g.strokeStyle='#ff9ad0';g.lineWidth=1.5;g.setLineDash([5,4]);for(const y of [ya,yb]){g.beginPath();g.moveTo(L.x0-20,y);g.lineTo(L.x1+20,y);g.stroke()}g.setLineDash([])}
  // 開始位置の印
  if(mark!=null){const y=yOf(mark);if(y>-10&&y<h){g.strokeStyle='#5fe0a0';g.lineWidth=2;g.setLineDash([8,5]);g.beginPath();g.moveTo(L.x0-30,y);g.lineTo(L.x1+30,y);g.stroke();g.setLineDash([]);g.fillStyle='#5fe0a0';g.font='700 11px Montserrat,"M PLUS 1p",sans-serif';g.textAlign='right';g.fillText('開始',L.x0-12,y-4)}}
  // 判定ライン
- g.strokeStyle='#ff6fb0';g.lineWidth=3;g.shadowColor='#ff6fb0';g.shadowBlur=10;g.beginPath();g.moveTo(L.x0-8,jy);g.lineTo(L.x1+8,jy);g.stroke();g.shadowBlur=0;
- g.fillStyle='rgba(20,18,40,.85)';g.fillRect(0,jy+4,w,h-jy);g.textAlign='center';g.font='700 12px Montserrat,"M PLUS 1p",sans-serif';
- const LB={4:'S',0:'D',1:'F',2:'J',3:'K',5:'L'};for(const[cx,cw,l]of xs){g.fillStyle=held.has(l)?'#fff':l>=4?'#ffcf86':'#bfefff';g.fillText(LB[l]+(l>=4?'（翼）':''),cx+cw/2,jy+24)}
+ g.strokeStyle='#ffe6b0';g.lineWidth=2;g.shadowColor='#ffe6b0';g.shadowBlur=10;g.beginPath();g.moveTo(L.x0-8,jy);g.lineTo(L.x1+8,jy);g.stroke();g.shadowBlur=0;
+ g.fillStyle='rgba(6,7,10,.92)';g.fillRect(0,jy+4,w,h-jy);g.textAlign='center';g.font='700 12px Montserrat,"M PLUS 1p",sans-serif';
+ const LB={6:'Space',4:'S',0:'D',1:'F',2:'J',3:'K',5:'L'};for(const[cx,cw,l]of xs){g.fillStyle=held.has(l)?'#fff':l===6?'#ff8fa5':l>=4?'#ffcf86':l===1||l===2?'#8cc8ff':'#e6e9f2';g.fillText(LB[l]+(l===4||l===5?'（翼）':''),cx+cw/2,jy+24)}
  if(!buf){g.fillStyle='#fff';g.font='700 15px Montserrat,"M PLUS 1p",sans-serif';g.fillText('曲を読み込んでいます…',w/2,h/2)}
  $('time').textContent=(curT<0?'-':'')+fmt(Math.abs(curT))+' / '+fmt(dur(),true);if(!seeking)$('seek').value=curT}
 function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
@@ -285,11 +291,8 @@ let redo=[],sel=null;
 function push(){redo=[];undo.push(JSON.stringify(notes));if(undo.length>200)undo.shift();dirty=true}
 function hitNote(x,y){const l=colAt(x);if(l==null)return null;let best=null;for(const n of notes){if(n.lane!==l)continue;const y0=yOf(n.t),y1=yOf(n.t+n.len);if(y<=y0+8&&y>=y1-8){best=n}}return best}
 function removeNote(n){push();notes=notes.filter(x=>x!==n);
- // 両端の同時押しは相方も消す
- if(n.lane>=4&&n.len===0&&$('fxRule').checked){const o=n.lane===4?5:4;notes=notes.filter(x=>!(x.lane===o&&x.len===0&&Math.abs(x.t-n.t)<.002))}
  updInfo();draw()}
 function addNote(t,l,len){push();const add=[{t,lane:l,len}];
- if(l>=4&&len===0&&$('fxRule').checked)add.push({t,lane:l===4?5:4,len:0});
  for(const a of add){notes=notes.filter(x=>!(x.lane===a.lane&&Math.abs(x.t-a.t)<.002));notes.push(a)}updInfo();draw()}
 let pend=null,hover=null,drag=null;
 cv.addEventListener('pointerdown',e=>{if(!buf)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -312,7 +315,8 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey){zoom=Math.max(8
 // ---- キーで録音 ----
 const held=new Map();
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&e.code!=='Space')return;
- if(e.code==='Space'){if(document.activeElement.tagName==='INPUT'&&document.activeElement.type!=='range'&&document.activeElement.type!=='checkbox')return;e.preventDefault();playing?stop():play();return}
+ if(e.code==='Enter'&&!/BUTTON|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();playing?stop():play();return}
+ if(e.code==='Space'&&!(playing&&$('rec').checked)){if(document.activeElement.tagName==='INPUT'&&document.activeElement.type!=='range'&&document.activeElement.type!=='checkbox')return;e.preventDefault();playing?stop():play();return}
  if((e.ctrlKey||e.metaKey)&&(e.code==='KeyY'||e.code==='KeyZ'&&e.shiftKey)){e.preventDefault();doRedo();return}
  if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();doUndo();return}
  if((e.ctrlKey||e.metaKey)&&e.code==='KeyC'){if(sel&&!String(getSelection())){e.preventDefault();$('selCopy').click()}return}
@@ -372,7 +376,7 @@ $('selCopy').onclick=()=>{if(!needSel())return;const b=beat(),ns=notes.filter(in
 $('selPaste').onclick=()=>{const c=LS('bephoria-clip',null);if(!c||!Array.isArray(c.notes)){toast('先に範囲を選んで「コピー」してください');return}if(playing)stop();
  const b=beat(),t0=snapT(curT);push();let ok=0,skip=0;for(const[p,l,len]of c.notes){const n={t:t0+p*b,lane:l,len:len*b};if(n.t>dur()||notes.some(x=>x.lane===l&&n.t<x.t+x.len+.02&&n.t+n.len>x.t-.02)){skip++;continue}notes.push(n);ok++}
  sel={a:t0,b:t0+c.len*b};curT=Math.min(dur(),sel.b);updInfo();draw();toast(ok+' ノーツを貼り付けました'+(skip?'（重なる'+skip+'個は飛ばしました）':'')+'。続けて押すと、その次に貼れます')};
-$('selMir').onclick=()=>{const all=!sel,T=notes.filter(n=>all||inSel(n));if(!T.length){toast('ノーツがありません');return}push();T.forEach(n=>n.lane=[3,2,1,0,5,4][n.lane]);updInfo();draw();toast((all?'譜面全体':'範囲')+'の左右を入れ替えました')};
+$('selMir').onclick=()=>{const all=!sel,T=notes.filter(n=>all||inSel(n));if(!T.length){toast('ノーツがありません');return}push();T.forEach(n=>n.lane=[3,2,1,0,5,4,6][n.lane]);updInfo();draw();toast((all?'譜面全体':'範囲')+'の左右を入れ替えました')};
 $('selQ').onclick=()=>{const dv=+$('snap').value;if(!dv){toast('スナップを「なし」以外にしてください');return}const all=!sel,T=notes.filter(n=>all||inSel(n));if(!T.length){toast('ノーツがありません');return}push();let k=0;const gs=beat()/dv;
  T.forEach(n=>{const t=snapT(n.t),l=n.len>0?Math.max(gs,Math.round(n.len/gs)*gs):0;if(Math.abs(t-n.t)>.0005||Math.abs(l-n.len)>.0005)k++;n.t=t;n.len=l});
  const seen=new Set();notes=notes.filter(n=>{const q=n.lane+':'+n.t.toFixed(3);if(seen.has(q))return false;seen.add(q);return true});updInfo();draw();toast((all?'譜面全体':'範囲')+'をそろえました（動いたのは '+k+' ノーツ）')};
@@ -383,7 +387,7 @@ function lint(){const ns=sorted(),R=[],b=beat(),o=bar0(),off=t=>Math.min(...[8,6
  for(const n of ns){const p=lastN[n.lane];if(p){const gap=n.t-p.t-p.len;if(gap<-.002)R.push([n.t,'同じレーンの長押しと重なっている']);else if(gap<.05)R.push([n.t,'同じレーンの前のノーツと近すぎる（'+Math.round(gap*1000)+'ms）'])}if(!p||n.t+n.len>p.t+p.len)lastN[n.lane]=n;
   if(off(n.t)>.009)R.push([n.t,'拍から '+Math.round(off(n.t)*1000)+'ms ずれている']);
   if(n.t+n.len>dur()+.01)R.push([n.t,'曲の終わりをはみ出している']);
-  if(n.lane>3&&!n.len&&!ns.some(x=>x.lane===9-n.lane&&Math.abs(x.t-n.t)<.004))R.push([n.t,'翼の短いノーツが片側だけ（両端は同時押しか長押しがおすすめ）'])}
+  if((n.lane===4||n.lane===5)&&!n.len)R.push([n.t,'翼の短いノーツ（翼は長押しがおすすめ。強い一打はスペースへ）'])}
  let pt=-1;for(const n of ns){if(n.t-pt<.004)continue;pt=n.t;const k=ns.filter(x=>x.t<=n.t+.004&&(Math.abs(x.t-n.t)<.004||x.t+x.len>n.t+.004)).length;if(k>=5)R.push([n.t,'同時に '+k+' か所を押さえる'])}
  return R.sort((a,b)=>a[0]-b[0])}
 $('autoBpm').onclick=()=>{if(!buf)return;const t=BephAuto.tempo(buf,0);if(t.conf<1.45){toast('テンポをはっきり測れませんでした。「タップ」か数字で入れてください');return}
@@ -392,7 +396,7 @@ let genAt=0;$('genBtn').onclick=()=>{if(!buf)return;if(playing)stop();if(notes.l
  const c=BephAuto.chart(buf,+$('diffSel').value,{bpm:+$('bpm').value,ofs:bar0()});if(!c){toast('この曲では作れませんでした');return}push();notes=c.notes;sel=null;updInfo();draw();toast(notes.length+' ノーツの下書きを作りました。好きなように直してください')};
 $('lintBtn').onclick=()=>{if(playing)stop();if(!notes.length){toast('ノーツがありません');return}const R=lint(),ns=sorted();let pk=0;for(let i=0,j=0;i<ns.length;i++){while(ns[i].t-ns[j].t>=1)j++;pk=Math.max(pk,i-j+1)}
  const span=Math.max(1,ns[ns.length-1].t-ns[0].t);
- $('lintSum').innerHTML=ns.length+' ノーツ（長押し '+ns.filter(n=>n.len>0).length+'、翼 '+ns.filter(n=>n.lane>3).length+'）　平均 1秒に '+(ns.length/span).toFixed(1)+' 個、いちばん多いところで '+pk+' 個<br>'+(R.length?'気になるところが '+R.length+' か所あります。押すとそこへ移動します。':'気になるところはありませんでした。');
+ $('lintSum').innerHTML=ns.length+' ノーツ（長押し '+ns.filter(n=>n.len>0).length+'、翼 '+ns.filter(n=>n.lane===4||n.lane===5).length+'、スペース '+ns.filter(n=>n.lane===6).length+'）　平均 1秒に '+(ns.length/span).toFixed(1)+' 個、いちばん多いところで '+pk+' 個<br>'+(R.length?'気になるところが '+R.length+' か所あります。押すとそこへ移動します。':'気になるところはありませんでした。');
  $('lintList').innerHTML=R.slice(0,200).map(([t,m])=>'<button data-t="'+t+'"><b>'+Math.max(1,barOf(t)+1)+'小節目</b><b>'+fmt(t)+'</b><span>'+m+'</span></button>').join('');$('lintDlg').classList.remove('hidden')};
 $('lintList').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('lintDlg').classList.add('hidden');jump(+b.dataset.t)};
 $('lintClose').onclick=()=>$('lintDlg').classList.add('hidden');
@@ -417,7 +421,7 @@ let seeking=false;$('seek').oninput=e=>{seeking=true;const was=!!playing;if(was)
 $('jsonBtn').onclick=()=>{$('jsonTx').value=JSON.stringify({title:song?song.title:'',difficulty:DIFFS[+$('diffSel').value],bpm:+$('bpm').value,notes:sorted()});$('jsonDlg').classList.remove('hidden')};
 $('jClose').onclick=()=>$('jsonDlg').classList.add('hidden');
 $('jCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('jsonTx').value);toast('コピーしました')}catch(e){$('jsonTx').select();toast('選択しました。Ctrl+C でコピーできます')}};
-$('jLoad').onclick=()=>{try{const o=JSON.parse($('jsonTx').value);if(!o||!Array.isArray(o.notes))throw 0;push();notes=o.notes.map(n=>({t:+n.t,lane:n.lane|0,len:+n.len||0})).filter(n=>n.lane>=0&&n.lane<=5);if(o.bpm)$('bpm').value=o.bpm;updInfo();draw();$('jsonDlg').classList.add('hidden');toast(notes.length+' ノーツを読み込みました（保存はまだです）')}catch(e){toast('JSONの形式が正しくありません')}};
+$('jLoad').onclick=()=>{try{const o=JSON.parse($('jsonTx').value);if(!o||!Array.isArray(o.notes))throw 0;push();notes=norm(o.notes.map(n=>({t:+n.t,lane:n.lane|0,len:+n.len||0})).filter(n=>n.lane>=0&&n.lane<=6));if(o.bpm)$('bpm').value=o.bpm;updInfo();draw();$('jsonDlg').classList.add('hidden');toast(notes.length+' ノーツを読み込みました（保存はまだです）')}catch(e){toast('JSONの形式が正しくありません')}};
 // 確認ダイアログの代わり：2回押しで進む
 let leaveAt=0;function confirmLeave(){const t=Date.now();if(t-leaveAt<3000)return true;leaveAt=t;toast('保存していない変更があります。もう一度押すと破棄して進みます');return false}
 addEventListener('resize',draw);
