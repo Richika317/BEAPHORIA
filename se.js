@@ -5,7 +5,7 @@ const B=window.BephAudio={buf:{},get:n=>B.buf[n]||null,
  at:{ready:.91,wing:.89,f_ap:.28,f_fc:.28,rank:.28}};
 const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let dc=null;try{dc=new O(2,1,48000)}catch(e){}
 const dec=a=>new Promise((ok,ng)=>{const p=dc.decodeAudioData(a,ok,ng);if(p&&p.catch)p.catch(ng)});
-const one=async(n,x)=>{for(let i=0;i<2&&!B.buf[n];i++)try{const r=await fetch('se/'+n+x+'?v=270');if(!r.ok)throw 0;B.buf[n]=await dec(await r.arrayBuffer())}catch(e){await new Promise(r=>setTimeout(r,800))}};
+const one=async(n,x)=>{for(let i=0;i<2&&!B.buf[n];i++)try{const r=await fetch('se/'+n+x+'?v=271');if(!r.ok)throw 0;B.buf[n]=await dec(await r.arrayBuffer())}catch(e){await new Promise(r=>setTimeout(r,800))}};
 // 出口：曲と効果音をここで混ぜる。合計が大きくなっても割れないように、上のほうだけなめらかに丸める（遅れは増えない）
 const BUS=new WeakMap();B.out=c=>{let m=BUS.get(c);if(m)return m;m=c.createGain();const ws=c.createWaveShaper(),N=4097,v=new Float32Array(N),R=3,K=.72;for(let i=0;i<N;i++){const x=(i/(N-1)*2-1)*R,a=Math.abs(x);v[i]=Math.sign(x)*(a<=K?a:K+(.985-K)*Math.tanh((a-K)/(.985-K)))}m.gain.value=1/R;ws.curve=v;m.connect(ws);ws.connect(c.destination);BUS.set(c,m);return m};
 // 効果音を鳴らす。打鍵音（g='hit'）は、同時に重なったら2つ目を小さく、次を叩いたら前の余韻をすばやく引っ込める
@@ -15,6 +15,6 @@ B.play=(c,buf,vol,when=0,rate=1,g='')=>{const s=c.createBufferSource(),v=c.creat
  v.gain.value=k;s.connect(v);v.connect(B.out(c));s.start(when);return s};
 // 曲ごとの大きさをそろえる倍率。静かな所を除いた平均の大きさで決める
 const LG=new WeakMap();B.gain=buf=>{let g=LG.get(buf);if(g)return g;const sr=buf.sampleRate,A=buf.getChannelData(0),C=buf.numberOfChannels>1?buf.getChannelData(1):A,st=Math.max(1,Math.round(sr/22050)),bl=Math.round(sr*.4/st),q=[],k=Math.exp(-2*Math.PI*180*st/sr);let e=0,n=0,x0=0,y=0;for(let i=0;i<A.length;i+=st){const x=(A[i]+C[i])*.5;y=k*(y+x-x0);x0=x;e+=y*y;if(++n>=bl){q.push(e/n);e=n=0}}
- const mx=Math.max(...q,1e-9),z=q.filter(v=>v>mx*.03);g=Math.max(.45,Math.min(1.12,B.REF/Math.sqrt(z.reduce((a,b)=>a+b,0)/Math.max(1,z.length))));LG.set(buf,g);return g};B.REF=.0855;
+ const mx=Math.max(...q,1e-9),z=q.filter(v=>v>mx*.03);g=Math.max(.45,Math.min(2.5,B.REF/Math.sqrt(z.reduce((a,b)=>a+b,0)/Math.max(1,z.length))));LG.set(buf,g);return g};B.REF=.0855;
 B.ready=dc?Promise.all(W.map(n=>one(n,'.wav'))).then(()=>Promise.all(M.map(n=>one(n,'.mp3')))):Promise.resolve();
 })();
