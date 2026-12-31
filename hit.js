@@ -1,5 +1,7 @@
-// ノーツを叩いた音（ゲームとエディタで共通）。すべてその場で合成する
+// ノーツを叩いた音（ゲームとエディタで共通）。h_ で始まるものは録音素材から作った音（se/）、ほかはその場で合成する
 window.HIT_TYPES=[
+ ['h_tap','タンッ（標準）'],['h_crisp','カッ（鋭い）'],['h_clap','パンッ（手拍子）'],['h_snare','タッ（スネア）'],['h_kick','ドンッ（キック）'],['h_snap','パチッ（指鳴らし）'],
+ ['h_wood','コッ（木）'],['h_metal','カキッ（金属）'],['h_glass','キンッ（ガラス）'],['h_hat','チッ（ハイハット）'],['h_digi','ピシッ（電子）'],
  ['tap','タンッ（打撃）'],['sharp','カッ（明るく鋭い）'],['dry','カッ（乾いた）'],['dry2','カッ（乾いた・硬め）'],['dry3','カッ（乾いた・軽め）'],['clap','パンッ（手拍子）'],['kick','ドンッ（太鼓）'],['snare','タッ（スネア）'],
  ['rim','カンッ（リムショット）'],['hat','チッ（ハイハット）'],['tamb','シャン（タンバリン）'],['shaker','シャッ（シェイカー）'],
  ['wood','コッ（ウッドブロック）'],['knock','コツン（ノック）'],['cowbell','カンッ（カウベル）'],['tom','トンッ（タム）'],
@@ -7,7 +9,9 @@ window.HIT_TYPES=[
  ['chime','キラッ（チャイム）'],['coin','チャリン（コイン）'],['laser','ピュン（レーザー）'],['blip','ピッ（電子音）'],
  ['click','カッ（前の音）']
 ];
+window.hitOptions=()=>{const f=a=>a.map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join(''),N=HIT_TYPES.filter(x=>x[0].startsWith('h_')),O=HIT_TYPES.filter(x=>!x[0].startsWith('h_'));return'<optgroup label="新しい音">'+f(N)+'</optgroup><optgroup label="前の音">'+f(O)+'</optgroup>'};
 window.makeHit=function(ctx,type){
+ if(type&&type.startsWith('h_')){const b=window.BephAudio&&BephAudio.get(type);if(b)return b;type='sharp'}
  const LEN={sharp:.07,dry:.05,dry2:.05,dry3:.04,kick:.24,tom:.22,bell:.45,glass:.35,chime:.35,coin:.3,tamb:.22,cowbell:.2,drop:.18,laser:.16};
  const sr=ctx.sampleRate,len=Math.floor(sr*(LEN[type]||.16)),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0);
  const P=[0,0,0,0,0,0];let pn=0,b1=0,b2=0,lp=0;
