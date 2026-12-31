@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BEPHORIA</title>
+<title>BEAPHORIA</title>
 <meta name="description" content="ブラウザですぐ遊べる音ゲー。サビで左右の「翼」がひらき、押さえている間は曲の音が変わる。">
-<meta property="og:type" content="website"><meta property="og:title" content="BEPHORIA｜ビーフォリア"><meta property="og:description" content="ブラウザですぐ遊べる音ゲー。サビで左右の「翼」がひらく。">
+<meta property="og:type" content="website"><meta property="og:title" content="BEAPHORIA｜ビーフォリア"><meta property="og:description" content="ブラウザですぐ遊べる音ゲー。サビで左右の「翼」がひらく。">
 <meta property="og:url" content="https://richika317.github.io/BEPHORIA/"><meta property="og:image" content="https://richika317.github.io/BEPHORIA/ui/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ui/icon-192.png"><link rel="apple-touch-icon" href="ui/icon-192.png"><meta name="theme-color" content="#06070a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BEPHORIA">
-<meta name="claude:search" content="BEPHORIA（ビーフォリア）はブラウザで遊べる落ち物リズムゲーム。曲を選んで難易度を決め、4つの鍵盤と左右の翼、スペースキーで、奥から流れてくるノーツを叩く。着せかえは21種。スマホの縦横とPCに対応し、自分の曲の追加と譜面エディタもある。">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ui/icon-192.png"><link rel="apple-touch-icon" href="ui/icon-192.png"><meta name="theme-color" content="#06070a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BEAPHORIA">
+<meta name="claude:search" content="BEAPHORIA（ビーフォリア）はブラウザで遊べる落ち物リズムゲーム。曲を選んで難易度を決め、4つの鍵盤と左右の翼、スペースキーで、奥から流れてくるノーツを叩く。着せかえは21種。スマホの縦横とPCに対応し、自分の曲の追加と譜面エディタもある。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -103,7 +103,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">VER 2.5.0</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
+ <div class="ver">VER 2.5.1</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
  <div class="topic"><button class="ib" data-open="newsDlg" aria-label="お知らせ"><svg class="ic"><use href="#i-news"/></svg></button></div>
  <div class="tl-main">
   <div class="logo-wrap"><img class="logo" src="ui/logo_d.webp" alt="BEAPHORIA ビーフォリア"></div>
@@ -456,7 +456,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp cut">
  <h3>お知らせ<small>NEWS</small></h3>
- <div class="news"><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
+ <div class="news"><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>ゲーム名の表記を、ロゴと同じ「BEAPHORIA」にそろえた</li><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
  <h4>Ver. 2.0<small>2026.12.31</small></h4><ul><li>見た目を全部作り直し。背景と叩いた光が立体的に</li><li>着せかえを21種に。背景・ノーツ・鍵盤・光がまとめて変わる</li><li>スペースキーで叩く、赤い横線のノーツを追加</li><li>効果音を全部作り直し</li><li>結果画面に、前のベストとの差を表示</li></ul>
  <h4>Ver. 1.3<small>2026.12.31</small></h4><ul><li>曲選択を、カードが横に並ぶ形に一新</li><li>難易度を変えると、カードの色とレベルも変わる</li><li>試聴している曲の拍に合わせて画面が光る</li><li>曲名・レベル・スコアで並べ替え</li></ul><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>大きな画面では、文字やボタンも大きく表示</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
@@ -1108,7 +1108,7 @@ function busy(on,t){busyN=Math.max(0,busyN+(on?1:-1));modal('busy',busyN>0);if(t
 const DIFFS=['EASY','NORMAL','HARD','EXPERT'];
 const rkCls=r=>'rk '+({S:'s',A:'a',B:'b'}[String(r)[0]]||'');
 const BUILTIN=[['s1','Cool tone',32,107.1],['s2','As usual',63,91.4],['s3','A refreshing landscape',93,124.8],['s4','Beyond the Sky',96,133.5],['s5','Continued notes',70,145.7]]
- .map(([id,title,pv,dur],i)=>({id,title,artist:'BEPHORIA Original',url:'songs/'+id+'.mp3',jkUrl:'jk/'+id+'.webp',pv,dur,builtin:true,added:i,bpm:(window.BEPH_META&&window.BEPH_META[id]&&Math.round(window.BEPH_META[id].bpm))||0}));
+ .map(([id,title,pv,dur],i)=>({id,title,artist:'BEAPHORIA Original',url:'songs/'+id+'.mp3',jkUrl:'jk/'+id+'.webp',pv,dur,builtin:true,added:i,bpm:(window.BEPH_META&&window.BEPH_META[id]&&Math.round(window.BEPH_META[id].bpm))||0}));
 // 譜面エディタで作った譜面（このブラウザに保存）。{曲ID:{難易度:{notes}}}
 const CUSTOM=()=>LS('bephoria-charts',{});
 // 最初から入っている譜面（charts/曲ID_難易度.json、難易度は 0=EASY〜3=EXPERT）。手元で保存した譜面があればそちらが優先
@@ -1175,7 +1175,7 @@ function renderList(){const v=visible(),L=$('list');$('select').style.setPropert
  if(!same){L.innerHTML='';CF.el.clear();CF.v=v;CF.p=CF.to=i;CF.c=null}
  else if(cfLoop()){const n=v.length;let d=mod(i-CF.to,n);if(d>n/2)d-=n;CF.to+=d}else CF.to=i;
  {const n=String(i+1),q='<small> / '+v.length+' 曲</small>';$('cfN').innerHTML=n+q}
- const c=v[i],m=(DIFFS[diff]+' LEVEL '+(lvAt(c,diff)||'–')+'　／　'+c.title+'　／　'+(c.artist||'BEPHORIA')+'　／　').repeat(Math.max(4,Math.ceil(innerWidth/220)));if(m!==CF.mq){CF.mq=m;$('btA').textContent=$('btB').textContent=m+m}
+ const c=v[i],m=(DIFFS[diff]+' LEVEL '+(lvAt(c,diff)||'–')+'　／　'+c.title+'　／　'+(c.artist||'BEAPHORIA')+'　／　').repeat(Math.max(4,Math.ceil(innerWidth/220)));if(m!==CF.mq){CF.mq=m;$('btA').textContent=$('btB').textContent=m+m}
  cfSize()}
 function cfSize(){const w=$('cfl'),H=w.clientHeight,W=w.clientWidth;if(!H||!W)return;const cw=Math.max(90,Math.min((H-26)/1.5,W*(W<H*1.4?.66:.4)));CF.cw=cw;CF.W=W;
  $('list').style.setProperty('--cw',cw.toFixed(1)+'px');$('list').style.setProperty('--ch',(cw*1.5).toFixed(1)+'px');$('cfG').style.setProperty('--cw',cw+'px');$('cfG').style.setProperty('--ch',cw*1.5+'px');cfDraw(true);cfRun()}
@@ -1312,7 +1312,7 @@ function renderExtra(id){
   $('recList').innerHTML=songs.map(s=>'<div class="rec"><b>'+esc(s.title)+'</b><div>'+DIFFS.map((n,d)=>{const b=BEST[s.id+':'+d];return'<span class="'+(b?b.full?'f':'':'n')+'" style="--c:'+DCOL[d]+'"><i>'+(b?b.rank:'–')+'</i>'+(b?String(b.score).padStart(7,'0'):n)+'</span>'}).join('')+'</div></div>').join('')}
  if(id==='misDlg'){const k=misDone().filter(Boolean).length;$('misSum').innerHTML='<b>'+k+' / '+MIS.length+' 達成</b>';$('misList').innerHTML=MIS.map(([t,n,f])=>{const v=Math.min(n,f()),ok=v>=n;return'<div class="mis'+(ok?' ok':'')+'"><u>✓</u><div>'+t+'<div class="bar"><i style="width:'+Math.round(100*v/n)+'%"></i></div></div><small>'+v+' / '+n+'</small></div>'}).join('')}
  if(id==='skinDlg'){$('skList').innerHTML=Object.entries(SKINS).map(([k,t])=>'<button type="button" data-k="'+k+'" class="'+(S.skin===k?'on':'')+'" aria-pressed="'+(S.skin===k)+'"><img loading="lazy" src="img/skin/'+k+'.webp" alt="" width="320" height="180"><span>'+t.name+'</span></button>').join('');const k=misDone().filter(Boolean).length;$('fxList').innerHTML=FXC.map(([n,c,q],i)=>'<button type="button" data-i="'+i+'" class="'+((S.fxc|0)===i?'on':'')+'"'+(k<q?' disabled':'')+'><i style="color:rgb('+c[0]+');background:'+(c.length>1?'linear-gradient(90deg,'+c.map(x=>'rgb('+x+')').join(',')+')':'rgb('+c[0]+')')+'"></i>'+n+'<small>'+(k<q?'ミッション'+q+'個で使える':(S.fxc|0)===i?'使用中':'えらぶ')+'</small></button>').join('')}
- if(id==='shareDlg'){const L=bestList().sort((a,b)=>b.score-a.score)[0],s=L&&songs.find(x=>x.id===L.id);$('shTx').value='音ゲー「BEPHORIA」'+(s?'で「'+s.title+'」'+DIFFS[L.d]+' '+L.rank+'（'+L.score.toLocaleString()+'点）！':'を遊んでみて！')+'\nブラウザですぐ遊べます\n'+location.href.replace(/[?#].*$/,'').replace(/index\.html$/,'')}}
+ if(id==='shareDlg'){const L=bestList().sort((a,b)=>b.score-a.score)[0],s=L&&songs.find(x=>x.id===L.id);$('shTx').value='音ゲー「BEAPHORIA」'+(s?'で「'+s.title+'」'+DIFFS[L.d]+' '+L.rank+'（'+L.score.toLocaleString()+'点）！':'を遊んでみて！')+'\nブラウザですぐ遊べます\n'+location.href.replace(/[?#].*$/,'').replace(/index\.html$/,'')}}
 $('skList').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==S.skin){setSkin(b.dataset.k);for(const x of $('skList').children){const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}}};
 $('skinGo').onclick=()=>{modal('optDlg',false);renderExtra('skinDlg');modal('skinDlg',true)};
 document.querySelector('.otab').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of document.querySelectorAll('.otab button'))x.classList.toggle('on',x===b);for(const x of document.querySelectorAll('.opn'))x.classList.toggle('hidden',x.dataset.p!==b.dataset.p)};

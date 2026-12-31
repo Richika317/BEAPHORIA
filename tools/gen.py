@@ -1,4 +1,4 @@
-"""BEPHORIA chart generator: beat-grid charts from audio features.
+"""BEAPHORIA chart generator: beat-grid charts from audio features.
 lanes: 0-3 = D F J K (BT), 4 = left FX, 5 = right FX.  All times sit on the 16th grid of the measured tempo."""
 import pickle, json, sys, collections
 import numpy as np

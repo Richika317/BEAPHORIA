@@ -1,4 +1,4 @@
-# BEPHORIA（ビーフォリア）
+# BEAPHORIA（ビーフォリア）
 
 ブラウザで遊べる落ち物リズムゲーム。`index.html` がゲーム、`editor.html` が譜面エディタ。
 

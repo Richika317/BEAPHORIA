@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BEPHORIA 譜面エディタ</title>
-<meta name="claude:search" content="BEPHORIA の譜面エディタ。曲の波形とBPMの格子の上に、4つの鍵盤・左右の翼・スペースのノーツと長押しをクリックで置き、再生しながらキーで録音もできる。作った譜面はブラウザに保存してゲームで遊べ、JSONでコピーもできる。">
+<title>BEAPHORIA 譜面エディタ</title>
+<meta name="claude:search" content="BEAPHORIA の譜面エディタ。曲の波形とBPMの格子の上に、4つの鍵盤・左右の翼・スペースのノーツと長押しをクリックで置き、再生しながらキーで録音もできる。作った譜面はブラウザに保存してゲームで遊べ、JSONでコピーもできる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,7 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(
 </head>
 <body>
 <header>
- <h1>BEPHORIA<small>譜面エディタ</small></h1>
+ <h1>BEAPHORIA<small>譜面エディタ</small></h1>
  <div class="grp"><span>曲</span><select id="songSel" aria-label="曲"></select><button id="openFile" title="手元の音声ファイルを開く">ファイル…</button><input type="file" id="fileIn" accept="audio/*" class="hidden"></div>
  <div class="grp"><span>難易度</span><select id="diffSel" aria-label="難易度"><option value="0">EASY</option><option value="1">NORMAL</option><option value="2">HARD</option><option value="3">EXPERT</option></select></div>
  <div class="grp"><span>BPM</span><input type="number" id="bpm" min="40" max="400" step="0.01" value="120" aria-label="BPM"><button id="tapBpm" title="再生中に拍に合わせて何度か押す">タップ</button><button id="autoBpm" title="曲からBPMと最初の拍の位置を自動で測る">自動</button><span>頭</span><input type="number" id="ofs" step="1" value="0" aria-label="最初の拍の位置（ミリ秒）" title="最初の拍の位置（ミリ秒）"></div>
