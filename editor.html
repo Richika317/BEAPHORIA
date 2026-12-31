@@ -122,12 +122,12 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="lintClose">閉じる</button></div>
 </div></div>
 <div id="toast" role="status"></div>
-<script src="touch.js?v=260"></script>
-<script src="charts/meta.js?v=260"></script>
-<script src="sync.js?v=260"></script>
-<script src="se.js?v=260"></script>
-<script src="hit.js?v=260"></script>
-<script src="auto.js?v=260"></script>
+<script src="touch.js?v=270"></script>
+<script src="charts/meta.js?v=270"></script>
+<script src="sync.js?v=270"></script>
+<script src="se.js?v=270"></script>
+<script src="hit.js?v=270"></script>
+<script src="auto.js?v=270"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -160,7 +160,7 @@ function loadDBSongs(){return new Promise(res=>{try{const r=indexedDB.open('beph
 
 // ---- 譜面の保存先 ----
 const key=()=>song&&!song.file?song.id:null;
-function loadChart(){const d=+$('diffSel').value,all=LS('bephoria-charts',{}),c=key()&&all[key()]&&all[key()][d];
+function loadChart(){flushDraft();const d=+$('diffSel').value,all=LS('bephoria-charts',{}),c=key()&&all[key()]&&all[key()][d];
  notes=c&&Array.isArray(c.notes)?norm(c.notes.map(n=>({t:+n.t,lane:n.lane|0,len:+n.len||0}))):[];
  // 前の初期値（BPM 120・頭 0）のまま保存されていたら、曲の推定値を使う
  let meta=LS('bephoria-chartmeta',{})[key()||'_']||{};if(meta.bpm==120&&!meta.ofs&&song.bpm)meta={};
@@ -174,13 +174,16 @@ function loadChart(){const d=+$('diffSel').value,all=LS('bephoria-charts',{}),c=
  prevB=+$('bpm').value;prevO=+$('ofs').value;updInfo();
  $('saved').textContent=dirty?'（前回の続き・未保存）':c&&c.notes&&c.notes.length?'（保存済み）':'（未保存：ゲームでは公式の譜面）';
  if(!dirty&&!(c&&c.notes&&c.notes.length)&&key()&&BCH[key()]&&BCH[key()][d]){const k0=key();
-  fetch(BCH[k0][d]+'?v=260').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
+  fetch(BCH[k0][d]+'?v=270').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
    notes=norm(j.notes.map(n=>({t:Math.max(0,+n.t+sh),lane:n.lane|0,len:+n.len||0})));if(j.bpm){$('bpm').value=j.bpm;prevB=+j.bpm}if(j.ofs!=null){$('ofs').value=Math.round((+j.ofs+sh)*1000);prevO=+$('ofs').value}updInfo();draw();$('saved').textContent='（公式の譜面。直して保存すると自作の譜面になります）'}).catch(()=>{})}}
 // ---- 続きの自動保存（編集するたびにこのブラウザへ） ----
 let draftT=0,prevB=120,prevO=0;
-function writeDraft(){clearTimeout(draftT);draftT=setTimeout(()=>{if(!key()||!dirty)return;const all=LS('bephoria-draft',{}),d=+$('diffSel').value;all[key()]=all[key()]||{};
- all[key()][d]={notes:sorted(),bpm:+$('bpm').value,ofs:+$('ofs').value,at:Date.now()};LSset('bephoria-draft',all);$('saved').textContent='（自動で続きを保存中・ゲームにはまだ反映されません）'},400)}
-function dropDraft(){if(!key())return;const all=LS('bephoria-draft',{}),d=+$('diffSel').value;if(all[key()]){delete all[key()][d];if(!Object.keys(all[key()]).length)delete all[key()]}LSset('bephoria-draft',all)}
+let draftF=null;
+function writeDraft(){clearTimeout(draftT);const k=key(),d=+$('diffSel').value;if(!k)return;draftF=()=>{draftF=null;if(!dirty)return;const all=LS('bephoria-draft',{});all[k]=all[k]||{};
+ all[k][d]={notes:sorted(),bpm:prevB,ofs:prevO,at:Date.now()};$('saved').textContent=LSset('bephoria-draft',all)?'（自動で続きを保存中・ゲームにはまだ反映されません）':'（続きを自動保存できません。「保存」か「JSON」で残してください）'};draftT=setTimeout(()=>draftF&&draftF(),400)}
+// まだ書いていない続きを、いますぐ書く（難易度や曲を変える前、ページを離れる前）
+function flushDraft(){clearTimeout(draftT);if(draftF)draftF()}
+function dropDraft(){clearTimeout(draftT);draftF=null;if(!key())return;const all=LS('bephoria-draft',{}),d=+$('diffSel').value;if(all[key()]){delete all[key()][d];if(!Object.keys(all[key()]).length)delete all[key()]}LSset('bephoria-draft',all)}
 function rememberPos(){if(!key())return;LSset('bephoria-editor-last',{song:key(),d:+$('diffSel').value,t:+curT.toFixed(2)})}
 function save(){if(!key()){toast('ファイルから開いた曲はブラウザに保存できません。「JSON」でコピーしてください');return false}
  const all=LS('bephoria-charts',{}),d=+$('diffSel').value;all[key()]=all[key()]||{};
@@ -192,7 +195,7 @@ function save(){if(!key()){toast('ファイルから開いた曲はブラウザ�
 const sorted=()=>notes.slice().sort((a,b)=>a.t-b.t||a.lane-b.lane).map(n=>({t:+n.t.toFixed(4),lane:n.lane,len:+n.len.toFixed(4)}));
 
 // ---- 音声の読み込みと波形 ----
-async function openSong(s){stop();song=s;buf=null;wave=null;curT=0;draw();toast('読み込み中…');
+async function openSong(s){stop();flushDraft();dirty=false;song=s;buf=null;wave=null;curT=0;draw();toast('読み込み中…');
  try{const ab=s.url?await (await fetch(s.url)).arrayBuffer():await (s.audio||s.file).arrayBuffer();buf=await ac().decodeAudioData(ab)}catch(e){toast('曲を読み込めませんでした');return}
  s.shift=META[s.id]&&META[s.id].sync&&window.decodeShift?decodeShift(buf,META[s.id].sync):0;
  const ch=buf.getChannelData(0),step=Math.floor(buf.sampleRate/200);wave=new Float32Array(Math.ceil(ch.length/step));
@@ -280,7 +283,7 @@ function draw(){if(!L||!L.w)layout();layout();const{w,h,xs,jy}=L;
  // 判定ライン
  g.strokeStyle='#ffe6b0';g.lineWidth=2;g.shadowColor='#ffe6b0';g.shadowBlur=10;g.beginPath();g.moveTo(L.x0-8,jy);g.lineTo(L.x1+8,jy);g.stroke();g.shadowBlur=0;
  g.fillStyle='rgba(6,7,10,.92)';g.fillRect(0,jy+4,w,h-jy);g.textAlign='center';g.font='700 12px Montserrat,"M PLUS 1p",sans-serif';
- const LB={6:'Space',4:'S',0:'D',1:'F',2:'J',3:'K',5:'L'};for(const[cx,cw,l]of xs){g.fillStyle=held.has(l)?'#fff':l===6?'#ff8fa5':l>=4?'#ffcf86':l===1||l===2?'#8cc8ff':'#e6e9f2';g.fillText(LB[l]+(l===4||l===5?'（翼）':''),cx+cw/2,jy+24)}
+ const LB={6:'Space',4:'S',0:'D',1:'F',2:'J',3:'K',5:'L'};for(const[cx,cw,l]of xs){g.fillStyle=held.has(l)?'#fff':l===6?'#ff8fa5':l>=4?'#ffcf86':l===1||l===2?'#8cc8ff':'#e6e9f2';if(cw<44){g.font='700 '+(l===6?9.5:11)+'px Montserrat,"M PLUS 1p",sans-serif'}g.fillText(LB[l]+((l===4||l===5)&&cw>=52?'（翼）':''),cx+cw/2,jy+24)}
  if(!buf){g.fillStyle='#fff';g.font='700 15px Montserrat,"M PLUS 1p",sans-serif';g.fillText('曲を読み込んでいます…',w/2,h/2)}
  $('time').textContent=(curT<0?'-':'')+fmt(Math.abs(curT))+' / '+fmt(dur(),true);if(!seeking)$('seek').value=curT}
 function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
@@ -289,7 +292,8 @@ const updInfo=()=>{$('cnt').textContent=notes.length;if(dirty)writeDraft()};
 
 // ---- 編集 ----
 let redo=[],sel=null;
-function push(){redo=[];undo.push(JSON.stringify(notes));if(undo.length>200)undo.shift();dirty=true}
+const snap0=()=>JSON.stringify({n:notes,b:prevB,o:prevO}),back0=s=>{const v=JSON.parse(s);notes=v.n;$('bpm').value=prevB=v.b;$('ofs').value=prevO=v.o;metroK=null;dirty=true;updInfo();draw()};
+function push(){redo=[];undo.push(snap0());if(undo.length>200)undo.shift();dirty=true}
 function hitNote(x,y){const l=colAt(x);if(l==null)return null;let best=null;for(const n of notes){if(n.lane!==l)continue;const y0=yOf(n.t),y1=yOf(n.t+n.len);if(y<=y0+8&&y>=y1-8){best=n}}return best}
 function removeNote(n){push();notes=notes.filter(x=>x!==n);
  updInfo();draw()}
@@ -299,7 +303,7 @@ let pend=null,hover=null,drag=null;
 cv.addEventListener('pointerdown',e=>{if(!buf)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(e.shiftKey&&e.button===0){const t=snapT(tOf(y));drag={sel:t};sel={a:t,b:t};try{cv.setPointerCapture(e.pointerId)}catch(err){}draw();return}
  const n=hitNote(x,y);if(e.button===2||n){if(n)removeNote(n);e.preventDefault();return}
- const l=colAt(x);if(l==null){drag={scroll:true,y,t0:curT};cv.setPointerCapture(e.pointerId);return}
+ const l=colAt(x);if(l==null){drag={scroll:true,y,t0:curT};try{cv.setPointerCapture(e.pointerId)}catch(err){}return}
  const t=snapT(tOf(y));pend={t,lane:l,len:0};drag={y};try{cv.setPointerCapture(e.pointerId)}catch(err){}draw()});
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(drag&&drag.scroll){if(!playing){curT=Math.max(0,Math.min(dur(),drag.t0+(y-drag.y)/zoom));draw()}return}
@@ -334,8 +338,8 @@ addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeEl
  held.set(l,snapT(nowT()))});
 addEventListener('keyup',e=>{const l=KEYS[e.code];if(l==null||!held.has(l))return;const t=held.get(l);held.delete(l);
  const te=snapT(nowT()),len=te-t>.2?te-t:0;addNote(t,l,len)});
-function doUndo(){if(!undo.length){toast('これ以上戻せません');return}redo.push(JSON.stringify(notes));notes=JSON.parse(undo.pop());dirty=true;updInfo();draw()}
-function doRedo(){if(!redo.length){toast('やり直すものがありません');return}undo.push(JSON.stringify(notes));notes=JSON.parse(redo.pop());dirty=true;updInfo();draw()}
+function doUndo(){if(!undo.length){toast('これ以上戻せません');return}redo.push(snap0());back0(undo.pop())}
+function doRedo(){if(!redo.length){toast('やり直すものがありません');return}undo.push(snap0());back0(redo.pop())}
 
 // ---- ボタン ----
 $('playBtn').onclick=()=>playing?stop():play();
@@ -393,7 +397,7 @@ function lint(){const ns=sorted(),R=[],b=beat(),o=bar0(),off=t=>Math.min(...[8,6
  return R.sort((a,b)=>a[0]-b[0])}
 $('autoBpm').onclick=()=>{if(!buf)return;const t=BephAuto.tempo(buf,0);if(t.conf<1.45){toast('テンポをはっきり測れませんでした。「タップ」か数字で入れてください');return}
  $('bpm').value=t.bpm;$('ofs').value=Math.round(t.ofs*1000);tempoChanged();draw();toast('BPM '+t.bpm+'、頭 '+$('ofs').value+'ms と測りました。メトロノームで確かめてください')};
-let genAt=0;$('genBtn').onclick=()=>{if(!buf)return;if(playing)stop();if(notes.length&&Date.now()-genAt>3000){genAt=Date.now();toast('いまの譜面を置き換えます。もう一度押すと作ります（元に戻すで戻せます）');return}genAt=0;
+let genAt=0,revAt=0;$('genBtn').onclick=()=>{if(!buf)return;if(playing)stop();if(notes.length&&Date.now()-genAt>3000){genAt=Date.now();toast('いまの譜面を置き換えます。もう一度押すと作ります（元に戻すで戻せます）');return}genAt=0;
  const c=BephAuto.chart(buf,+$('diffSel').value,{bpm:+$('bpm').value,ofs:bar0()});if(!c){toast('この曲では作れませんでした');return}push();notes=c.notes;sel=null;updInfo();draw();toast(notes.length+' ノーツの下書きを作りました。好きなように直してください')};
 $('lintBtn').onclick=()=>{if(playing)stop();if(!notes.length){toast('ノーツがありません');return}const R=lint(),ns=sorted();let pk=0;for(let i=0,j=0;i<ns.length;i++){while(ns[i].t-ns[j].t>=1)j++;pk=Math.max(pk,i-j+1)}
  const span=Math.max(1,ns[ns.length-1].t-ns[0].t);
@@ -401,7 +405,7 @@ $('lintBtn').onclick=()=>{if(playing)stop();if(!notes.length){toast('ノーツ�
  $('lintList').innerHTML=R.slice(0,200).map(([t,m])=>'<button data-t="'+t+'"><b>'+Math.max(1,barOf(t)+1)+'小節目</b><b>'+fmt(t)+'</b><span>'+m+'</span></button>').join('');$('lintDlg').classList.remove('hidden')};
 $('lintList').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('lintDlg').classList.add('hidden');jump(+b.dataset.t)};
 $('lintClose').onclick=()=>$('lintDlg').classList.add('hidden');
-$('revertBtn').onclick=()=>{if(dirty&&!confirmLeave())return;dropDraft();loadChart();draw();toast('最後に保存した譜面に戻しました')};
+$('revertBtn').onclick=()=>{if(dirty&&Date.now()-revAt>3000){revAt=Date.now();toast('いまの変更を捨てて、最後に保存した譜面に戻します。もう一度押すと戻ります');return}revAt=0;dropDraft();loadChart();draw();toast('最後に保存した譜面に戻しました')};
 // ノーツ音の種類（ゲームの設定と共通）
 $('clkType').innerHTML=hitOptions();$('clkType').value=LS('beatlanes-settings',{}).hitType||'h_tap';
 $('clkType').onchange=e=>{const st=LS('beatlanes-settings',{});st.hitType=e.target.value;LSset('beatlanes-settings',st);click()};
@@ -412,19 +416,19 @@ $('shM').onclick=()=>shiftAll(-1);$('shP').onclick=()=>shiftAll(1);
 $('clearBtn').onclick=()=>{if(!notes.length)return;push();notes=[];updInfo();draw();toast('全部消しました（元に戻すで戻せます）')};
 $('saveBtn').onclick=save;
 let taps=[];$('tapBpm').onclick=()=>{const t=performance.now();taps=taps.filter(x=>t-x<3000);taps.push(t);if(taps.length>=4){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);$('bpm').value=(60000/iv).toFixed(1);tempoChanged();draw();toast('BPM '+(60000/iv).toFixed(1)+'（あと何回か押すと精度が上がります）')}else toast('拍に合わせてあと'+(4-taps.length)+'回')};
-$('songSel').onchange=e=>{if(dirty&&!confirmLeave())return void($('songSel').value=song.file?'__file':song.id);const s=songs.find(x=>x.id===e.target.value);if(s)openSong(s)};
-$('diffSel').onchange=()=>{if(dirty&&!confirmLeave())return;loadChart();draw()};
+$('songSel').onchange=e=>{if(dirty&&!key()&&!confirmLeave())return void($('songSel').value='__file');const s=songs.find(x=>x.id===e.target.value);if(s)openSong(s)};
+let edD=$('diffSel').value;$('diffSel').onchange=()=>{if(dirty&&!key()&&!confirmLeave()){$('diffSel').value=edD;return}if(playing)stop();edD=$('diffSel').value;loadChart();draw()};
 $('openFile').onclick=()=>$('fileIn').click();
-$('fileIn').onchange=()=>{const f=$('fileIn').files[0];if(!f)return;const s={id:'__file',title:f.name.replace(/\.[^.]+$/,''),file:f};song=s;fillSongs('__file');openSong(s)};
+$('fileIn').onchange=()=>{const f=$('fileIn').files[0];if(!f)return;const s={id:'__file',title:f.name.replace(/\.[^.]+$/,''),file:f};flushDraft();song=s;$('fileIn').value='';fillSongs('__file');openSong(s)};
 $('testBtn').onclick=()=>{if(!key()){toast('ファイルから開いた曲はゲームで直接試せません');return}if(notes.length&&!save())return;location.href='index.html?song='+encodeURIComponent(key())+'&d='+$('diffSel').value};
 $('backBtn').onclick=()=>{if(dirty&&!confirmLeave())return;location.href='index.html'+(key()?'?song='+encodeURIComponent(key())+'&d='+$('diffSel').value:'')};
 let seeking=false;$('seek').oninput=e=>{seeking=true;const was=!!playing;if(was)stop();curT=+e.target.value;draw();seeking=false};
-$('jsonBtn').onclick=()=>{$('jsonTx').value=JSON.stringify({title:song?song.title:'',difficulty:DIFFS[+$('diffSel').value],bpm:+$('bpm').value,notes:sorted()});$('jsonDlg').classList.remove('hidden')};
+$('jsonBtn').onclick=()=>{$('jsonTx').value=JSON.stringify({title:song?song.title:'',difficulty:DIFFS[+$('diffSel').value],bpm:+$('bpm').value,ofs:+$('ofs').value,notes:sorted()});$('jsonDlg').classList.remove('hidden')};
 $('jClose').onclick=()=>$('jsonDlg').classList.add('hidden');
 $('jCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('jsonTx').value);toast('コピーしました')}catch(e){$('jsonTx').select();toast('選択しました。Ctrl+C でコピーできます')}};
-$('jLoad').onclick=()=>{try{const o=JSON.parse($('jsonTx').value);if(!o||!Array.isArray(o.notes))throw 0;push();notes=norm(o.notes.map(n=>({t:+n.t,lane:n.lane|0,len:+n.len||0})).filter(n=>n.lane>=0&&n.lane<=6));if(o.bpm)$('bpm').value=o.bpm;updInfo();draw();$('jsonDlg').classList.add('hidden');toast(notes.length+' ノーツを読み込みました（保存はまだです）')}catch(e){toast('JSONの形式が正しくありません')}};
+$('jLoad').onclick=()=>{try{const o=JSON.parse($('jsonTx').value);if(!o||!Array.isArray(o.notes))throw 0;push();notes=norm(o.notes.map(n=>({t:+n.t,lane:n.lane|0,len:+n.len||0})).filter(n=>n.lane>=0&&n.lane<=6&&isFinite(n.t)&&n.t>=0&&n.len>=0&&isFinite(n.len)));if(+o.bpm>0)$('bpm').value=prevB=+o.bpm;if(o.ofs!=null&&isFinite(o.ofs))$('ofs').value=prevO=+o.ofs;updInfo();draw();$('jsonDlg').classList.add('hidden');toast(notes.length+' ノーツを読み込みました（保存はまだです）')}catch(e){toast('JSONの形式が正しくありません')}};
 // 確認ダイアログの代わり：2回押しで進む
-let leaveAt=0;function confirmLeave(){const t=Date.now();if(t-leaveAt<3000)return true;leaveAt=t;toast('保存していない変更があります。もう一度押すと破棄して進みます');return false}
+let leaveAt=0;function confirmLeave(){const t=Date.now();if(t-leaveAt<3000)return true;leaveAt=t;toast(key()?'まだ保存していません（ゲームには反映されません）。もう一度押すと、このまま進みます。続きはエディタに残ります':'保存していない変更があります。もう一度押すと、捨てて進みます');return false}
 addEventListener('resize',draw);
 
 // ---- 起動 ----
@@ -434,7 +438,7 @@ addEventListener('resize',draw);
  const s=songs.find(x=>x.id===want)||songs[0];fillSongs(s.id);await openSong(s);
  // 前回と同じ曲・難易度なら、最後にいた位置から
  if(last.song===s.id&&+last.d===+$('diffSel').value&&last.t>0){curT=Math.min(dur(),last.t);draw()}})();
-addEventListener('pagehide',rememberPos);
+addEventListener('pagehide',()=>{flushDraft();rememberPos()});document.addEventListener('visibilitychange',()=>{if(document.hidden){flushDraft();if(playing)stop()}});addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 draw();
 }
 </script>
