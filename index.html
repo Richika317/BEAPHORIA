@@ -104,7 +104,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">VER 2.8.1</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
+ <div class="ver">VER 2.8.2</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
  <div class="topic"><button class="ib" data-open="newsDlg" aria-label="お知らせ"><svg class="ic"><use href="#i-news"/></svg></button></div>
  <div class="tl-main">
   <div class="logo-wrap"><img class="logo" src="ui/logo_d.webp" alt="BEAPHORIA ビーフォリア"></div>
@@ -191,7 +191,7 @@ p,small,.note{text-wrap:pretty}
 .rk.s{background-image:linear-gradient(180deg,#fffdf2 16%,#ffe48f 42%,#e09a1c 52%,#ffe9a8 82%)}.rk.a{background-image:linear-gradient(180deg,#fff 16%,#ffc8d8 42%,#e0466e 52%,#ffc2d2 82%)}.rk.b{background-image:linear-gradient(180deg,#fff 16%,#bfe2ff 42%,#3c8ade 52%,#cfe8ff 82%)}
 .detail{position:relative;z-index:2;flex:none;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"diffs diffs" "tools tools" "score play";gap:8px;padding:8px 12px 6px}
 .chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border:0;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--ln);font:700 13px var(--jf);color:var(--ink);cursor:pointer}
-.chip select{border:0;background:transparent;font:700 14px var(--jf);color:var(--ink);padding:0;cursor:pointer}.chip option{background:#14161c}
+.chip select{align-self:stretch;border:0;background:transparent;font:700 14px var(--jf);color:var(--ink);padding:0;cursor:pointer}.chip option{background:#14161c}
 .diffs{grid-area:diffs;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:560px;margin:0 auto}
 .df{--c:8px;--k:#36c5d8;position:relative;border:0;height:56px;padding:0;cursor:pointer;color:#fff;background:linear-gradient(180deg,rgba(26,29,37,.9),rgba(10,11,15,.94));display:grid;grid-template-rows:20px 1fr;justify-items:center;transition:background .15s}
 .df[data-d="1"]{--k:#4f8dff}.df[data-d="2"]{--k:#9a6bff}.df[data-d="3"]{--k:#ff4f8e}
@@ -233,6 +233,7 @@ p,small,.note{text-wrap:pretty}
  .bnav{display:none}.sh{height:52px}.tabs{top:52px;height:40px}.sel-body{top:94px;bottom:2px}.df{height:50px}.score,.pb{height:74px}
 }
 @media (max-width:380px){#selRt span{display:none}.sh-t b{font-size:14.5px!important;letter-spacing:.03em}}
+@media (max-width:350px){.dia .ib{font-size:9.5px!important;letter-spacing:-.04em;padding:0;white-space:nowrap}#selRt{display:none}.sh-t{min-width:0;overflow:hidden}.sh-t b{font-size:11.5px!important;letter-spacing:0!important}.srt select{width:4.3em}.tools{gap:4px;grid-template-columns:92px minmax(0,1.5fr) minmax(0,1fr) 34px 34px}.tools .chip{padding:0 3px;font-size:11px}.tools button{padding:0;font-size:11px}}
 @media (max-width:440px){.sh{gap:2px;padding:6px}.srt span{display:none}.srt select{width:4.7em}.sh .hsk{display:none}.sc-v{font-size:24px}.sc-r{font-size:29px}.sc-b{font-size:10px;gap:7px}.fc{left:88px;font-size:8.5px}.sc-l{font-size:9.5px;letter-spacing:.06em}}
 /* スマホの横向き：見出しとタブを1行にまとめ、下の情報を低くする */
 @media (orientation:landscape) and (max-height:520px){
@@ -420,7 +421,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
  <div class="opn" data-p="0">
   <label for="spdIn">ハイスピード<b id="spdV"></b></label><input type="range" id="spdIn" min="0.5" max="3" step="0.1">
   <label for="offIn">判定オフセット<b id="offV"></b></label><input type="range" id="offIn" min="-400" max="400" step="5">
-  <p class="note">FAST が多いなら −、SLOW が多いなら ＋ へ。<button type="button" class="lk" id="calOpen">音に合わせて叩いて測る</button></p>
+  <p class="note">FAST が多いなら −、SLOW が多いなら ＋ へ。<button type="button" class="lk" id="calOpen" style="padding:7px 0">音に合わせて叩いて測る</button></p>
   <label for="covIn">レーンカバー<b id="covV"></b></label><input type="range" id="covIn" min="0" max="0.7" step="0.02">
   <p class="note">レーンの奥をかくして、ノーツを読みやすくします。<span class="kb">プレイ中は ←→ で動かせます。</span></p>
   <label>ゲージ</label><div class="seg" id="gtSeg"><button type="button" data-v="e">やさしい</button><button type="button" data-v="n">ふつう</button><button type="button" data-v="h">きびしい</button></div>
@@ -469,7 +470,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp cut">
  <h3>お知らせ<small>NEWS</small></h3>
- <div class="news"><h4>Ver. 2.8<small>2027.1.1</small></h4><ul><li>スマホでも譜面を作れるように、譜面エディタを作り直し。たたくとノーツ、上へなぞると長押し、2本の指で移動と拡大</li><li>スマホの設定に、指での操作の説明を表示</li><li>スマホの縦画面で、ノーツを厚く見やすく</li><li>端末の「戻る」で、一時停止・窓を閉じる・前の画面へ戻る</li></ul><h4>Ver. 2.7<small>2027.1.1</small></h4><ul><li>着せかえ「ブラックゴールド」「クローム」「ネオンシティ」「8BIT」のノーツを見やすく</li><li>自分で作った譜面の記録が、公式の譜面の自己ベストやレーティングに混ざる不具合を修正</li><li>譜面エディタ：難易度を切り替えたとき、別の難易度に保存されることがある不具合を修正。BPMの変更も「元に戻す」で戻る</li><li>「WING OPEN」などの文字が、奥から来るノーツを隠さないように</li><li>ほかのアプリに移っている間は、メニューの曲を止める</li><li>窓の中を、キーボードだけで操作できるように</li></ul><h4>Ver. 2.6<small>2027.1.1</small></h4><ul><li>「友だちランキング」を追加。自分の記録をリンクで送ると、開いた友だちのランキングに載る。登録はいらない</li><li>URLを、ゲーム名と同じつづりに変更</li></ul><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>ゲーム名の表記を、ロゴと同じ「BEAPHORIA」にそろえた</li><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
+ <div class="news"><h4>Ver. 2.8<small>2027.1.1</small></h4><ul><li>スマホでも譜面を作れるように、譜面エディタを作り直し。たたくとノーツ、上へなぞると長押し、2本の指で移動と拡大</li><li>スマホの設定に、指での操作の説明を表示</li><li>スマホの縦画面で、ノーツを厚く見やすく</li><li>端末の「戻る」で、一時停止・窓を閉じる・前の画面へ戻る</li><li>打鍵音の大きさをそろえた</li><li>小さいスマホで、文字の重なりとゲージの重なりを修正</li></ul><h4>Ver. 2.7<small>2027.1.1</small></h4><ul><li>着せかえ「ブラックゴールド」「クローム」「ネオンシティ」「8BIT」のノーツを見やすく</li><li>自分で作った譜面の記録が、公式の譜面の自己ベストやレーティングに混ざる不具合を修正</li><li>譜面エディタ：難易度を切り替えたとき、別の難易度に保存されることがある不具合を修正。BPMの変更も「元に戻す」で戻る</li><li>「WING OPEN」などの文字が、奥から来るノーツを隠さないように</li><li>ほかのアプリに移っている間は、メニューの曲を止める</li><li>窓の中を、キーボードだけで操作できるように</li></ul><h4>Ver. 2.6<small>2027.1.1</small></h4><ul><li>「友だちランキング」を追加。自分の記録をリンクで送ると、開いた友だちのランキングに載る。登録はいらない</li><li>URLを、ゲーム名と同じつづりに変更</li></ul><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>ゲーム名の表記を、ロゴと同じ「BEAPHORIA」にそろえた</li><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
  <h4>Ver. 2.0<small>2026.12.31</small></h4><ul><li>見た目を全部作り直し。背景と叩いた光が立体的に</li><li>着せかえを21種に。背景・ノーツ・鍵盤・光がまとめて変わる</li><li>スペースキーで叩く、赤い横線のノーツを追加</li><li>効果音を全部作り直し</li><li>結果画面に、前のベストとの差を表示</li></ul>
  <h4>Ver. 1.3<small>2026.12.31</small></h4><ul><li>曲選択を、カードが横に並ぶ形に一新</li><li>難易度を変えると、カードの色とレベルも変わる</li><li>試聴している曲の拍に合わせて画面が光る</li><li>曲名・レベル・スコアで並べ替え</li></ul><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>大きな画面では、文字やボタンも大きく表示</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
@@ -580,15 +581,15 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 <div id="wipe" aria-hidden="true"><i></i><i></i><b></b></div>
 <div id="toast" role="status"></div>
 
-<script src="touch.js?v=281"></script>
-<script src="rank.js?v=281"></script>
-<script src="charts/meta.js?v=281"></script>
-<script src="sync.js?v=281"></script>
-<script src="se.js?v=281"></script>
-<script src="hit.js?v=281"></script>
-<script src="auto.js?v=281"></script>
-<script src="themes.js?v=281"></script>
-<script src="stage-gl.js?v=281"></script>
+<script src="touch.js?v=282"></script>
+<script src="rank.js?v=282"></script>
+<script src="charts/meta.js?v=282"></script>
+<script src="sync.js?v=282"></script>
+<script src="se.js?v=282"></script>
+<script src="hit.js?v=282"></script>
+<script src="auto.js?v=282"></script>
+<script src="themes.js?v=282"></script>
+<script src="stage-gl.js?v=282"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -996,7 +997,7 @@ function drawHud(t,w,h,pn,beatP){const small=w<600,low=h<430,wide=w>=1000&&h>=56
   const y2=y0+J-(small?6:7);text((jd?100*G.acc/jd:100).toFixed(2)+'%',sx,y2,small?11.5:13,{al:'right',c:'rgba(255,255,255,.82)'});if(!low&&!small)text('MAX '+G.max,sx-sw+3,y2,12,{c:'rgba(255,255,255,.55)'})}
  // ゲージ：70%から先はクリアの色。広い画面では右端に縦、せまい画面では上に横
  {const v=G.gauge,hd=gHard(),ok=!hd&&v>=.7,N=wide?50:small?40:50,on=v>0?Math.max(1,Math.round(v*N)):0,cl=hd?999:Math.round(.7*N),A='rgb('+(ok?'255,206,96':'92,190,255')+')',seg=wide?(()=>{const gh=Math.min(330,h*.46),gw=13,gx=w-24-gw,gy=bot+40,s=gh/N;glassBox(gx-7,gy-9,gw+14,gh+18,6,rail,.8);const f=(i,c)=>{g.fillStyle=c;g.fillRect(gx,gy+gh-s*(i+1)+1,gw,s-1.8)};f.end=()=>{if(hd){text(G.gt==='d'?'段位':'HARD',gx-13,gy+4,10.5,{al:'right',ls:.1,c:'#ff7d5c'});text(Math.ceil(v*100)+'%',gx+gw+7,gy+gh+24,17,{al:'right',c:v<.3?'#ff5a5a':'#fff'});return}const y=gy+gh-s*cl;g.fillStyle='#fff';g.fillRect(gx-7,y-.5,gw+14,1.4);text('CLEAR',gx-13,y,10,{al:'right',ls:.16,c:ok?'#ffce60':'rgba(255,255,255,.6)'});text(Math.floor(v*100)+'%',gx+gw+7,gy+gh+24,17,{al:'right',c:ok?'#ffce60':'#fff'})};return f})()
-   :(()=>{const gx=small?12:x0,gy=bot+(small?8:7),gw=small?w-24-44:Math.min(300,w*.4,h<=w*1.1?w*(low?.435:.425)-gx-48:999),gh=6,s=gw/N;g.fillStyle='rgba(4,5,8,.7)';g.fillRect(gx-3,gy-3,gw+6,gh+6);const f=(i,c)=>{g.fillStyle=c;g.fillRect(gx+s*i,gy,s-1.4,gh)};f.end=()=>{if(hd){text(Math.ceil(v*100)+'%',gx+gw+44,gy+gh/2+.5,13,{al:'right',c:v<.3?'#ff5a5a':'#ff9d7a'});return}g.fillStyle='#fff';g.fillRect(gx+s*cl-1,gy-4,1.4,gh+8);text(Math.floor(v*100)+'%',gx+gw+44,gy+gh/2+.5,13,{al:'right',c:ok?'#ffce60':'#fff'})};return f})();
+   :(()=>{const gx=small?12:x0,gy=bot+(small?8:7),gw=small&&h>w*1.1?w-24-44:Math.min(300,w*.4,h<=w*1.1?w*(small?.385:low?.435:.425)-gx-48:999),gh=6,s=gw/N;g.fillStyle='rgba(4,5,8,.7)';g.fillRect(gx-3,gy-3,gw+6,gh+6);const f=(i,c)=>{g.fillStyle=c;g.fillRect(gx+s*i,gy,s-1.4,gh)};f.end=()=>{if(hd){text(Math.ceil(v*100)+'%',gx+gw+44,gy+gh/2+.5,13,{al:'right',c:v<.3?'#ff5a5a':'#ff9d7a'});return}g.fillStyle='#fff';g.fillRect(gx+s*cl-1,gy-4,1.4,gh+8);text(Math.floor(v*100)+'%',gx+gw+44,gy+gh/2+.5,13,{al:'right',c:ok?'#ffce60':'#fff'})};return f})();
   for(let i=0;i<N;i++){const hot=i<on,q=i>=cl;seg(i,hot?(i===on-1?'#fff':hd?(v<.3?'#ff4040':'rgb(255,'+(90+90*i/N|0)+','+(60+30*i/N|0)+')'):ok?(q?'#fff0c4':'#ffc64e'):q?'#ffce60':'rgb('+[70+22*i/N|0,150+50*i/N|0,255].join(',')+')'):q?'rgba(255,206,96,.2)':'rgba(255,255,255,.1)')}seg.end()}
  // 自己ベストとの差：ここまでの分をベストと同じ割合で比べる
  if(S.pace&&G.best>0&&!G.auto&&jd>0){const df=sc-Math.floor(G.best*jd/G.total),tx2='BEST '+(df<0?'−':'+')+Math.abs(df).toLocaleString();if(wide)text(tx2,sx,bot+17,14,{al:'right',c:df<0?'#ff8a7a':'#7fd4ff'});else text(tx2,sx,bot+(small?29:low?13:27),small?12:12.5,{al:'right',c:df<0?'#ff8a7a':'#7fd4ff'})}
@@ -1192,7 +1193,7 @@ async function prepare(s){const r=rt(s.id);
  const hand=s.chart&&Array.isArray(s.chart.notes)?s.chart:null,cu=CUSTOM()[s.id]||{},use=USE();r.custom={};r.off=r.off||{};r.cus={};
  for(let d=0;d<4;d++){
   if(!r.off[d]){let c=null;
-   if(BCH[s.id]){for(let k=0;k<3&&!c;k++)try{if(k)await new Promise(r=>setTimeout(r,400*k));const q=await fetch(BCH[s.id][d]+'?v=281');if(!q.ok)throw 0;const j=await q.json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}if(!c)throw Error('chart')}
+   if(BCH[s.id]){for(let k=0;k<3&&!c;k++)try{if(k)await new Promise(r=>setTimeout(r,400*k));const q=await fetch(BCH[s.id][d]+'?v=282');if(!q.ok)throw 0;const j=await q.json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}if(!c)throw Error('chart')}
    r.off[d]=c||(d===1&&hand?hand:makeChart(s,r.buf,d));r.off[d].builtin=!!c}
   r.cus[d]=cu[d]&&Array.isArray(cu[d].notes)&&cu[d].notes.length?cu[d]:null;
   r.custom[d]=!!(r.cus[d]&&use[s.id+':'+d]==='c');
@@ -1482,6 +1483,8 @@ function calEnd(){const D=CAL.d.slice().sort((a,b)=>a-b);CAL.done=true;clearInte
  if(q>110){$('calR').textContent='叩くタイミングがばらついて、はかれませんでした。もう一度お願いします。';return}
  CAL.v=Math.max(-400,Math.min(400,Math.round(med/5)*5));$('calUse').disabled=CAL.v===S.offset;
  $('calR').innerHTML='<b>'+(CAL.v>0?'+':'')+CAL.v+'ms</b><br>'+(CAL.v===S.offset?'いまの設定でぴったりです。':'いまは '+(S.offset>0?'+':'')+S.offset+'ms です。')}
+// 枠の文字の所を押しても、選択肢を開く
+for(const c of document.querySelectorAll('.chip'))c.addEventListener('click',e=>{const s=c.querySelector('select');if(s&&e.target!==s&&!s.contains(e.target))try{s.showPicker()}catch(x){}});
 $('calOpen').onclick=()=>{modal('optDlg',false);MUS.stop(.2);calReset();modal('calDlg',true);$('calPad').focus({preventScroll:true})};
 const calBye=()=>{calReset();modal('calDlg',false);if(scrNow==='select')selectSong(cur);else if(scrNow==='title')MUS.title()};
 $('calClose').onclick=calBye;$('calPad').addEventListener('pointerdown',e=>{e.preventDefault();calTap(e.timeStamp)});
