@@ -54,6 +54,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7.500 9h9M7.500 12.500h9M7.500 16h5"/></symbol>
+<symbol id="i-rank" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500v1.500A3.500 3.500 0 0 0 7 11M17 6h3.500v1.500A3.500 3.500 0 0 1 17 11M12 15v4M8 20h8"/></symbol>
 <symbol id="i-rec" viewBox="0 0 24 24"><path d="M4 20V12h4.500v8M9.700 20V5h4.600v15M15.500 20V9H20v11M3 20h18"/></symbol>
 <symbol id="i-dan" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800L3.500 9.700l5.900-.9z"/></symbol>
 <symbol id="i-mis" viewBox="0 0 24 24"><path d="M5 21V3.500h13l-3 4.500 3 4.500H5"/></symbol>
@@ -103,7 +104,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">VER 2.5.1</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
+ <div class="ver">VER 2.6.0</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
  <div class="topic"><button class="ib" data-open="newsDlg" aria-label="お知らせ"><svg class="ic"><use href="#i-news"/></svg></button></div>
  <div class="tl-main">
   <div class="logo-wrap"><img class="logo" src="ui/logo_d.webp" alt="BEAPHORIA ビーフォリア"></div>
@@ -117,6 +118,7 @@ p,small,.note{text-wrap:pretty}
   <button class="ib" data-open="danDlg"><svg class="ic"><use href="#i-dan"/></svg>段位認定</button>
   <button class="ib" data-open="skinDlg"><svg class="ic"><use href="#i-skin"/></svg>着せかえ</button>
   <button class="ib" data-open="misDlg"><svg class="ic"><use href="#i-mis"/></svg>ミッション</button>
+  <button class="ib rkon hidden" data-open="rkDlg"><svg class="ic"><use href="#i-rank"/></svg>ランキング</button>
   <button class="ib" data-open="recDlg"><svg class="ic"><use href="#i-rec"/></svg>自分の記録</button>
   <button class="ib" data-open="shareDlg"><svg class="ic"><use href="#i-share"/></svg>共有</button>
  </div>
@@ -260,6 +262,7 @@ p,small,.note{text-wrap:pretty}
    <button class="tab" data-tab="mine">マイ曲</button>
    <button class="tab" id="addOpen">＋ 曲追加</button>
    <button class="tab dn" data-open="danDlg">段位認定</button>
+   <button class="tab rkt" data-open="rkDlg">ランキング</button>
   </div>
   <div class="sel-body" id="selBody">
    <h2 class="vh" id="dTitle" aria-live="polite"></h2>
@@ -281,6 +284,7 @@ p,small,.note{text-wrap:pretty}
  <nav class="bnav">
   <button class="nv" data-go="title"><svg class="ic"><use href="#i-home"/></svg>ホーム</button>
   <button class="nv" data-open="skinDlg"><svg class="ic"><use href="#i-skin"/></svg>着せかえ</button>
+  <button class="nv rkon hidden" data-open="rkDlg"><svg class="ic"><use href="#i-rank"/></svg>ランキング</button>
   <button class="nv" data-open="danDlg"><svg class="ic"><use href="#i-dan"/></svg>段位認定</button>
   <button class="nv" data-open="optDlg"><svg class="ic"><use href="#i-gear"/></svg>設定</button>
  </nav>
@@ -335,7 +339,7 @@ p,small,.note{text-wrap:pretty}
  <div class="rs">
   <header class="rs-h"><span class="rs-j" id="rJk"></span><div class="rs-n"><b id="rTitle"></b><small id="rSub"></small></div><span class="rs-d" id="rDf"></span></header>
   <div class="rs-main">
-   <div class="rs-l"><div class="rs-rank"><i class="ray" aria-hidden="true"></i><span class="wave" id="rWave"></span><b class="rk" id="rRankImg"></b></div><div class="badges"><span class="badge hidden" id="rClear"></span><span class="badge fcb hidden" id="rFull">FULL COMBO</span><span class="badge new hidden" id="rNew">NEW RECORD</span></div></div>
+   <div class="rs-l"><div class="rs-rank"><i class="ray" aria-hidden="true"></i><span class="wave" id="rWave"></span><b class="rk" id="rRankImg"></b></div><div class="badges"><span class="badge hidden" id="rClear"></span><span class="badge fcb hidden" id="rFull">FULL COMBO</span><span class="badge new hidden" id="rNew">NEW RECORD</span></div><div id="rRk"></div></div>
    <div class="rs-panel cut"><div class="rs-score"><small>SCORE</small><b id="rScore"></b><span id="rDiff"></span></div><div class="rs-stats" id="rStats"></div><div class="rs-rt" id="rRate"></div><div class="rs-tb" id="rTab"><button type="button" class="on" data-g="0">ゲージ</button><button type="button" data-g="1">タイミング</button></div><div class="rs-g" id="rGraph"></div><p class="rs-tm" id="rTiming"></p></div>
   </div>
   <div class="rs-btns"><button class="cb cut hidden" id="fixBtn">自動で合わせる</button><button class="cb cut" id="retryBtn">もう一度</button><button class="cb cut hot" id="backBtn">曲選択へ</button></div>
@@ -389,6 +393,14 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 .pad{display:grid;place-items:center;width:100%;min-height:128px;margin-top:12px;background:linear-gradient(180deg,#262a34,#101217);box-shadow:inset 0 3px 0 var(--ac),inset 0 0 0 1px rgba(255,255,255,.18);font:700 16px/1.5 var(--jf);cursor:pointer;touch-action:none;text-align:center}.pad.hit{background:var(--ac);color:#07080c}.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-top:10px}.dots i{height:5px;background:rgba(255,255,255,.14)}.dots i.on{background:var(--ac)}.calr{min-height:4.6em;margin:10px 0 0;text-align:center;font-size:14px;line-height:1.6}.calr b{font:800 28px var(--nf)}
 @media (orientation:landscape) and (max-height:520px){.modal{padding:6px 14px}.mp{width:min(680px,100%);padding:0 18px 10px}.mp h3{margin:0 -18px 8px;padding:9px 20px 7px 22px;font-size:16px}.mbtns{margin:10px -18px -10px;padding:8px 18px 9px;bottom:-10px}textarea.fi{height:100px}
  #pauseDlg .mp{max-width:560px!important}#pauseDlg .mlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pauseDlg .mlist .hot{grid-column:1/-1}#pauseDlg .step{margin-top:12px}.pz{margin-top:0!important}}
+#rkSong{margin-top:12px}#rkSong>b{display:block;margin-bottom:7px;font:800 17px/1.3 var(--jf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rkD button{min-height:36px;flex-basis:54px;padding:0 2px;font:700 12px var(--nf);letter-spacing:.05em}#rkD button.on{background:var(--c);color:#07080c}
+#rkJoin{margin-top:12px;padding:2px 14px 12px;background:rgba(255,255,255,.05);box-shadow:inset 2px 0 0 var(--ac)}#rkJoin .cb{display:block;width:100%;margin-top:10px}
+#rkList{list-style:none;margin:10px 0 0;padding:0}.rkr{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:42px;padding:0 12px 0 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.rkr>i{font:800 17px var(--nf);text-align:center;color:var(--dim)}.rkr.k1>i{color:#ffce60}.rkr.k2>i{color:#dfe6f5}.rkr.k3>i{color:#ff9f6a}.rkr>span{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkr>u{text-decoration:none;font:700 10.5px var(--nf);letter-spacing:.06em;color:var(--dim)}.rkr>u.f{color:#ffce60}.rkr>u.h{color:#ff7d5c}.rkr>b{font:700 17px var(--nf);font-variant-numeric:tabular-nums}
+#rkFr{margin-top:14px;padding:4px 14px 14px;background:rgba(255,255,255,.05);box-shadow:inset 2px 0 0 var(--ac)}.rkt{display:none}@media (min-width:1000px){.rkt{display:block}}
+#rkFr .hot{display:block;width:100%;margin-top:10px}.rkp{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px}.rkp .cb{height:44px}.rkx{border:0;background:none;width:34px;height:40px;margin:0 -10px 0 -4px;color:var(--dim);font:400 18px/1 var(--jf);cursor:pointer}.rkr.x{grid-template-columns:44px minmax(0,1fr) auto auto auto}
+.rkr.me{background:linear-gradient(90deg,rgba(255,230,176,.2),rgba(255,230,176,.04));box-shadow:inset 3px 0 0 var(--ac)}#rkMe .rkr{margin-top:12px;border:0}
+#rRk{text-align:center}@media (orientation:portrait) and (max-height:680px){.rs{gap:6px!important}.rs-rank{height:92px!important}.rs-rank .rk{font-size:86px}.rs-g svg{height:34px}.rs-panel{padding-top:8px!important;padding-bottom:6px!important}.rs-tm:empty{display:none}.rs-j{width:44px!important;height:44px!important}}@media (orientation:portrait) and (max-height:590px){.rs-g svg{height:18px}.rs-g p{display:none}.rs-tb button{height:24px}.rs-rank{height:78px!important}.rs-rank .rk{font-size:72px}}.rkln{border:0;background:none;padding:4px 0;font:700 13px var(--jf);color:var(--ac);cursor:pointer}.rkln b{font:800 19px var(--nf)}
 .pz{margin:8px 0 0;text-align:center;font-size:14px;line-height:1.7}.pz b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pz span{font-size:13px;color:var(--dim)}
 .prmap{margin-top:10px}.prmap svg{display:block;width:100%;height:70px;background:#07080b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .seg{display:flex;gap:5px;flex-wrap:wrap}.seg button{flex:1 1 60px;min-height:42px;border:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:700 13.5px var(--jf);color:var(--ink);cursor:pointer}.seg button.on{background:var(--ac);color:#07080c}#prQuick{margin-top:6px}
@@ -456,7 +468,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp cut">
  <h3>お知らせ<small>NEWS</small></h3>
- <div class="news"><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>ゲーム名の表記を、ロゴと同じ「BEAPHORIA」にそろえた</li><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
+ <div class="news"><h4>Ver. 2.6<small>2027.1.1</small></h4><ul><li>「友だちランキング」を追加。自分の記録をリンクで送ると、開いた友だちのランキングに載る。登録はいらない</li><li>URLを、ゲーム名と同じつづりに変更</li></ul><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>ゲーム名の表記を、ロゴと同じ「BEAPHORIA」にそろえた</li><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
  <h4>Ver. 2.0<small>2026.12.31</small></h4><ul><li>見た目を全部作り直し。背景と叩いた光が立体的に</li><li>着せかえを21種に。背景・ノーツ・鍵盤・光がまとめて変わる</li><li>スペースキーで叩く、赤い横線のノーツを追加</li><li>効果音を全部作り直し</li><li>結果画面に、前のベストとの差を表示</li></ul>
  <h4>Ver. 1.3<small>2026.12.31</small></h4><ul><li>曲選択を、カードが横に並ぶ形に一新</li><li>難易度を変えると、カードの色とレベルも変わる</li><li>試聴している曲の拍に合わせて画面が光る</li><li>曲名・レベル・スコアで並べ替え</li></ul><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>大きな画面では、文字やボタンも大きく表示</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
@@ -495,6 +507,19 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
  <div class="mbtns"><button class="cb cut" id="shCopy">コピー</button><button class="cb cut" data-close="shareDlg">閉じる</button></div>
 </div></div>
 
+<div class="modal hidden" id="rkDlg" role="dialog" aria-label="ランキング"><div class="mp cut">
+ <h3>ランキング<small>RANKING</small></h3>
+ <div class="seg" id="rkSeg"><button type="button" data-v="top">この譜面</button><button type="button" data-v="all">総合</button></div>
+ <div id="rkSong"><b id="rkT"></b><div class="seg" id="rkD"><button type="button" data-d="0">EASY</button><button type="button" data-d="1">NORMAL</button><button type="button" data-d="2">HARD</button><button type="button" data-d="3">EXPERT</button></div></div>
+ <div id="rkJoin" class="hidden"><label for="rkName">ランキングに出す名前（12文字まで）</label><input class="fi" id="rkName" maxlength="12" placeholder="PLAYER" autocomplete="off"><p class="note">名前とスコアは、だれでも見られます。本名は書かないでください。参加したあとに出したスコアが載ります。</p><button type="button" class="cb cut hot" id="rkGo">参加する</button><p class="amsg" id="rkMsg" role="status"></p></div>
+ <div id="rkMe"></div><ol id="rkList" aria-live="polite"></ol><p class="note" id="rkNote"></p>
+ <div id="rkFr" class="hidden"><p class="note">自分の記録をリンクで送ると、開いた友だちのランキングに載ります。友だちからもらったリンクを開くと、ここに並びます。</p>
+  <label for="rkFn">自分の名前（12文字まで）</label><input class="fi" id="rkFn" maxlength="12" placeholder="PLAYER" autocomplete="off">
+  <button type="button" class="cb cut hot" id="rkTx">自分の記録を送る</button>
+  <label for="rkPs">もらったリンクを貼って追加</label><div class="rkp"><input class="fi" id="rkPs" placeholder="https://…" autocomplete="off" inputmode="url"><button type="button" class="cb cut" id="rkAd">追加</button></div></div>
+ <div class="mbtns"><button class="cb cut" data-close="rkDlg">閉じる</button></div>
+</div></div>
+
 <div class="modal hidden" id="pauseDlg" role="dialog" aria-label="一時停止"><div class="mp cut" style="max-width:380px">
  <h3>一時停止<small>PAUSE</small></h3>
  <p class="pz"><b id="pzName"></b><span id="pzInfo"></span></p>
@@ -530,7 +555,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 
 <div class="modal hidden" id="moreDlg" role="dialog" aria-label="そのほかの操作"><div class="mp cut">
  <h3>この曲の操作<small>MORE</small></h3>
- <div class="mlist"><button id="useBtn" disabled><span>譜面：公式</span><small>公式の譜面と、自分で保存した譜面を切り替える</small></button>
+ <div class="mlist"><button id="rkMore">ランキング<small>友だちとスコアをくらべる</small></button><button id="useBtn" disabled><span>譜面：公式</span><small>公式の譜面と、自分で保存した譜面を切り替える</small></button>
   <button id="editBtn">譜面エディタを開く<small>この曲の譜面を自分で作る・直す</small></button>
   <button id="jsonBtn">譜面データ（JSON）<small>コピーして保管したり、ほかの端末へ移したりする</small></button>
   <button id="delBtn" disabled>曲を削除<small>自分で追加した曲だけ削除できます</small></button></div>
@@ -554,14 +579,15 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 <div id="wipe" aria-hidden="true"><i></i><i></i><b></b></div>
 <div id="toast" role="status"></div>
 
-<script src="touch.js?v=250"></script>
-<script src="charts/meta.js?v=250"></script>
-<script src="sync.js?v=250"></script>
-<script src="se.js?v=250"></script>
-<script src="hit.js?v=250"></script>
-<script src="auto.js?v=250"></script>
-<script src="themes.js?v=250"></script>
-<script src="stage-gl.js?v=250"></script>
+<script src="touch.js?v=260"></script>
+<script src="rank.js?v=260"></script>
+<script src="charts/meta.js?v=260"></script>
+<script src="sync.js?v=260"></script>
+<script src="se.js?v=260"></script>
+<script src="hit.js?v=260"></script>
+<script src="auto.js?v=260"></script>
+<script src="themes.js?v=260"></script>
+<script src="stage-gl.js?v=260"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1151,7 +1177,7 @@ async function prepare(s){const r=rt(s.id);
  const hand=s.chart&&Array.isArray(s.chart.notes)?s.chart:null,cu=CUSTOM()[s.id]||{},use=USE();r.custom={};r.off=r.off||{};r.cus={};
  for(let d=0;d<4;d++){
   if(!r.off[d]){let c=null;
-   if(BCH[s.id]){for(let k=0;k<3&&!c;k++)try{if(k)await new Promise(r=>setTimeout(r,400*k));const q=await fetch(BCH[s.id][d]+'?v=250');if(!q.ok)throw 0;const j=await q.json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}if(!c)throw Error('chart')}
+   if(BCH[s.id]){for(let k=0;k<3&&!c;k++)try{if(k)await new Promise(r=>setTimeout(r,400*k));const q=await fetch(BCH[s.id][d]+'?v=260');if(!q.ok)throw 0;const j=await q.json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}if(!c)throw Error('chart')}
    r.off[d]=c||(d===1&&hand?hand:makeChart(s,r.buf,d));r.off[d].builtin=!!c}
   r.cus[d]=cu[d]&&Array.isArray(cu[d].notes)&&cu[d].notes.length?cu[d]:null;
   r.custom[d]=!!(r.cus[d]&&use[s.id+':'+d]==='c');
@@ -1307,6 +1333,7 @@ const FXC=[['着せかえに合わせる',['255,255,255'],0],['サクラ',['255,
 const fxCol=l=>{const c=(FXC[S.fxc|0]||FXC[0])[1];return c[l%c.length]};
 function renderPlate(){const v=rating(),k=danTop();const h='<span>RATING</span>'+rtHTML(v)+(k>=0?'<i style="--k:'+danCol(k)+'">'+DANS[k].n+'</i>':'');$('plate').innerHTML='<small>'+esc(S.name||'PLAYER')+'</small>'+h;$('selRt').innerHTML=h}
 function renderExtra(id){
+ if(id==='rkDlg')rkOpen();
  if(id==='danDlg')$('danList').innerHTML=DANS.map((d,i)=>{const r=DAN[i];return'<button type="button" data-c="'+i+'" class="'+(r&&r.ok?'ok':'')+'" style="--k:'+danCol(i)+'"><b>'+d.n+'</b><span>'+d.l.map(([s,x])=>'<i style="--c:'+DCOL[x]+'">'+esc(songs.find(q=>q.id===s).title)+' <u>'+META[s].levels[x]+'</u></i>').join('')+'</span><em>'+(r&&r.ok?'合格<small>'+r.rate.toFixed(2)+'%</small>':'挑戦')+'</em></button>'}).join('');
  if(id==='recDlg'){const L=bestList();$('nameIn').value=S.name||'';{const R=rateList().slice(0,10);$('rtBox').innerHTML='<div class="rtb"><small>RATING</small>'+rtHTML(rating())+'</div><p class="note">高いほうから10譜面の平均です。レベルの高い曲で良いスコアを出すと上がります。</p>'+(R.length?'<ol>'+R.map(x=>'<li><span style="color:'+DCOL[x.d]+'">'+DIFFS[x.d]+' '+x.lv+'</span><b>'+esc(x.s?x.s.title:'削除した曲')+'</b><u>'+x.r.toFixed(2)+'</u></li>').join('')+'</ol>':'')}$('recSum').innerHTML='<span>遊んだ記録 '+L.length+'　クリア '+L.filter(b=>b.clear||b.full).length+'　フルコンボ '+L.filter(b=>b.full).length+'</span>';
   $('recList').innerHTML=songs.map(s=>'<div class="rec"><b>'+esc(s.title)+'</b><div>'+DIFFS.map((n,d)=>{const b=BEST[s.id+':'+d];return'<span class="'+(b?b.full?'f':'':'n')+'" style="--c:'+DCOL[d]+'"><i>'+(b?b.rank:'–')+'</i>'+(b?String(b.score).padStart(7,'0'):n)+'</span>'}).join('')+'</div></div>').join('')}
@@ -1317,7 +1344,49 @@ $('skList').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==S
 $('skinGo').onclick=()=>{modal('optDlg',false);renderExtra('skinDlg');modal('skinDlg',true)};
 document.querySelector('.otab').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of document.querySelectorAll('.otab button'))x.classList.toggle('on',x===b);for(const x of document.querySelectorAll('.opn'))x.classList.toggle('hidden',x.dataset.p!==b.dataset.p)};
 $('danList').onclick=e=>{const b=e.target.closest('button');if(b){sfx('ok');danStart(+b.dataset.c)}};
-$('nameIn').oninput=e=>{S.name=e.target.value.trim().slice(0,12);saveS();renderPlate()};
+$('nameIn').oninput=e=>{S.name=e.target.value.trim().slice(0,12);saveS();renderPlate()};$('nameIn').onchange=()=>RKG.rename(S.name||'PLAYER').catch(e=>{if(e.s===422)toast('この名前はランキングでは使えません')});
+// ---------- ネットのランキング（rank.js） ----------
+const RKG=window.BephRank||{ready:false,joined:()=>false,rename:async()=>{}};let rkMode='top',rkB=['s1',1],rkTok=0;
+document.querySelectorAll('.rkon').forEach(x=>x.classList.remove('hidden'));
+const LMP={f:'FULL COMBO',h:'HARD',c:'CLEAR',e:'EASY'},rkRow=(r,v)=>'<'+(r.li?'li':'div')+' class="rkr'+(r.k<4?' k'+r.k:'')+(r.me?' me':'')+'"><i>'+r.k+'</i><span>'+esc(r.n)+'</span><u class="'+(r.l||'')+'">'+(LMP[r.l]||'')+'</u><b>'+(v?r.v.toFixed(2):String(r.s).padStart(7,'0'))+'</b></'+(r.li?'li':'div')+'>';
+function rkOpen(m){const s=song();rkB=BCH[s.id]?[s.id,diff]:rkB;rkMode=m||'top';$('rkName').value=S.name||'';$('rkMsg').textContent='';rkDraw()}
+async function rkDraw(){const tok=++rkTok,all=rkMode==='all',s=songs.find(x=>x.id===rkB[0]);$('rkJoin').classList.toggle('hidden',!RKG.ready||RKG.joined());$('rkFr').classList.toggle('hidden',RKG.ready);$('rkSong').classList.toggle('hidden',all);$('rkT').textContent=s?s.title:'';
+ for(const b of $('rkSeg').children)b.classList.toggle('on',b.dataset.v===rkMode);for(const b of $('rkD').children){b.classList.toggle('on',+b.dataset.d===rkB[1]);b.style.setProperty('--c',DCOL[b.dataset.d])}
+ $('rkMe').innerHTML='';$('rkList').innerHTML='';const N=$('rkNote');if(!RKG.ready){frDraw(all);return}N.textContent='読み込み中…';
+ try{if(RKG.pending())await RKG.flush(S.name||'PLAYER').catch(()=>{});if(tok!==rkTok)return;const j=all?await RKG.all():await RKG.top(rkB[0]+'_'+rkB[1]);if(tok!==rkTok)return;
+  if(j.me)$('rkMe').innerHTML=rkRow({...j.me,n:S.name||'PLAYER',me:1},all);$('rkList').innerHTML=j.top.map(r=>rkRow({...r,li:1},all)).join('');
+  N.innerHTML=(j.n?j.n.toLocaleString()+'人が参加中。'+(j.n>50?'上位50人を表示しています。':''):'まだだれも載っていません。最初の1人になれます。')+(all?'<br>総合は、譜面ごとの値（レベルとスコアで決まる）の、高いほうから10個の平均です。':'')+(RKG.joined()?'<br><button type="button" class="lk" id="rkBye">参加をやめて、自分の記録を消す</button>':'');
+ }catch(e){if(tok===rkTok)N.innerHTML='ランキングにつながりませんでした。<button type="button" class="lk" id="rkRe">もう一度</button>'}}
+$('rkSeg').onclick=e=>{const b=e.target.closest('button');if(b){rkMode=b.dataset.v;rkDraw()}};$('rkD').onclick=e=>{const b=e.target.closest('button');if(b){rkB=[rkB[0],+b.dataset.d];rkDraw()}};
+$('rkGo').onclick=async()=>{const b=$('rkGo'),n=$('rkName').value.trim().slice(0,12)||'PLAYER';b.disabled=true;$('rkMsg').textContent='';try{await RKG.join(n);S.name=n==='PLAYER'?S.name:n;saveS();renderPlate();toast('ランキングに参加しました');rkDraw()}catch(e){$('rkMsg').textContent=e.s===422?'この名前は使えません。別の名前にしてください':e.s===429?'少し待ってから、もう一度押してください':'つながりませんでした。あとでもう一度押してください'}b.disabled=false};
+let rkDel=0;$('rkNote').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='rkRe')return rkDraw();if(Date.now()-rkDel>5000){rkDel=Date.now();b.textContent='本当に消しますか？ もう一度押すと消えます';return}rkDel=0;try{await RKG.leave();toast('ランキングの記録を消しました');rkDraw()}catch(x){toast('つながりませんでした')}};
+// ---------- 友だちランキング：サーバーなしで、記録をリンクに入れて送りあう ----------
+const FKEY=[1,2,3,4,5].flatMap(s=>[0,1,2,3].map(d=>'s'+s+':'+d));let FR=LS('bephoria-friends',{}),FID=LS('bephoria-fid','');
+if(!/^[0-9a-f]{8}$/.test(FID)){FID=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');LSset('bephoria-fid',FID)}
+const frName=v=>[...String(v||'').replace(/[\p{C}\p{Zl}\p{Zp}]+/gu,'').trim()].slice(0,12).join('')||'PLAYER';
+// 形：1|id|名前|譜面20個ぶんの「スコア(36進数)＋ランプ」。文字化けしないよう base64url にする
+const frPack=()=>{const x='1|'+FID+'|'+frName(S.name).replace(/\|/g,'/')+'|'+FKEY.map(k=>{const b=BEST[k];return b&&b.score>0?b.score.toString(36)+(lampOf(k.slice(0,2),+k.slice(3))||'-').toUpperCase():''}).join('.');return btoa(String.fromCharCode(...new TextEncoder().encode(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+function frRead(v){try{const m=/(?:#|&)f=([\w-]{20,900})/.exec(String(v))||/^([\w-]{20,900})$/.exec(String(v).trim());if(!m)return null;const x=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split('|');if(x.length!==4||x[0]!=='1'||!/^[0-9a-f]{8}$/.test(x[1]))return null;const q=x[3].split('.');if(q.length!==20)return null;const b={};q.forEach((y,i)=>{const z=/^([0-9a-z]{1,4})([ECHF-])$/.exec(y);if(z){const s=parseInt(z[1],36);if(s>0&&s<=1e6)b[FKEY[i]]=[s,z[2]==='-'?'':z[2].toLowerCase()]}});return{id:x[1],n:frName(x[2]),b}}catch(e){return null}}
+function frAdd(v){const f=frRead(v);if(!f)return'リンクが正しくないようです。もう一度コピーしてください';if(f.id===FID)return'これは自分の記録のリンクです';if(!FR[f.id]&&Object.keys(FR).length>=100)return'友だちは100人までです';FR[f.id]={n:f.n,b:f.b,at:Date.now()};LSset('bephoria-friends',FR);return''}
+const frRate=g=>Math.round(FKEY.map(k=>{const v=g(k);return v?rateOf(META[k.slice(0,2)].levels[+k.slice(3)],v):0}).sort((a,b)=>b-a).slice(0,10).reduce((a,b)=>a+b,0)*10)/100;
+function frRows(all){const k=rkB[0]+':'+rkB[1],me=BEST[k],L=[];if(all){const v=frRate(x=>BEST[x]&&BEST[x].score);if(v>0)L.push({me:1,n:frName(S.name),v})}else if(me)L.push({me:1,n:frName(S.name),s:me.score,l:lampOf(...rkB)||''});
+ for(const[id,f]of Object.entries(FR)){if(all)L.push({id,n:f.n,v:frRate(x=>f.b[x]&&f.b[x][0])});else if(f.b[k])L.push({id,n:f.n,s:f.b[k][0],l:f.b[k][1]})}
+ L.sort((a,b)=>all?b.v-a.v:b.s-a.s);const g=x=>all?x.v:x.s;L.forEach((x,i)=>x.k=i&&g(L[i-1])===g(x)?L[i-1].k:i+1);return L}
+function frDraw(all){const L=frRows(all),n=Object.keys(FR).length;if(document.activeElement!==$('rkFn'))$('rkFn').value=S.name||'';$('rkList').innerHTML=L.map(x=>{const h=rkRow({...x,li:1},all);return all&&x.id?h.replace('class="rkr','class="x rkr').replace('</li>','<button type="button" class="rkx" data-id="'+x.id+'" aria-label="'+esc(x.n)+'を消す">×</button></li>'):h}).join('');
+ $('rkNote').innerHTML=(n?'友だち '+n+'人。記録は、リンクを送りあうと新しくなります。':'まだ友だちがいません。')+(all?'<br>総合は、譜面ごとの値（レベルとスコアで決まる）の、高いほうから10個の平均です。':'')}
+$('rkFn').onchange=e=>{S.name=e.target.value.trim().slice(0,12);saveS();renderPlate();rkDraw()};
+$('rkTx').onclick=async()=>{const url=location.origin+location.pathname.replace(/index\.html$/,'')+'#f='+frPack(),text=frName(S.name)+'のBEAPHORIAの記録です。開くと、友だちランキングに載ります。';if(touchUI&&navigator.share)try{await navigator.share({title:'BEAPHORIA',text,url});return}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);toast('リンクをコピーしました。友だちに送ってください')}catch(e){$('rkPs').value=url;$('rkPs').select();toast('下の欄のリンクをコピーしてください')}};
+$('rkAd').onclick=()=>{const v=$('rkPs').value,e=v.trim()?frAdd(v):'もらったリンクを貼ってください';toast(e||'友だちの記録を追加しました');if(!e){$('rkPs').value='';rkDraw()}};
+$('rkList').onclick=e=>{const b=e.target.closest('.rkx');if(!b)return;if(!b.dataset.q){b.dataset.q=1;b.textContent='消す';b.style.color='#ff8fae';b.style.fontSize='13px';setTimeout(()=>{if(b.isConnected){delete b.dataset.q;b.textContent='×';b.style.color=b.style.fontSize=''}},4000);return}delete FR[b.dataset.id];LSset('bephoria-friends',FR);rkDraw()};
+// 友だちのリンクで開いたとき
+function frHash(){if(!/^#f=/.test(location.hash))return;const e=frAdd(location.hash),f=frRead(location.hash);history.replaceState(null,'',location.pathname+location.search);if(e){toast(e);return}toast('「'+f.n+'」の記録を追加しました');if(!(G&&!G.over)){const k=Object.keys(f.b)[0];if(k&&!f.b[rkB[0]+':'+rkB[1]])rkB=[k.slice(0,2),+k.slice(3)];rkMode='top';$('rkName').value=S.name||'';rkDraw();modal('rkDlg',true)}}
+addEventListener('hashchange',frHash);setTimeout(frHash,0);
+// 曲が終わったとき：公式の譜面を、オートなし・元の速さで最後まで弾いた記録だけを送る
+async function rkSend(m,sc,lamp){const el=$('rRk');if(!RKG.ready){el.innerHTML='';if(BCH[m.id]&&last.chart.builtin){rkB=[m.id,m.diff];const L=frRows(false),k=L.findIndex(x=>x.me)+1;el.innerHTML='<button type="button" class="rkln">'+(L.length>1&&k?'友だちの中で <b>'+k+'</b> 位 / '+L.length+'人 ›':'友だちと競う ›')+'</button>'}return}const b=m.id+'_'+m.diff;let c=null;try{c=await RKG.board(b)}catch(e){}if(!c||!last.chart.builtin||c[0]!==G.total||G.opt.dan){el.innerHTML='';return}
+ rkB=[m.id,m.diff];const g=G;if(!RKG.joined()){el.innerHTML='<button type="button" class="rkln">ランキングに参加する ›</button>';return}
+ el.innerHTML='<span class="rkln">ランキングに送信中…</span>';try{await RKG.add({b,c:[g.cnt.P,g.cnt.G,g.cnt.O,g.cnt.M],m:g.max,s:sc,l:lamp});await RKG.flush(S.name||'PLAYER',b).catch(e=>{throw e});const j=await RKG.top(b);if(G!==g)return;el.innerHTML=j.me?'<button type="button" class="rkln">この譜面のランキング <b>'+j.me.k+'</b> 位 / '+j.n.toLocaleString()+'人 ›</button>':''}catch(e){if(G===g)el.innerHTML='<span class="rkln">ランキングに送れませんでした。次に遊んだときに送り直します</span>'}}
+$('rkMore').onclick=()=>{modal('moreDlg',false);rkOpen();modal('rkDlg',true)};
+$('rRk').onclick=e=>{if(e.target.closest('button')){const k=rkB;rkOpen();rkB=k;rkDraw();modal('rkDlg',true)}};
 $('fxList').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){S.fxc=+b.dataset.i;saveS();renderExtra('skinDlg')}};
 $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('shTx').value);toast('コピーしました')}catch(e){$('shTx').select();toast('選択しました。長押しか Ctrl+C でコピーできます')}};
 
@@ -1442,6 +1511,7 @@ function finish(quit){
  {const e=$('rDiff');e.textContent=pd==null?'':'ベストとの差 '+(pd>0?'+':pd<0?'−':'±')+Math.abs(pd).toLocaleString();e.classList.toggle('up',pd>0)}
  $('rScore').innerHTML=dg(String(sc).padStart(7,'0'));
  {const v=rating(),up=Math.round((v-rt0)*100)/100,one=m.id!=null&&!G.auto&&!prac?rateOf(m.lv||0,sc):0;$('rRate').innerHTML=one?'<span>この譜面 <b>'+one.toFixed(2)+'</b></span><span>RATING '+rtHTML(v)+(up>0?'<i>+'+up.toFixed(2)+'</i>':'')+'</span>':''}
+ $('rRk').innerHTML='';if(m.id!=null&&!G.auto&&!prac)rkSend(m,sc,clear?full&&!G.dead?'f':['','e','c','h'][gw]:'');
  $('rNew').classList.toggle('hidden',!rec);$('rFull').classList.toggle('hidden',!full);
  $('rStats').innerHTML=[['PERFECT+',G.pp,'#ffce60'],['PERFECT',G.cnt.P-G.pp,'#ffe9b0'],['GREAT',G.cnt.G,'#6fc8ff'],['GOOD',G.cnt.O,'#86e08f'],['MISS',G.cnt.M,'#ff6478'],['MAX COMBO',G.max,'#9ba1af'],['FAST/SLOW',G.fast+' / '+G.slow,'#9ba1af'],['RATE',rate.toFixed(2)+'%','#9ba1af']]
   .map(([a,b,c])=>'<div><span style="color:'+c+'">'+a+'</span><b>'+b+'</b></div>').join('');
