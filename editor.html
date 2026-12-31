@@ -122,12 +122,12 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="lintClose">閉じる</button></div>
 </div></div>
 <div id="toast" role="status"></div>
-<script src="touch.js?v=230"></script>
-<script src="charts/meta.js?v=230"></script>
-<script src="sync.js?v=230"></script>
-<script src="se.js?v=230"></script>
-<script src="hit.js?v=230"></script>
-<script src="auto.js?v=230"></script>
+<script src="touch.js?v=240"></script>
+<script src="charts/meta.js?v=240"></script>
+<script src="sync.js?v=240"></script>
+<script src="se.js?v=240"></script>
+<script src="hit.js?v=240"></script>
+<script src="auto.js?v=240"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -174,7 +174,7 @@ function loadChart(){const d=+$('diffSel').value,all=LS('bephoria-charts',{}),c=
  prevB=+$('bpm').value;prevO=+$('ofs').value;updInfo();
  $('saved').textContent=dirty?'（前回の続き・未保存）':c&&c.notes&&c.notes.length?'（保存済み）':'（未保存：ゲームでは公式の譜面）';
  if(!dirty&&!(c&&c.notes&&c.notes.length)&&key()&&BCH[key()]&&BCH[key()][d]){const k0=key();
-  fetch(BCH[k0][d]+'?v=230').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
+  fetch(BCH[k0][d]+'?v=240').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
    notes=norm(j.notes.map(n=>({t:Math.max(0,+n.t+sh),lane:n.lane|0,len:+n.len||0})));if(j.bpm){$('bpm').value=j.bpm;prevB=+j.bpm}if(j.ofs!=null){$('ofs').value=Math.round((+j.ofs+sh)*1000);prevO=+$('ofs').value}updInfo();draw();$('saved').textContent='（公式の譜面。直して保存すると自作の譜面になります）'}).catch(()=>{})}}
 // ---- 続きの自動保存（編集するたびにこのブラウザへ） ----
 let draftT=0,prevB=120,prevO=0;
@@ -217,10 +217,10 @@ function metro(){if(!playing||!$('metro').checked){metroK=null;return}const c=ac
  for(;;metroK++){const T=o+metroK*b;if(T>ahead||T>dur())break;if(T<0)continue;metroUpTo=T;const w=songAt(T);if(w<c.currentTime-.005)continue;
   const os=c.createOscillator(),v=c.createGain(),acc=((metroK%4)+4)%4===0;os.frequency.value=acc?1760:1180;os.type='square';
   v.gain.setValueAtTime(0,w);v.gain.linearRampToValueAtTime(acc?.22:.14,w+.002);v.gain.exponentialRampToValueAtTime(.001,w+.05);
-  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4000;os.connect(lp);lp.connect(v);v.connect(c.destination);os.start(w);os.stop(w+.06);metroOsc.push(os);if(metroOsc.length>64)metroOsc.shift()}}
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4000;os.connect(lp);lp.connect(v);v.connect(BephAudio.out(c));os.start(w);os.stop(w+.06);metroOsc.push(os);if(metroOsc.length>64)metroOsc.shift()}}
 // 再生は1秒前から始める（曲の頭なら1秒の無音のあとに始まる）
 const PRE=1;
-function play(){if(!buf)return;const c=ac(),r=+$('rate').value,src=c.createBufferSource();src.buffer=buf;src.playbackRate.value=r;src.connect(c.destination);
+function play(){if(!buf)return;const c=ac(),r=+$('rate').value,src=c.createBufferSource();src.buffer=buf;src.playbackRate.value=r;{const mv=c.createGain();mv.gain.value=.8*BephAudio.gain(buf);src.connect(mv);mv.connect(BephAudio.out(c))}
  const from=curT-PRE,at=c.currentTime+.05;if(from<0)src.start(at-from/r,0);else src.start(at,from);playing={src,at,from,r};lastClk=from;metroK=null;metroUpTo=-1;noteUpTo=from;$('playBtn').textContent='■ 停止';src.onended=()=>{if(playing&&playing.src===src)stop()};requestAnimationFrame(tick)}
 function stop(){if(!playing)return;setTimeout(rememberPos,0);try{playing.src.stop()}catch(e){}for(const o of metroOsc)try{o.stop()}catch(e){}metroOsc=[];curT=Math.max(0,Math.min(dur(),nowT()));playing=null;
  if(mark!=null&&$('markBack').checked)curT=mark;$('playBtn').textContent='▶ 再生';held.clear();draw()}
@@ -232,7 +232,7 @@ const nowT=()=>playing?playing.from+(actx.currentTime-playing.at-lat()-edOfs/100
 function setEdOfs(v){edOfs=Math.max(-500,Math.min(500,Math.round(v)));LSset('bephoria-editor-ofs',edOfs);$('eoV').textContent=(edOfs>0?'+':'')+edOfs+'ms'}
 // ノーツ音はゲームのオプションで選んだ種類・大きさを使う
 let HB=null;function click(when){const c=ac(),st=LS('beatlanes-settings',{});if(!HB||HB.type!==(st.hitType||'h_tap')){HB=makeHit(c,st.hitType||'h_tap');HB.type=st.hitType||'h_tap';if(HB.type.startsWith('h_')&&!BephAudio.get(HB.type)){const b=HB;HB=null;const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(when||0);return}}
- const s=c.createBufferSource(),v=c.createGain();s.buffer=HB;v.gain.value=st.hitVol!=null?Math.max(.15,st.hitVol):.8;s.connect(v);v.connect(c.destination);s.start(when||0);if(when){metroOsc.push(s);if(metroOsc.length>96)metroOsc.shift()}}
+ const s=BephAudio.play(c,HB,st.hitVol!=null?Math.max(.15,st.hitVol):.8,when||0,1,'hit');if(when){metroOsc.push(s);if(metroOsc.length>96)metroOsc.shift()}}
 function tick(){if(!playing)return;const t=nowT();metro();
  noteClicks();
  curT=t;draw();requestAnimationFrame(tick)}
