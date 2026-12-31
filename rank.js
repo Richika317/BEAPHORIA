@@ -4,7 +4,7 @@ window.BephRank=(()=>{const URL_=window.BEPH_RANK_URL||'',KEY='bephoria-rank',B=
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}},hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),wait=ms=>new Promise(r=>setTimeout(r,ms));
  const id=async()=>D.k?hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('beaphoria:'+D.k))).slice(0,20):'';
  const call=async(path,body)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);try{const r=await fetch(URL_+path,{method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,signal:a.signal,cache:'no-store',credentials:'omit',referrerPolicy:'origin'}),j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(j.e||'http');e.s=r.status;throw e}return j}finally{clearTimeout(t)}};
- const boards=async()=>C||(C=await(await fetch('charts/rank.json?v=280')).json());
+ const boards=async()=>C||(C=await(await fetch('charts/rank.json?v=281')).json());
  B.joined=()=>B.ready&&!!D.on;
  B.board=async b=>(await boards())[b]||null;
  B.top=async b=>call('/top?b='+encodeURIComponent(b)+'&p='+await id());
