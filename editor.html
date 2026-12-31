@@ -65,7 +65,10 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(
  header{max-height:62%;overflow-y:auto}body.help #side{display:block;position:absolute;inset:0;width:auto;z-index:5;font-size:13px;border:0}body.help #cv{visibility:hidden}
  footer{gap:4px 6px;padding:4px 8px 6px}footer .nav{flex:1 1 60%;flex-wrap:nowrap}footer .nav input[type=number]{width:46px;min-height:40px;text-align:center;padding:0}footer .nav button{flex:1 0 auto;min-height:40px;padding:0 4px;font-size:12.5px}footer #backBtn{min-height:40px;padding:0 8px;font-size:12.5px}#seek{order:-2;flex:1 0 55%;height:30px}#time{order:-1;width:118px;font-size:12px}#seek+#time{margin:0}
  #toast{bottom:104px}}
-@media (max-height:560px) and (orientation:landscape){#mbar{flex:1 1 52%;padding:4px 3px 4px 8px}#mtab{flex:1 1 40%;padding:4px 8px 4px 3px;align-items:center}#mbar button,#mtab button{min-height:36px}footer{flex-wrap:nowrap}footer .nav{flex:none}footer .nav button{padding:0 9px}#seek{order:0;flex:1 1 60px}header[data-t] .grp[data-g]{flex:1 1 auto;border-top:0;padding:4px 8px}#time{order:0;width:112px}#toast{bottom:58px}}
+#barIn{min-width:38px}
+@media (max-width:360px){#mbar{gap:3px;padding:6px 5px}#mbar button{font-size:11.5px;padding:0;letter-spacing:-.03em;white-space:nowrap}footer{gap:4px;padding:4px 5px 6px}footer .nav{gap:3px}footer .nav button,footer #backBtn{padding:0 3px!important;font-size:11px;letter-spacing:-.03em}#barIn{min-width:0;width:30px!important}}
+@media (max-width:640px) and (orientation:landscape){#mbar button,#mtab button{font-size:11.5px!important;letter-spacing:-.03em}}
+@media (max-height:560px) and (orientation:landscape){#mbar{flex:1 1 52%;padding:4px 3px 4px 8px}#mtab{flex:1 1 40%;padding:4px 8px 4px 3px;align-items:center}#mbar button,#mtab button{min-height:36px}#mbar button{padding:0 1px;white-space:nowrap}footer{flex-wrap:nowrap}footer .nav{flex:none}footer .nav button{padding:0 9px}#seek{order:0;flex:1 1 60px}header[data-t] .grp[data-g]{flex:1 1 auto;border-top:0;padding:4px 8px}#time{order:0;width:112px}#toast{bottom:58px}}
 </style>
 </head>
 <body>
@@ -134,12 +137,12 @@ input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="lintClose">閉じる</button></div>
 </div></div>
 <div id="toast" role="status"></div>
-<script src="touch.js?v=282"></script>
-<script src="charts/meta.js?v=282"></script>
-<script src="sync.js?v=282"></script>
-<script src="se.js?v=282"></script>
-<script src="hit.js?v=282"></script>
-<script src="auto.js?v=282"></script>
+<script src="touch.js?v=283"></script>
+<script src="charts/meta.js?v=283"></script>
+<script src="sync.js?v=283"></script>
+<script src="se.js?v=283"></script>
+<script src="hit.js?v=283"></script>
+<script src="auto.js?v=283"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -186,7 +189,7 @@ function loadChart(){flushDraft();const d=+$('diffSel').value,all=LS('bephoria-c
  prevB=+$('bpm').value;prevO=+$('ofs').value;updInfo();
  $('saved').textContent=dirty?'（前回の続き・未保存）':c&&c.notes&&c.notes.length?'（保存済み）':'（未保存：ゲームでは公式の譜面）';
  if(!dirty&&!(c&&c.notes&&c.notes.length)&&key()&&BCH[key()]&&BCH[key()][d]){const k0=key();
-  fetch(BCH[k0][d]+'?v=282').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
+  fetch(BCH[k0][d]+'?v=283').then(r=>r.json()).then(j=>{if(key()!==k0||+$('diffSel').value!==d||notes.length||dirty||!Array.isArray(j.notes))return;
    notes=norm(j.notes.map(n=>({t:Math.max(0,+n.t+sh),lane:n.lane|0,len:+n.len||0})));if(j.bpm){$('bpm').value=j.bpm;prevB=+j.bpm}if(j.ofs!=null){$('ofs').value=Math.round((+j.ofs+sh)*1000);prevO=+$('ofs').value}updInfo();draw();$('saved').textContent='（公式の譜面。直して保存すると自作の譜面になります）'}).catch(()=>{})}}
 // ---- 続きの自動保存（編集するたびにこのブラウザへ） ----
 let draftT=0,prevB=120,prevO=0;
