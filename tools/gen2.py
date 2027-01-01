@@ -56,7 +56,7 @@ def settle(X,P,d,slots,excl):
         done=[]
         for b in range(nb):
             c=cur[b]
-            if len(c)<2 or(d>=1 and b%8==(X['k']+7)%8):done.append(tuple(sorted(c)));continue      # 8小節の締めは変化を残す
+            if len(c)<2 or(d>=1 and gen.phrase(X)[b]==7):done.append(tuple(sorted(c)));continue      # 8小節の締めは変化を残す
             own=sum(Q[b][k] for k in c);m=own/len(c);best=None;me=tuple(sorted(c))
             for v,cnt in use.items():
                 if abs(len(v)-len(c))>max(1,len(c)//6) or any(E[b][k] or S[b][k]<.25 for k in v) or(d>=2 and sum(k%2 for k in v)<sum(k%2 for k in c)):continue
@@ -96,7 +96,7 @@ def lanes_for(X,d,slots,rng):
         dt=(j-slots[i-1])*st if i else 9
         if j in praw:ln=praw[j]
         else:
-            kick=X['Kn'][j]>=max(X['Mn'][j],.35);snare=X['Mn'][j]>.45 and X['Hn'][j]>.4;par=((j//16-X['k'])//4)%2
+            kick=X['Kn'][j]>=max(X['Mn'][j],.35);snare=X['Mn'][j]>.45 and X['Hn'][j]>.4;par=gen.phrase(X)[j//16]//4
             if d<=1:
                 if kick and not snare:ln=1-par
                 elif snare:ln=2+par
@@ -209,7 +209,7 @@ def build(X,d,rng):
     lv=np.array([level_of(j%16) for j in range(n)]);S=X['S'] if d<3 else np.maximum(X['S'],.72*X['Hn']*(X['I'][bar]>=.5))
     if d==2:S=np.maximum(X['S'],.5*X['Hn']*(X['I'][bar]>=.6)*(lv==3))
     P=S*(.62+.38*X['I'][bar])*np.array([1.22,1.14,1.08,1,1])[lv]
-    fill=(bar%8==(X['k']+7)%8)&(np.arange(n)%16>=8)&(X['I'][bar]>=.4)                       # 8小節の終わりのフィル
+    fill=(gen.phrase(X)[bar]==7)&(np.arange(n)%16>=8)&(X['I'][bar]>=.4)                       # 8小節の終わりのフィル
     if d>=2:P=P*np.where(fill,1.25,1)
     ex=np.zeros(n,bool)
     if d<=1:ex[sp]=True
@@ -283,13 +283,14 @@ def lint2(N,d,X):
 
 if __name__=='__main__':
     dst=sys.argv[1] if len(sys.argv)>1 else OUT;meta=json.load(open(A+'meta.json'))
-    for sid in SONGS:
+    only=sys.argv[2:] or list(SONGS)                           # 曲を指定すると、その曲だけ作り直す
+    for sid in only:
         X=pickle.load(open(A+sid+'.X.pkl','rb'));meta[sid]['levels']=[];meta[sid]['notes']=[]
         for d in range(4):
             if sid=='s1' and d==3:                             # 作者の手づくり譜面はそのまま
                 c=json.load(open(OUT+'s1_3.json'));json.dump(c,open(f'{dst}{sid}_{d}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'));meta[sid]['levels'].append(c['level']);meta[sid]['notes'].append(len(c['notes']));continue
             best=None
-            for seed in range(6):                              # 乱数を変えて作り、決まりに反する所がいちばん少ないものを採る
+            for seed in range(14):                              # 乱数を変えて作り、決まりに反する所がいちばん少ないものを採る
                 N=build(X,d,np.random.default_rng(int(sid[1])*100+d*10+seed));b=lint2(N,d,X)
                 if best is None or len(b)<len(best[1]):best=(N,b)
                 if not b:break
@@ -300,5 +301,6 @@ if __name__=='__main__':
             print(f"{sid} {DN[d]:6s} n={len(N):4d} nps={avg:.2f} peak={pk:.1f} Lv{lv:2d} 長押し={sum(x['len']>0 for x in N):3d} レーン={[c[i] for i in range(7)]} ずれ={lag:+d}ms {'OK' if not b else str(len(b))+'件 '+str(b[:3])}")
     if dst==OUT:                                               # レベルとノーツ数を meta.js に書き戻す（同期用データはそのまま）
         src=open(OUT+'meta.js',encoding='utf-8').read();i=src.index('{');j=src.rindex('}')+1;m=json.loads(src[i:j])
-        for sid in SONGS:m[sid]['levels']=meta[sid]['levels'];m[sid]['notes']=meta[sid]['notes']
+        for sid in only:
+            X=pickle.load(open(A+sid+'.X.pkl','rb'));m[sid]['levels']=meta[sid]['levels'];m[sid]['notes']=meta[sid]['notes'];m[sid]['ofs']=round(X['d0'],4)
         open(OUT+'meta.js','w',encoding='utf-8').write(src[:i]+json.dumps(m,ensure_ascii=False,separators=(',',':'))+src[j:])

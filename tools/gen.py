@@ -4,8 +4,8 @@ import pickle, json, sys, collections
 import numpy as np
 
 A = '/home/claude/an/'; OUT = '/home/claude/bephoria/charts/'
-SONGS = {'s1': ('Cool tone', 3), 's2': ('As usual', 0), 's3': ('A refreshing landscape', 3),
-         's4': ('Beyond the Sky', 0), 's5': ('Continued notes', 0)}
+SONGS = {'s1': ('Cool tone', 3), 's2': ('As usual', 0), 's3': ('A refreshing landscape', 3.5),
+         's4': ('Beyond the Sky', 0), 's5': ('Continued notes', -.5)}   # 2つ目の数字は小節の頭の位置（拍）。.5 は、低音が裏で鳴る曲で自動計測が表と裏を取り違えた分
 DN = ['EASY', 'NORMAL', 'HARD', 'EXPERT']
 TARGET = [1.15, 1.9, 4.0, 7.4]          # notes per second (whole song average)
 G = {0: 16, 1: 8, 2: 4, 3: 2, 4: 1}     # slots between neighbours at each metric level
@@ -120,7 +120,13 @@ def select(P, d, q, st, target_n, excl):
 
 # 翼（左右レーン）がひらく区間＝サビ。小節番号 [開始, 終了)
 WINGS = {'s1': [(33, 49), (53, 69)], 's2': [(8, 16), (24, 32), (40, 48)], 's3': [(8, 16), (24, 28), (40, 48)],
-         's4': [(8, 16), (56, 64), (72, 88)], 's5': [(8, 16), (40, 48), (84, 96)]}
+         's4': [(8, 16), (56, 64), (72, 88)], 's5': [(8, 16), (49, 57), (83, 99)]}
+# 8小節のまとまりが途中でずれる曲：まとまりが始まる小節
+PHRASE = {'s3': [0], 's5': [0, 49, 65, 68, 83, 91, 99]}
+def phrase(X):
+    """小節ごとに、8小節のまとまりの中の何小節目か"""
+    a = PHRASE.get(X['sid'])
+    return np.array([(b - max(x for x in a if x <= b)) % 8 if a else (b - X['k']) % 8 for b in range(X['nb'])])
 
 
 def fx_plan(X, d, budget=0):
@@ -199,7 +205,7 @@ def assign(X, d, slots, holdlen, chord, fxholds, rng):
         if j in praw: ln = praw[j]
         else:
             kick = X['Kn'][j] >= max(X['Mn'][j], .35); snare = X['Mn'][j] > .45 and X['Hn'][j] > .4
-            par = ((j // 16 - X['k']) // 4) % 2
+            par = phrase(X)[j // 16] // 4
             if kick and not snare: ln = (1 - par) if d <= 1 else (1 if flip % 3 else 0)
             elif snare: ln = (2 + par) if d <= 1 else (2 if flip % 3 else 3)
             elif d <= 1:                       # slow walk across the lanes
