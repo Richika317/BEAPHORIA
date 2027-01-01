@@ -104,7 +104,7 @@ p,small,.note{text-wrap:pretty}
 </style>
 <section class="scr" id="title">
  <img class="chara" src="ui/chara.webp" alt="">
- <div class="ver">VER 2.8.4</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
+ <div class="ver">VER 2.8.5</div><button class="plate cut" id="plate" data-open="recDlg" aria-label="自分の記録"></button>
  <div class="topic"><button class="ib" data-open="newsDlg" aria-label="お知らせ"><svg class="ic"><use href="#i-news"/></svg></button></div>
  <div class="tl-main">
   <div class="logo-wrap"><img class="logo" src="ui/logo_d.webp" alt="BEAPHORIA ビーフォリア"></div>
@@ -423,6 +423,8 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
   <label for="spdIn">ハイスピード<b id="spdV"></b></label><input type="range" id="spdIn" min="0.5" max="3" step="0.1">
   <label for="offIn">判定オフセット<b id="offV"></b></label><input type="range" id="offIn" min="-400" max="400" step="5">
   <p class="note">FAST が多いなら −、SLOW が多いなら ＋ へ。<button type="button" class="lk" id="calOpen" style="padding:7px 0">音に合わせて叩いて測る</button></p>
+  <label for="visIn">画面のタイミング<b id="visV"></b></label><input type="range" id="visIn" min="-100" max="100" step="5">
+  <p class="note">叩いた時にノーツがまだ線の手前に見えるなら ＋、通りすぎて見えるなら − へ。判定と音は変わりません。</p>
   <label for="covIn">レーンカバー<b id="covV"></b></label><input type="range" id="covIn" min="0" max="0.7" step="0.02">
   <p class="note">レーンの奥をかくして、ノーツを読みやすくします。<span class="kb">プレイ中は ←→ で動かせます。</span></p>
   <label>ゲージ</label><div class="seg" id="gtSeg"><button type="button" data-v="e">やさしい</button><button type="button" data-v="n">ふつう</button><button type="button" data-v="h">きびしい</button></div>
@@ -471,7 +473,7 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 
 <div class="modal hidden" id="newsDlg" role="dialog" aria-label="お知らせ"><div class="mp cut">
  <h3>お知らせ<small>NEWS</small></h3>
- <div class="news"><h4>Ver. 2.8<small>2027.1.1</small></h4><ul><li>スマホでも譜面を作れるように、譜面エディタを作り直し。たたくとノーツ、上へなぞると長押し、2本の指で移動と拡大</li><li>スマホの設定に、指での操作の説明を表示</li><li>スマホの縦画面で、ノーツを厚く見やすく</li><li>端末の「戻る」で、一時停止・窓を閉じる・前の画面へ戻る</li><li>打鍵音の大きさをそろえた</li><li>小さいスマホで、文字の重なりやはみ出しを修正</li><li>結果画面で、お知らせが点数やボタンを隠さないように</li><li>「Continued notes」「A refreshing landscape」の譜面が曲と半拍ずれていたのを直し、作り直し</li><li>曲名の表示が消えてから、ノーツが流れはじめるように</li></ul><h4>Ver. 2.7<small>2027.1.1</small></h4><ul><li>着せかえ「ブラックゴールド」「クローム」「ネオンシティ」「8BIT」のノーツを見やすく</li><li>自分で作った譜面の記録が、公式の譜面の自己ベストやレーティングに混ざる不具合を修正</li><li>譜面エディタ：難易度を切り替えたとき、別の難易度に保存されることがある不具合を修正。BPMの変更も「元に戻す」で戻る</li><li>「WING OPEN」などの文字が、奥から来るノーツを隠さないように</li><li>ほかのアプリに移っている間は、メニューの曲を止める</li><li>窓の中を、キーボードだけで操作できるように</li></ul><h4>Ver. 2.6<small>2027.1.1</small></h4><ul><li>「友だちランキング」を追加。自分の記録をリンクで送ると、開いた友だちのランキングに載る。登録はいらない</li><li>URLを、ゲーム名と同じつづりに変更</li></ul><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>ゲーム名の表記を、ロゴと同じ「BEAPHORIA」にそろえた</li><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
+ <div class="news"><h4>Ver. 2.8<small>2027.1.1</small></h4><ul><li>スマホでも譜面を作れるように、譜面エディタを作り直し。たたくとノーツ、上へなぞると長押し、2本の指で移動と拡大</li><li>スマホの設定に、指での操作の説明を表示</li><li>スマホの縦画面で、ノーツを厚く見やすく</li><li>端末の「戻る」で、一時停止・窓を閉じる・前の画面へ戻る</li><li>打鍵音の大きさをそろえた</li><li>小さいスマホで、文字の重なりやはみ出しを修正</li><li>結果画面で、お知らせが点数やボタンを隠さないように</li><li>「Continued notes」「A refreshing landscape」の譜面が曲と半拍ずれていたのを直し、作り直し</li><li>曲名の表示が消えてから、ノーツが流れはじめるように</li><li>画面の表示の遅れを自動で補正し、ノーツが線に重なる瞬間と判定を一致。一時停止とオプションで「画面のタイミング」も調整できる</li></ul><h4>Ver. 2.7<small>2027.1.1</small></h4><ul><li>着せかえ「ブラックゴールド」「クローム」「ネオンシティ」「8BIT」のノーツを見やすく</li><li>自分で作った譜面の記録が、公式の譜面の自己ベストやレーティングに混ざる不具合を修正</li><li>譜面エディタ：難易度を切り替えたとき、別の難易度に保存されることがある不具合を修正。BPMの変更も「元に戻す」で戻る</li><li>「WING OPEN」などの文字が、奥から来るノーツを隠さないように</li><li>ほかのアプリに移っている間は、メニューの曲を止める</li><li>窓の中を、キーボードだけで操作できるように</li></ul><h4>Ver. 2.6<small>2027.1.1</small></h4><ul><li>「友だちランキング」を追加。自分の記録をリンクで送ると、開いた友だちのランキングに載る。登録はいらない</li><li>URLを、ゲーム名と同じつづりに変更</li></ul><h4>Ver. 2.5<small>2027.1.1</small></h4><ul><li>ゲーム名の表記を、ロゴと同じ「BEAPHORIA」にそろえた</li><li>開くたびに自動で最新の画面に。2回目からは速く開き、一度遊んだ曲は電波がなくても遊べる</li><li>スマホの横画面：ゲージがノーツに重ならない位置に。一時停止なども見やすく</li><li>設定の「見た目」に、全画面で遊ぶスイッチを追加（使えるブラウザのみ）</li><li>通信が切れたとき、譜面が自動のものに変わってしまうことがある不具合を修正</li></ul><h4>Ver. 2.4<small>2026.12.31</small></h4><ul><li>音が重なったときの音割れをなくし、曲ごとの音量もそろえた</li><li>スマホ：赤い横線は、レーンのどこを叩いても取れる</li><li>スマホ：指がレーンの境目をはみ出しても、近くのノーツを取る</li><li>光が重なったとき、来るノーツが隠れないように調整</li></ul><h4>Ver. 2.3<small>2026.12.31</small></h4><ul><li>同じフレーズには同じリズムが来るように、公式譜面と自動譜面を調整。曲を覚えるほど弾きやすい</li><li>EASYとNORMALで、何も来ない長い空白を短く</li></ul><h4>Ver. 2.2<small>2026.12.31</small></h4><ul><li>公式譜面を19個作り直し。いろいろな音ゲーの譜面の作り方と、公開譜面2200個あまりの数字を参考に、配置はゼロから作成</li><li>中央のレーンにも長押しが増え、伸びる音を押さえて弾ける</li><li>メロディの高い低いが、レーンの右左に</li><li>曲の流れに合わせて、静かな所は薄く、最後のサビは厚く</li><li>追加した曲の自動譜面も、同じ作り方に</li></ul><h4>Ver. 2.1<small>2026.12.31</small></h4><ul><li>打鍵音と効果音を、録音素材から作り直し</li><li>レーティング：良いスコアを出すほど上がる腕前の数値</li><li>段位認定：3曲を1本のゲージで続けて弾く。入門から皆伝まで10段階</li><li>レーンカバー、譜面のランダム、ゲージの種類（やさしい・きびしい）を追加</li><li>プレイ中に、自己ベストとの差を表示</li><li>結果画面に、タイミングのずれのグラフを追加</li></ul>
  <h4>Ver. 2.0<small>2026.12.31</small></h4><ul><li>見た目を全部作り直し。背景と叩いた光が立体的に</li><li>着せかえを21種に。背景・ノーツ・鍵盤・光がまとめて変わる</li><li>スペースキーで叩く、赤い横線のノーツを追加</li><li>効果音を全部作り直し</li><li>結果画面に、前のベストとの差を表示</li></ul>
  <h4>Ver. 1.3<small>2026.12.31</small></h4><ul><li>曲選択を、カードが横に並ぶ形に一新</li><li>難易度を変えると、カードの色とレベルも変わる</li><li>試聴している曲の拍に合わせて画面が光る</li><li>曲名・レベル・スコアで並べ替え</li></ul><h4>Ver. 1.2<small>2026.12.31</small></h4><ul><li>一時停止、練習モード、遊び方（チュートリアル）を追加</li><li>キーの変更、ミラー、タイミング合わせを追加</li><li>追加した曲の譜面を、テンポを自動で測って拍に合わせて作るように</li><li>記録・ミッション・着せかえを追加</li><li>大きな画面では、文字やボタンも大きく表示</li><li>文字の書体と、画面の切り替えを統一</li></ul>
  <h4>Ver. 1.1<small>2026.12.31</small></h4><ul><li>左右のレーンが、サビでひらく「翼」に</li><li>翼を押さえている間、曲の音が変わる</li><li>PERFECT+、リザルトのグラフ、クリアの印を追加</li></ul>
@@ -528,6 +530,8 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
  <p class="pz"><b id="pzName"></b><span id="pzInfo"></span></p>
  <div class="mlist"><button id="pzGo" class="hot">つづける<small>少し手前から始まります</small></button><button id="pzRe">はじめから</button><button id="pzQuit">曲選択へ</button></div>
  <div class="step"><span>ハイスピード</span><button type="button" id="pzDn" aria-label="遅くする">−</button><b id="pzSpd">1.3</b><button type="button" id="pzUp" aria-label="速くする">＋</button></div>
+ <div class="step"><span>画面のタイミング</span><button type="button" id="pzVd" aria-label="ノーツを遅く見せる">−</button><b id="pzVis">0ms</b><button type="button" id="pzVu" aria-label="ノーツを早く見せる">＋</button></div>
+ <p class="note" style="margin:2px 0 0">叩いた時にノーツがまだ線の手前なら＋、通りすぎているなら−。判定と音は変わりません。</p>
 </div></div>
 
 <div class="modal hidden" id="calDlg" role="dialog" aria-label="タイミング合わせ"><div class="mp cut" style="max-width:420px">
@@ -582,15 +586,15 @@ textarea.fi{height:140px;padding:10px;font:12px/1.5 ui-monospace,monospace}
 <div id="wipe" aria-hidden="true"><i></i><i></i><b></b></div>
 <div id="toast" role="status"></div>
 
-<script src="touch.js?v=284"></script>
-<script src="rank.js?v=284"></script>
-<script src="charts/meta.js?v=284"></script>
-<script src="sync.js?v=284"></script>
-<script src="se.js?v=284"></script>
-<script src="hit.js?v=284"></script>
-<script src="auto.js?v=284"></script>
-<script src="themes.js?v=284"></script>
-<script src="stage-gl.js?v=284"></script>
+<script src="touch.js?v=285"></script>
+<script src="rank.js?v=285"></script>
+<script src="charts/meta.js?v=285"></script>
+<script src="sync.js?v=285"></script>
+<script src="se.js?v=285"></script>
+<script src="hit.js?v=285"></script>
+<script src="auto.js?v=285"></script>
+<script src="themes.js?v=285"></script>
+<script src="stage-gl.js?v=285"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -621,16 +625,17 @@ const has=k=>!!IMG[k];
 let actx=null,G=null,last=null;
 
 // ---------- 設定 ----------
-const S={speed:1.3,offset:0,skin:'std',bgmVol:.7,seVol:.7,hitVol:.8,hitType:'h_tap',auto:false,wfx:true,calm:false,keys:null,fxc:0,mirror:false,ncol:true,bgp:.7,ran:false,gt:'n',cov:0,pace:true,name:''};
+const S={speed:1.3,offset:0,vofs:0,skin:'std',bgmVol:.7,seVol:.7,hitVol:.8,hitType:'h_tap',auto:false,wfx:true,calm:false,keys:null,fxc:0,mirror:false,ncol:true,bgp:.7,ran:false,gt:'n',cov:0,pace:true,name:''};
 // 保存した設定を読む。形のおかしい値は使わず、初期値のままにする
-{const D=Object.assign({},S),R={speed:[.5,3],offset:[-400,400],bgmVol:[0,1],seVol:[0,1],hitVol:[0,1],bgp:[0,1],cov:[0,.7]};let o={};try{o=JSON.parse(localStorage.getItem('beatlanes-settings'))||{}}catch(e){}
+{const D=Object.assign({},S),R={speed:[.5,3],offset:[-400,400],vofs:[-100,100],bgmVol:[0,1],seVol:[0,1],hitVol:[0,1],bgp:[0,1],cov:[0,.7]};let o={};try{o=JSON.parse(localStorage.getItem('beatlanes-settings'))||{}}catch(e){}
  for(const k in o){const v=o[k];if(k==='keys')S.keys=Array.isArray(v)&&(v.length===6||v.length===7)&&v.every(a=>Array.isArray(a)&&a.length&&a.every(c=>typeof c==='string'))?v:null;else if(!(k in D))S[k]=v;else if(typeof v===typeof D[k]&&(typeof v!=='number'||isFinite(v)))S[k]=R[k]?Math.max(R[k][0],Math.min(R[k][1],v)):v}}
 setKeys();if(!SKINS[S.skin])S.skin='std';
 const GL=window.BephGL;GL.init(document.getElementById('glb'),document.getElementById('glf'));if(!GL.ok)for(const i of['glb','glf'])document.getElementById(i).style.display='none';GL.onback=()=>{const t=TH();if(t.art&&t.im&&t.im.complete)GL.image(t.im);if(!(G&&!G.over)&&scrNow&&!mvR)mvR=requestAnimationFrame(menuView)};
 const setSpd=v=>{S.speed=Math.max(.5,Math.min(3,Math.round(v*10)/10));$('spdIn').value=S.speed;$('spdQ').value=S.speed.toFixed(1);$('pzSpd').textContent=S.speed.toFixed(1);showS();saveS()};
 const saveS=()=>{try{localStorage.setItem('beatlanes-settings',JSON.stringify(S))}catch(e){}};
-const showS=()=>{$('spdV').textContent=S.speed.toFixed(1);$('offV').textContent=(S.offset>0?'+':'')+S.offset+'ms'};
-$('spdIn').value=S.speed;$('offIn').value=S.offset;showS();
+const showS=()=>{$('spdV').textContent=S.speed.toFixed(1);$('offV').textContent=(S.offset>0?'+':'')+S.offset+'ms';$('visV').textContent=$('pzVis').textContent=(S.vofs>0?'+':'')+S.vofs+'ms'};
+const setVis=v=>{S.vofs=Math.max(-100,Math.min(100,Math.round(v/5)*5));$('visIn').value=S.vofs;showS();saveS()};
+$('spdIn').value=S.speed;$('offIn').value=S.offset;$('visIn').value=S.vofs;showS();
 $('skinIn').innerHTML=Object.entries(SKINS).map(([k,v])=>'<option value="'+k+'">'+v.name+'</option>').join('');
 $('skinIn').value=S.skin;$('skinIn').onchange=e=>setSkin(e.target.value);
 function setSkin(k){if(!SKINS[k])return;S.skin=k;$('skinIn').value=k;saveS();loadSkin(k)}
@@ -645,6 +650,7 @@ $('paceIn').checked=!!S.pace;$('paceIn').onchange=e=>{S.pace=e.target.checked;sa
 $('autoIn').checked=!!S.auto;$('autoIn').onchange=e=>{S.auto=e.target.checked;saveS();if(!$('select').classList.contains('hidden'))renderDetail()};
 for(const[id,k]of[['wfxIn','wfx'],['calmIn','calm']]){$(id).checked=!!S[k];$(id).onchange=e=>{S[k]=e.target.checked;saveS()}}
 const RM=matchMedia('(prefers-reduced-motion:reduce)');const calm=()=>S.calm||RM.matches;
+$('visIn').oninput=e=>setVis(+e.target.value);
 $('offIn').oninput=e=>{S.offset=+e.target.value;showS();saveS()};
 
 function ac(){if(!actx){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running'&&actx.state!=='closed')actx.resume().catch(()=>{});return actx}
@@ -779,17 +785,17 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventLi
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('touchstart',e=>{if(G&&!G.over)e.preventDefault()},{passive:false});
 $('quitBtn').onclick=pauseGame;
-$('pzDn').onclick=()=>setSpd(S.speed-.1);$('pzUp').onclick=()=>setSpd(S.speed+.1);$('pzGo').onclick=resumeGame;$('pzRe').onclick=()=>{modal('pauseDlg',false);if(G.opt.dan){const c=G.opt.dan.c;G.over=true;danStart(c);return}G.over=true;start(last.buf,last.chart,last.meta,last.opt)};$('pzQuit').onclick=()=>{modal('pauseDlg',false);finish(true)};
+$('pzDn').onclick=()=>setSpd(S.speed-.1);$('pzUp').onclick=()=>setSpd(S.speed+.1);$('pzVd').onclick=()=>setVis(S.vofs-5);$('pzVu').onclick=()=>setVis(S.vofs+5);$('pzGo').onclick=resumeGame;$('pzRe').onclick=()=>{modal('pauseDlg',false);if(G.opt.dan){const c=G.opt.dan.c;G.over=true;danStart(c);return}G.over=true;start(last.buf,last.chart,last.meta,last.opt)};$('pzQuit').onclick=()=>{modal('pauseDlg',false);finish(true)};
 addEventListener('blur',()=>{if(G&&!G.over&&!G.auto)pauseGame()});
 // 叩く音を、曲のその位置が鳴る瞬間ぴったりに予約して鳴らす（オートプレイ用）
 function hitAt(when,snd='hit'){if(!(S.hitVol>0))return;try{const b=sndOf(snd);if(!b)return;G.sched.push(BephAudio.play(actx,b,S.hitVol,when,1,snd));if(G.sched.length>64)G.sched.shift()}catch(e){}}
-function update(t){
+function update(t,tv=t){
  const ns=G.notes;if(!G.dead)G.tn=t;if(G.dead){if(performance.now()-G.fin.at>G.fin.dur)finish(false);return}
  if(!G.latFix&&t>-.4){G.latFix=1;const l=latNow();if(Math.abs(l-G.lat)>.004)G.lat=l}
  if(G.auto){
   if(!G.sched){G.sched=[];G.asT=-9}
   while(G.as<ns.length&&ns[G.as].t<t+.25*G.rate){const n=ns[G.as++],w=G.startAt+(n.t-G.base)/G.rate;if(w>actx.currentTime+.005){if(n.lane===6)hitAt(w,'space');else if(n.t-G.asT>.001)hitAt(w)}if(n.lane!==6)G.asT=n.t}
-  for(let i=G.scan;i<ns.length;i++){const n=ns[i];if(n.t>t)break;
+  for(let i=G.scan;i<ns.length;i++){const n=ns[i];if(n.t>tv)break;
    if(!n.head){n.head='P';judge('P',0);burst(n.lane,'P');shockOn(n);G.flash[n.lane]=performance.now();if(n.len>0){n.hold=true;G.holds.push(n)}}}}
  for(let i=G.scan;i<ns.length;i++){const n=ns[i];if(n.t-t>WIN.O*G.rate)break;
   if(!n.head&&t-n.t>WIN.O*G.rate){n.head='M';judge('M',null,n.lane);if(n.len>0){n.tail='M';judge('M')}}}
@@ -922,13 +928,13 @@ function draw(t){
    const e=Math.min(.045,hw*.1);for(const x of[a,b-e]){quad(x,x+e,zs,ze);g.fillStyle='rgba(255,255,255,'+(hold?.95:.6)*A+')';g.fill()}
    if(!miss){quad(m-hw*(hold?.2:.05),m+hw*(hold?.2:.05),zs,ze);const q2=g.createLinearGradient(0,yA,0,yB);q2.addColorStop(0,'rgba(255,255,255,'+(hold?.72:.36)*A+')');q2.addColorStop(1,'rgba(255,255,255,'+.12*A+')');g.fillStyle=q2;g.fill()}
    if(hold&&!cm){g.globalCompositeOperation='lighter';const st=.5,o=1-(pn/420)%1;for(let z=o*st;z<ze;z+=st){if(z<zs)continue;const y=P(0,z)[1],x1=P(a,z)[0],x2=P(b,z)[0],hh=7*F(z)*K;hair(x1,x2,y-hh/2,hh,'255,255,255',.3)}g.globalCompositeOperation='source-over'}};
- for(let i=end-1;i>=G.drawFrom;i--){const n=ns[i];if(n.lane!==6||n.head&&!(n.len>0)||n.tail==='P')continue;const miss=n.head==='M'||n.tail==='M',zh=n.hold?0:Z(n.t),[xa,xb]=LX[6];if(zh>zFar||zh<zB-.1&&!(n.len>0&&Z(n.t+n.len)>zB))continue;const al=(miss?.3:1)*Math.min(1,(zFar-zh)/.5)*(zh<0?Math.max(0,1+zh/.075):1);
+ for(let i=end-1;i>=G.drawFrom;i--){const n=ns[i];if(n.lane!==6||n.head&&!(n.len>0)||n.tail==='P')continue;const miss=n.head==='M'||n.tail==='M',zh=n.hold?0:Z(n.t),[xa,xb]=LX[6];if(zh>zFar||zh<zB-.1&&!(n.len>0&&Z(n.t+n.len)>zB))continue;const al=(miss?.3:1)*Math.min(1,(zFar-zh)/.5)*(zh<0?Math.max(0,1+zh/.13):1);
   if(n.len>0){const ze=Math.min(Z(n.t+n.len),zFar),zs=Math.max(zh,n.hold?0:zB);if(ze>zs)ribbon(LRGB(6),xa,xb,zs,ze,n.hold,miss,.8)}
   const T=noteOf(3,true);T.wide=1;sprite(T,xa,xb,zh,al,5)}
  for(let i=end-1;i>=G.drawFrom;i--){const n=ns[i];if(n.lane===6||n.len===0&&n.head||n.len>0&&n.tail==='P')continue;
   const fx=n.lane>=4,[xa,xb]=LX[n.lane],zh=Z(n.t),miss=n.head==='M'||n.tail==='M',c=LCOL(n.lane),zE=Z(n.t+n.len);
   if(zh<zB-.2&&!(n.len>0&&zE>zB)||fx&&wo<.15)continue;
-  const al=(miss?.3:1)*(fx?wo:1),fade=Math.min(1,(zFar-zh)/.5)*(zh<0?Math.max(0,1+zh/.075):1),hd=USE?tinted(fx?'fx':'bt',c):noteOf(c);
+  const al=(miss?.3:1)*(fx?wo:1),fade=Math.min(1,(zFar-zh)/.5)*(zh<0?Math.max(0,1+zh/.13):1),hd=USE?tinted(fx?'fx':'bt',c):noteOf(c);
   if(n.len>0){const ze=Math.min(zE,zFar),zs=n.hold?0:Math.max(zh,zB);
    if(ze>zs){if(USE){const img=tinted(fx?'fx_body':'bt_body',c,true),ws=.66,T=Math.max(.02,(xb-xa)*ws*U*img.height/img.width*D/(jy-hy)),m=(xa+xb)/2,hw=(xb-xa)/2*ws;g.save();quad(m-hw,m+hw,zs,ze);g.clip();for(let k=Math.max(0,Math.floor((zs-zh)/T)),k1=k+200;k<k1;k++){const sn=zh+k*T,sf=sn+T;if(sn>=ze)break;const a=Math.max(sn,zs),b=Math.min(sf,ze);if(b>a)strip(img,xa,xb,a,b,ws,al*Math.min(1,(zFar-zs)/.5),2,1-(b-sn)/T,1-(a-sn)/T,1.5)}g.restore()}
     else ribbon(LRGB(n.lane),xa,xb,zs,ze,n.hold,miss,al*Math.min(1,(zFar-zs)/.5))}
@@ -1067,13 +1073,16 @@ function keyDeck({w,h,cx,hy,jy,U,wo,K,LX,lit,pn,cm,th,beatP}){
  const ew=1.95+.5*wo;cap(6,-ew,ew,ys0,ys1-3*K,1,0);
  g.globalAlpha=1}
 // 動作確認用（開発者ツールから状態を見られるようにする）
-window.__beph={wingFx,LAY:()=>LAY,auto:(b,d,m)=>autoChart(b,d,m),get G(){return G},now:()=>now(),get RT(){return RT},prepare:id=>prepare(songs.find(x=>x.id===id))};
+window.__beph={wingFx,LAY:()=>LAY,auto:(b,d,m)=>autoChart(b,d,m),get G(){return G},now:()=>now(),get FI(){return FI},get RT(){return RT},prepare:id=>prepare(songs.find(x=>x.id===id))};
 // 動きが重い端末では、画面の細かさを自動で下げる。下げても速くならないなら元に戻す
 const Q={v:2,n:0,sum:0,last:0,old:0,done:false};
 function quality(p){const d=p-Q.last;Q.last=p;if(Q.done||!(d>0)||d>200)return;Q.sum+=d;if(++Q.n<100)return;const a=Q.sum/Q.n,top=Math.min(devicePixelRatio||1,2);Q.n=Q.sum=0;
  if(Q.old&&a>Q.old*.9){Q.v=Math.min(2,Q.prev);Q.done=true;return}
  if(a>21&&Math.min(top,Q.v)>1.05){Q.old=a;Q.prev=Q.v;Q.v=Math.max(1,Math.min(top,Q.v)*.75)}else if(Q.old)Q.done=true}
-function loop(ts){if(!G||G.over||G.paused)return;quality(ts);const t=now();update(t);if(G.over)return;draw(t);rafId=requestAnimationFrame(loop)}
+// 描いた絵が目に届くのは約2フレーム後なので、その時刻の位置で描く（判定は音の時計のまま）
+let FI=16.7,FL=0;
+function seen(ts,t){const d=ts-FL;FL=ts;if(d>2&&d<40)FI+=(d-FI)*(d<FI?.12:.02);return t+(Math.max(-30,Math.min(0,ts-performance.now()))+Math.min(45,2*FI+4)+S.vofs)/1000*G.rate}
+function loop(ts){if(!G||G.over||G.paused)return;quality(ts);const t=now(),tv=seen(ts,t);update(t,tv);if(G.over)return;draw(tv);rafId=requestAnimationFrame(loop)}
 
 // ---------- 曲から自動譜面生成（4難易度） ----------
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1195,7 +1204,7 @@ async function prepare(s){const r=rt(s.id);
  const hand=s.chart&&Array.isArray(s.chart.notes)?s.chart:null,cu=CUSTOM()[s.id]||{},use=USE();r.custom={};r.off=r.off||{};r.cus={};
  for(let d=0;d<4;d++){
   if(!r.off[d]){let c=null;
-   if(BCH[s.id]){for(let k=0;k<3&&!c;k++)try{if(k)await new Promise(r=>setTimeout(r,400*k));const q=await fetch(BCH[s.id][d]+'?v=284');if(!q.ok)throw 0;const j=await q.json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}if(!c)throw Error('chart')}
+   if(BCH[s.id]){for(let k=0;k<3&&!c;k++)try{if(k)await new Promise(r=>setTimeout(r,400*k));const q=await fetch(BCH[s.id][d]+'?v=285');if(!q.ok)throw 0;const j=await q.json();if(Array.isArray(j.notes)&&j.notes.length)c=j}catch(e){}if(!c)throw Error('chart')}
    r.off[d]=c||(d===1&&hand?hand:makeChart(s,r.buf,d));r.off[d].builtin=!!c}
   r.cus[d]=cu[d]&&Array.isArray(cu[d].notes)&&cu[d].notes.length?cu[d]:null;
   r.custom[d]=!!(r.cus[d]&&use[s.id+':'+d]==='c');
